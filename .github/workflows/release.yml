@@ -1,0 +1,131 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact version, for example 0.4.0. Empty releases the next patch version."
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Require the release certificate secrets
+        env:
+          CERTIFICATE_P12: ${{ secrets.RANGE_COMMANDER_RELEASE_CERTIFICATE_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.RANGE_COMMANDER_RELEASE_CERTIFICATE_PASSWORD }}
+        run: |
+          if [[ -z "$CERTIFICATE_P12" || -z "$CERTIFICATE_PASSWORD" ]]; then
+            echo "Both release certificate secrets are required; refusing to create an ad-hoc release." >&2
+            exit 1
+          fi
+
+      - name: Require the default release branch and arm64 runner
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "Releases must be run from main (received $GITHUB_REF)." >&2
+            exit 1
+          fi
+          if [[ "$(uname -m)" != "arm64" ]]; then
+            echo "The release runner must be arm64." >&2
+            exit 1
+          fi
+          xcodebuild -version
+
+      - name: Set the release version and build number
+        id: version
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: ./scripts/bump-release-version.sh Resources/Info.plist "$REQUESTED_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Install Metal Toolchain for SwiftTerm shaders
+        run: xcodebuild -downloadComponent MetalToolchain
+
+      - name: Import the release certificate
+        env:
+          CERTIFICATE_P12: ${{ secrets.RANGE_COMMANDER_RELEASE_CERTIFICATE_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.RANGE_COMMANDER_RELEASE_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain_path="$RUNNER_TEMP/range-commander-signing.keychain-db"
+          certificate_path="$RUNNER_TEMP/range-commander-signing.p12"
+          keychain_password="$(openssl rand -base64 32)"
+          echo "RANGE_COMMANDER_SIGNING_KEYCHAIN=$keychain_path" >> "$GITHUB_ENV"
+          printf '%s' "$CERTIFICATE_P12" | base64 --decode > "$certificate_path"
+          security create-keychain -p "$keychain_password" "$keychain_path"
+          security set-keychain-settings -lut 21600 "$keychain_path"
+          security unlock-keychain -p "$keychain_password" "$keychain_path"
+          security import "$certificate_path" -f pkcs12 -k "$keychain_path" \
+            -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm -f "$certificate_path"
+          security set-key-partition-list -S apple-tool:,apple: -s \
+            -k "$keychain_password" "$keychain_path" > /dev/null
+          # codesign on the runner finds identities only in the keychain search list.
+          security list-keychains -d user -s "$keychain_path" \
+            "$HOME/Library/Keychains/login.keychain-db" /Library/Keychains/System.keychain
+
+      - name: Build and verify the arm64 Release DMG
+        env:
+          # Email-free self-signed certificate; keep it stable to preserve macOS permissions.
+          RANGE_COMMANDER_SIGNING_IDENTITY: DE181B319AA085EF5B7C3109501234AEA376ABE9
+        run: ./scripts/package-dmg.sh
+
+      - name: Remove temporary signing material
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/range-commander-signing.p12"
+          if [[ -n "${RANGE_COMMANDER_SIGNING_KEYCHAIN:-}" ]]; then
+            security delete-keychain "$RANGE_COMMANDER_SIGNING_KEYCHAIN" || true
+          fi
+
+      - name: Commit the version and publish its tag
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tag="v${RELEASE_VERSION}"
+          if git rev-parse --verify "refs/tags/${tag}" >/dev/null 2>&1; then
+            echo "Tag ${tag} already exists." >&2
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Resources/Info.plist
+          git commit -m "Release ${tag}"
+          git tag -a "${tag}" -m "Release ${tag}"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/${tag}"
+
+      - name: Publish GitHub Release with the DMG
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+          RELEASE_BUILD: ${{ steps.version.outputs.build }}
+        run: |
+          dmg="build/release/RangeCommander-${RELEASE_VERSION}-${RELEASE_BUILD}-arm64.dmg"
+          if [[ ! -f "$dmg" ]]; then
+            echo "Expected release image not found: $dmg" >&2
+            exit 1
+          fi
+
+          gh release create "v${RELEASE_VERSION}" "$dmg" \
+            --verify-tag \
+            --title "Range Commander ${RELEASE_VERSION}" \
+            --notes "Build ${RELEASE_BUILD}. arm64 disk image; signed with a self-signed certificate and not notarized."
+
+      - name: Remind that in-app updates are not published yet
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          echo "::warning::In-app updates are not published yet. Run locally: bash scripts/publish-update.sh v${RELEASE_VERSION}"

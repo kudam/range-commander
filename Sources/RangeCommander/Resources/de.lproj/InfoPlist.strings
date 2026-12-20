@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander benötigt Zugriff auf ausgewählte Ordner, um deren Inhalt anzuzeigen und zu verwalten.";
+"NSDocumentsFolderUsageDescription" = "Range Commander benötigt Zugriff auf ausgewählte Ordner, um deren Inhalt anzuzeigen und zu verwalten.";
+"NSDownloadsFolderUsageDescription" = "Range Commander benötigt Zugriff auf ausgewählte Ordner, um deren Inhalt anzuzeigen und zu verwalten.";
+"NSNetworkVolumesUsageDescription" = "Range Commander benötigt Zugriff auf ausgewählte Netzwerkordner, wenn du sie öffnest.";
+"NSRemovableVolumesUsageDescription" = "Range Commander benötigt Zugriff auf ausgewählte Wechselmedien, wenn du sie öffnest.";

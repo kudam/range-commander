@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander 需要取用所選的檔案夾，以顯示及管理其內容。";
+"NSDocumentsFolderUsageDescription" = "Range Commander 需要取用所選的檔案夾，以顯示及管理其內容。";
+"NSDownloadsFolderUsageDescription" = "Range Commander 需要取用所選的檔案夾，以顯示及管理其內容。";
+"NSNetworkVolumesUsageDescription" = "Range Commander 需要在你打開所選的網路檔案夾時取用它們。";
+"NSRemovableVolumesUsageDescription" = "Range Commander 需要在你打開所選的可移除卷宗時取用它們。";

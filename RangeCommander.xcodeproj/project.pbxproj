@@ -1,0 +1,1577 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2215FC822AF055EDB35B30B2 /* NavigationToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF04397BEE955FB180CBAB6B /* NavigationToolbar.swift */; };
+		47161368CAF752CE8604C1E4 /* FolderSizeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECB738E1EF865372B21CC523 /* FolderSizeSheet.swift */; };
+		547D0D4F00C2521E8A80C47D /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E8E70B75DF5FAF99CAE454 /* MainView.swift */; };
+		5A0000000000000000000003 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 5A0000000000000000000002 /* Sparkle */; };
+		5A0000000000000000000005 /* Sources/RangeCommander/Resources/SparkleLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000004 /* Sources/RangeCommander/Resources/SparkleLicense.txt */; };
+		5A0000000000000000000007 /* AppUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000006 /* AppUpdater.swift */; };
+		5A0000000000000000000009 /* AppUpdaterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0000000000000000000008 /* AppUpdaterTests.swift */; };
+		5500350627015ECDB62380C5 /* SingleRenameSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB9C4F690CA05E50BB42A93A /* SingleRenameSheet.swift */; };
+		5549EE1D4B765114B81013E7 /* SMBConnectionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6E6217D9991502DB3D8F87D /* SMBConnectionSheet.swift */; };
+		7AC55DD381CD5BEDA2CC919B /* FolderComparisonSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4487BD11E220526E84519C80 /* FolderComparisonSheet.swift */; };
+		7BF7F3440DC55AEE80BD3C45 /* TransferStatusStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = D566796765D95E699150FBE3 /* TransferStatusStrip.swift */; };
+		7E3B5A5EFD345206A57418A4 /* AppModel+Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D5D528F102E545986D19850 /* AppModel+Session.swift */; };
+		C9E74F28BA384AEEAEAD0F99 /* AppModel+ExternalOpen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9896467AAFEB4EBA8C3475AE /* AppModel+ExternalOpen.swift */; };
+		8D38332D32B551218896BB72 /* PanelModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E74CF83FBA5E3D9FF64733 /* PanelModel.swift */; };
+		8F2B58B68F6B557AA4928C2B /* AppModel+Inspection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52957A8741545CA99990BFFD /* AppModel+Inspection.swift */; };
+		920000000000000000000010 /* BoundedFileSystemWork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000000 /* BoundedFileSystemWork.swift */; };
+		920000000000000000000011 /* MountedVolumeTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 920000000000000000000001 /* MountedVolumeTable.swift */; };
+		9AF6924304D953F6A18A1451 /* AppModel+Archives.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1372211908915584869C4331 /* AppModel+Archives.swift */; };
+		A086898DDD89527B96EFAB71 /* FavoriteFolders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FEFB1CD24C751D685235EA2 /* FavoriteFolders.swift */; };
+		A10000000000000000000001 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* AppModel.swift */; };
+		A10000000000000000000002 /* BatchRenameService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* BatchRenameService.swift */; };
+		A10000000000000000000003 /* FileSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* FileSystem.swift */; };
+		A10000000000000000000004 /* RangeCommanderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* RangeCommanderApp.swift */; };
+		A10000000000000000000005 /* SafeFileOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* SafeFileOperations.swift */; };
+		A10000000000000000000006 /* SearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* SearchService.swift */; };
+		A10000000000000000000007 /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000007 /* Views.swift */; };
+		A10000000000000000000008 /* RangeCommanderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000008 /* RangeCommanderTests.swift */; };
+		A10000000000000000000009 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* XCTest.framework */; };
+		A1000000000000000000000A /* FileTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* FileTableView.swift */; };
+		8EF589A5C660419CBFCC1339 /* FileTableSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0A002406F24CD1B7DB9D7B /* FileTableSupport.swift */; };
+		1ACFAA14628F4146A8425704 /* FileClipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E8B1CABA77E4E0EBE6C53D8 /* FileClipboard.swift */; };
+		9D286FA946C949E1ADFFAFA2 /* FileDropPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01F68E2391AE46ABA6B582F3 /* FileDropPlanner.swift */; };
+		317544DFF4784FDAB3C5EABD /* FileTableView+Coordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAECA178C51B47AA9171E47C /* FileTableView+Coordinator.swift */; };
+		AF443C153D0F44C0B1E36E93 /* FileTableCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ED562697A484CB982BD0671 /* FileTableCells.swift */; };
+		3F9684A56D664ADE9C2531F5 /* LocalFileOperationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23F4D87A9744B569B3A9457 /* LocalFileOperationModels.swift */; };
+		5226E474FFFA477C8446E6B3 /* PermanentFileDeletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = D69C4959F8814060AD217837 /* PermanentFileDeletion.swift */; };
+		CF6DD53D2BE34B35B9015B75 /* OperationHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = F40501B1C9C84234AFA60E4D /* OperationHistory.swift */; };
+		56761AE89D714DA18BF91339 /* FileOperationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA3539CE0C6A4486A1ADF1FE /* FileOperationEngine.swift */; };
+		409D14B0FC3F490399A94DA5 /* FileOperationEngine+Copy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 969DB0A4FEF14866B29097D7 /* FileOperationEngine+Copy.swift */; };
+		A1000000000000000000000B /* FolderPermissionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000E /* FolderPermissionStore.swift */; };
+		A1000000000000000000000C /* PreviewService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000010 /* PreviewService.swift */; };
+		A1000000000000000000000D /* PreviewServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* PreviewServiceTests.swift */; };
+		A1000000000000000000000E /* SMBConnectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000012 /* SMBConnectionService.swift */; };
+		A1000000000000000000000F /* SMBConnectionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000013 /* SMBConnectionServiceTests.swift */; };
+		A10000000000000000000010 /* RemoteFileProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000014 /* RemoteFileProvider.swift */; };
+		A10000000000000000000011 /* ArchiveService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000015 /* ArchiveService.swift */; };
+		A10000000000000000000012 /* FTPConnectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* FTPConnectionService.swift */; };
+		A10000000000000000000013 /* ArchiveServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000017 /* ArchiveServiceTests.swift */; };
+		A10000000000000000000014 /* FTPConnectionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000018 /* FTPConnectionServiceTests.swift */; };
+		A10000000000000000000015 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000019 /* AppIcon.icns */; };
+		A10000000000000000000016 /* ContentViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001A /* ContentViewer.swift */; };
+		A10000000000000000000017 /* ContentViewerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001B /* ContentViewerTests.swift */; };
+		A10000000000000000000018 /* FTPConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001C /* FTPConnectionManager.swift */; };
+		A10000000000000000000019 /* FTPConnectionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001D /* FTPConnectionManagerTests.swift */; };
+		A1000000000000000000001A /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001E /* Localization.swift */; };
+		A1000000000000000000001B /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A40000000000000000000009 /* Localizable.strings */; };
+		A1000000000000000000001C /* QuickSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000021 /* QuickSearch.swift */; };
+		A1000000000000000000001D /* QuickSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000022 /* QuickSearchTests.swift */; };
+		A1000000000000000000001E /* FolderComparisonService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000023 /* FolderComparisonService.swift */; };
+		A1000000000000000000001F /* FolderCopyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000024 /* FolderCopyService.swift */; };
+		A10000000000000000000020 /* FileContentComparisonService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000025 /* FileContentComparisonService.swift */; };
+		A10000000000000000000022 /* ZIPBrowserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000027 /* ZIPBrowserTests.swift */; };
+		A10000000000000000000024 /* ZIPFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000004 /* ZIPFoundation */; };
+		A10000000000000000000026 /* LibArchiveBridge in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000007 /* LibArchiveBridge */; };
+		A10000000000000000000027 /* LibArchiveBridge in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000008 /* LibArchiveBridge */; };
+		A10000000000000000000028 /* LibArchiveIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000029 /* LibArchiveIntegrationTests.swift */; };
+		A10000000000000000000029 /* Fixtures/tiny.tar in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002A /* Fixtures/tiny.tar */; };
+		A1000000000000000000002A /* Fixtures/tiny.tar.gz in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002B /* Fixtures/tiny.tar.gz */; };
+		A1000000000000000000002B /* ThirdPartyNotices.md in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002C /* ThirdPartyNotices.md */; };
+		A1000000000000000000002D /* ArchiveBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002D /* ArchiveBrowser.swift */; };
+		A1000000000000000000002E /* TARBrowserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002E /* TARBrowserTests.swift */; };
+		A1000000000000000000002F /* LibCurlBridge in Frameworks */ = {isa = PBXBuildFile; productRef = A50000000000000000000009 /* LibCurlBridge */; };
+		A10000000000000000000030 /* LibCurlBridge in Frameworks */ = {isa = PBXBuildFile; productRef = A5000000000000000000000A /* LibCurlBridge */; };
+		A10000000000000000000031 /* ArchiveCopyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000031 /* ArchiveCopyService.swift */; };
+		A10000000000000000000032 /* FileByteComparisonService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000032 /* FileByteComparisonService.swift */; };
+		A10000000000000000000033 /* FileContentComparisonSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000033 /* FileContentComparisonSheet.swift */; };
+		A100000000000000000000E1 /* FileChecksumService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000E1 /* FileChecksumService.swift */; };
+		A10000000000000000000207 /* ChecksumList.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000207 /* ChecksumList.swift */; };
+		A10000000000000000000219 /* RemoteEdit.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000219 /* RemoteEdit.swift */; };
+		A10000000000000000000226 /* PathCompletion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000226 /* PathCompletion.swift */; };
+		A10000000000000000000227 /* QuickViewPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000227 /* QuickViewPanel.swift */; };
+		A100000000000000000000E2 /* FileChecksumSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000E2 /* FileChecksumSheet.swift */; };
+		A746B1AE8E75528298D08BC1 /* FilePanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73954023B72751D896BEE3BF /* FilePanelView.swift */; };
+		A7CE585B7048548A9DDB3FC3 /* AppModel+Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29B697EBD99450619AA8AB30 /* AppModel+Search.swift */; };
+		AF15C80BC413503D9FE8FD6B /* AppModel+Comparison.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41387753470059AF9DB5A553 /* AppModel+Comparison.swift */; };
+		7C946A9F95B446E5A05CEEE4 /* AppModel+Volumes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72BD4778B724D028C779333 /* AppModel+Volumes.swift */; };
+		B10000000000000000000001 /* Fixtures/libarchive-rar4.rar in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* Fixtures/libarchive-rar4.rar */; };
+		B10000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar */; };
+		B10000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z */; };
+		B10000000000000000000004 /* Fixtures/FTP in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* Fixtures/FTP */; };
+		B17000000000000000000001 /* FolderCopyTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = B17000000000000000000002 /* FolderCopyTransaction.swift */; };
+		B39049DC7DE156B3B9340544 /* NewFileSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1D587B62F6563E910630C4 /* NewFileSheet.swift */; };
+		BE145E9DD5535008ACAF02CC /* AppModel+Transfers.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4EFB32C677F5BF89CA7D031 /* AppModel+Transfers.swift */; };
+		C10000000000000000000008 /* SFTPConnectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000001 /* SFTPConnectionService.swift */; };
+		C10000000000000000000009 /* SFTPConnectionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000002 /* SFTPConnectionServiceTests.swift */; };
+		C1000000000000000000000B /* SFTPConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000004 /* SFTPConnectionManager.swift */; };
+		C51C09A1813B5154AE4C49E8 /* AppModel+Presentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F6604E601F65E9DB13E2951 /* AppModel+Presentation.swift */; };
+		C1630000000000000100001A /* QuitProtection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1630000000000000200001A /* QuitProtection.swift */; };
+		C1640000000000000100001A /* FileExchange.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1640000000000000200001A /* FileExchange.swift */; };
+		C1650000000000000100001A /* FileQuarantine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1650000000000000200001A /* FileQuarantine.swift */; };
+		D10000000000000000000001 /* VectorscanRegex.swift in Sources */ = {isa = PBXBuildFile; fileRef = D20000000000000000000001 /* VectorscanRegex.swift */; };
+		D10000000000000000000002 /* VectorscanBridge in Frameworks */ = {isa = PBXBuildFile; productRef = D50000000000000000000001 /* VectorscanBridge */; };
+		D10000000000000000000003 /* VectorscanBridge in Frameworks */ = {isa = PBXBuildFile; productRef = D50000000000000000000002 /* VectorscanBridge */; };
+		D31B59CC721958149D58B2F5 /* LocalVolumeBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77EFC24AF9725F5B95F6CD51 /* LocalVolumeBar.swift */; };
+		D3B1589F9AE058049C567CB6 /* PanelTabStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6498EFE4980587987135C54 /* PanelTabStrip.swift */; };
+		D44000000000000000000001 /* RemoteTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D44000000000000000000002 /* RemoteTransfer.swift */; };
+		D4400000000000000000785B /* FTPTransferService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4400000000000000000785A /* FTPTransferService.swift */; };
+		D4400000000000000000848B /* RemoteTransferTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4400000000000000000848A /* RemoteTransferTests.swift */; };
+		D4400000000000000000255B /* ProFTPDTestServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4400000000000000000255A /* ProFTPDTestServer.swift */; };
+		D44000000000000000008C8B /* RemoteTransferEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D44000000000000000008C8A /* RemoteTransferEngine.swift */; };
+		D85054C56CFF5AF3A7FA37C3 /* ItemInformationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 024EA3ACECC25603A2D113F9 /* ItemInformationSheet.swift */; };
+		DAD222B758DB528D84094884 /* AppModel+Connections.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F0B4C205BA506D92EA4865 /* AppModel+Connections.swift */; };
+		E10000000000000000000001 /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = E40000000000000000000001 /* Localizable.stringsdict */; };
+		E10900000000000000000001 /* TransferConfirmation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10900000000000000000002 /* TransferConfirmation.swift */; };
+		E11100000000000000000001 /* FunctionKeyBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E11100000000000000000002 /* FunctionKeyBar.swift */; };
+		E12600000000000000000001 /* PermissionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E12600000000000000000011 /* PermissionService.swift */; };
+		E12600000000000000000002 /* PermissionEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E12600000000000000000012 /* PermissionEditorSheet.swift */; };
+		E23000000000000000000001 /* TerminalUtility.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23000000000000000000002 /* TerminalUtility.swift */; };
+		E23000000000000000000003 /* SwiftTerm in Frameworks */ = {isa = PBXBuildFile; productRef = E23000000000000000000004 /* SwiftTerm */; };
+		E23000000000000000000006 /* Sources/RangeCommander/Resources/SwiftTermDependencyLicenses.txt in Resources */ = {isa = PBXBuildFile; fileRef = E23000000000000000000007 /* Sources/RangeCommander/Resources/SwiftTermDependencyLicenses.txt */; };
+		E23000000000000000000008 /* TerminalUtilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E23000000000000000000009 /* TerminalUtilityTests.swift */; };
+		E55000000000000000000001 /* LibSSH2Bridge in Frameworks */ = {isa = PBXBuildFile; productRef = E55000000000000000000003 /* LibSSH2Bridge */; };
+		E55000000000000000000002 /* LibSSH2Bridge in Frameworks */ = {isa = PBXBuildFile; productRef = E55000000000000000000004 /* LibSSH2Bridge */; };
+		E663A24F266E562CBA5E9497 /* NewFolderSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F37AFD164D55801B110A65E /* NewFolderSheet.swift */; };
+		E7C85C09BD4655A1B7FB69A1 /* BatchRenameSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 360ED59E4767541FB8D454B3 /* BatchRenameSheet.swift */; };
+		E7E92AFE2E395B7784FA9000 /* AppModel+FileOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65CAE882E8EC56D893552A1E /* AppModel+FileOperations.swift */; };
+		E88ED0CC859F5A86A5EA09BC /* AppModel+Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B82161E42A55ED5A11BD862 /* AppModel+Navigation.swift */; };
+		EC21433DA6045681B999D6E6 /* AppModel+Clipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0DEA95A9CA05023A034EB52 /* AppModel+Clipboard.swift */; };
+		F021D69BDA36570CAD71BC8B /* KeyEventBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7F690CD925D501CB938FD39 /* KeyEventBridge.swift */; };
+		F10000000000000000000001 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = F60000000000000000000001 /* KeyboardShortcuts */; };
+		F10000000000000000000002 /* Sources/RangeCommander/Resources/KeyboardShortcutsLicense.txt in Resources */ = {isa = PBXBuildFile; fileRef = F20000000000000000000001 /* Sources/RangeCommander/Resources/KeyboardShortcutsLicense.txt */; };
+		F11500000000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = F11500000000000000000004 /* InfoPlist.strings */; };
+		F1D94D6930AA4F1D00BD5184 /* FileIconGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D94D6730AA4F1D00BD5184 /* FileIconGridView.swift */; };
+		F1D94D6A30AA4F1D00BD5184 /* FileThumbnailCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D94D6830AA4F1D00BD5184 /* FileThumbnailCache.swift */; };
+		F1D94D6C30AA4F3D00BD5184 /* IconViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D94D6B30AA4F3D00BD5184 /* IconViewTests.swift */; };
+		F1D94E7239AB4F3D00BD5239 /* FunctionKeyBarStyleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1D94E7139AB4F3D00BD5239 /* FunctionKeyBarStyleTests.swift */; };
+		F4972A76609E5A63A476DE11 /* FileOperationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D97A932E6F51ED985308A8 /* FileOperationModels.swift */; };
+		F70000000000000000000001 /* FolderSizeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F70000000000000000000002 /* FolderSizeService.swift */; };
+		FE45A67B88F95713B2278F1D /* ArchivePanelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 903D35AFD98558F3954EA5E7 /* ArchivePanelView.swift */; };
+		FF9B073CC36A5F35A78D87F9 /* SearchSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CBD71A0153753D688E7ADE4 /* SearchSheet.swift */; };
+		C11600000000000001000001 /* ArchiveSelectionActionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000001 /* ArchiveSelectionActionTests.swift */; };
+		C11600000000000001000002 /* CopyConflictTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000002 /* CopyConflictTests.swift */; };
+		C11600000000000001000003 /* CoreBatchRenameTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000003 /* CoreBatchRenameTests.swift */; };
+		C11600000000000001000004 /* CoreClipboardAndDropTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000004 /* CoreClipboardAndDropTests.swift */; };
+		C11600000000000001000005 /* CoreDeletionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000005 /* CoreDeletionTests.swift */; };
+		C11600000000000001000006 /* CoreFavoritesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000006 /* CoreFavoritesTests.swift */; };
+		C11600000000000001000007 /* CoreFileComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000007 /* CoreFileComparisonTests.swift */; };
+		C11600000000000001000008 /* CoreFileCreationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000008 /* CoreFileCreationTests.swift */; };
+		C11600000000000001000009 /* CoreFileOperationQueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000009 /* CoreFileOperationQueueTests.swift */; };
+		C1160000000000000100000A /* CoreFileOperationSafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200000A /* CoreFileOperationSafetyTests.swift */; };
+		C1160000000000000100000B /* CoreFileTableDragTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200000B /* CoreFileTableDragTests.swift */; };
+		C1160000000000000100000C /* CoreFileTableSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200000C /* CoreFileTableSelectionTests.swift */; };
+		C1160000000000000100000D /* CoreFolderComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200000D /* CoreFolderComparisonTests.swift */; };
+		C1160000000000000100000E /* CoreFolderPermissionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200000E /* CoreFolderPermissionsTests.swift */; };
+		C1160000000000000100000F /* CoreFolderSizeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200000F /* CoreFolderSizeTests.swift */; };
+		C11600000000000001000010 /* CoreIdentityBoundFileOperationsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000010 /* CoreIdentityBoundFileOperationsTests.swift */; };
+		C11600000000000001000011 /* CoreKeyboardAndLocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000011 /* CoreKeyboardAndLocalizationTests.swift */; };
+		C11600000000000001000012 /* CorePanelNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000012 /* CorePanelNavigationTests.swift */; };
+		C11600000000000001000013 /* CorePanelSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000013 /* CorePanelSessionTests.swift */; };
+		C11600000000000001000014 /* CoreRemoteAndTabSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000014 /* CoreRemoteAndTabSessionTests.swift */; };
+		C11600000000000001000015 /* CoreSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000015 /* CoreSearchTests.swift */; };
+		C11600000000000001000016 /* CoreTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000016 /* CoreTestSupport.swift */; };
+		C24800000000000001000016 /* IsolatedTestDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = C24800000000000002000016 /* IsolatedTestDefaults.swift */; };
+		C11600000000000001000017 /* CoreTransferHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000017 /* CoreTransferHistoryTests.swift */; };
+		C11600000000000001000018 /* CoreTransferRetryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000018 /* CoreTransferRetryTests.swift */; };
+		C11600000000000001000019 /* FileMutationFootprintTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C11600000000000002000019 /* FileMutationFootprintTests.swift */; };
+		C1160000000000000100001A /* FolderSynchronizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200001A /* FolderSynchronizationTests.swift */; };
+		C1160000000000000100001B /* NativeRecursiveCopyProgressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200001B /* NativeRecursiveCopyProgressTests.swift */; };
+		C1160000000000000100001C /* SearchDisplayStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200001C /* SearchDisplayStateTests.swift */; };
+		C1160000000000000100001D /* CopyFailureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200001D /* CopyFailureTests.swift */; };
+		C1630000000000000100001B /* QuitProtectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1630000000000000200001B /* QuitProtectionTests.swift */; };
+		C1640000000000000100001B /* FileExchangeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1640000000000000200001B /* FileExchangeTests.swift */; };
+		C1860000000000000100001A /* ClipboardAndDragLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1860000000000000200001A /* ClipboardAndDragLinkTests.swift */; };
+		C1660000000000000100001B /* BrokenSymlinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1660000000000000200001B /* BrokenSymlinkTests.swift */; };
+		C1670000000000000100001B /* RenameTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1670000000000000200001B /* RenameTests.swift */; };
+		C1680000000000000100001C /* OperationErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1680000000000000200001C /* OperationErrorTests.swift */; };
+		C1700000000000000100001E /* FileOperationEngine+Move.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1700000000000000200001E /* FileOperationEngine+Move.swift */; };
+		C1710000000000000100001E /* FileOperationEngine+VolumeMove.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1710000000000000200001E /* FileOperationEngine+VolumeMove.swift */; };
+		C1700000000000000100001F /* MoveConflictTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1700000000000000200001F /* MoveConflictTests.swift */; };
+		C1710000000000000100001F /* VolumeMoveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1710000000000000200001F /* VolumeMoveTests.swift */; };
+		C1690000000000000100001D /* CloneCopyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1690000000000000200001D /* CloneCopyTests.swift */; };
+		C1660000000000000100001C /* PermanentDeletionLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1660000000000000200001C /* PermanentDeletionLinkTests.swift */; };
+		C1650000000000000100001B /* FileQuarantineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1650000000000000200001B /* FileQuarantineTests.swift */; };
+		C1160000000000000100001E /* CopyOwnershipTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1160000000000000200001E /* CopyOwnershipTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A80000000000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A90000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A50000000000000000000001;
+			remoteInfo = RangeCommander;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		024EA3ACECC25603A2D113F9 /* ItemInformationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemInformationSheet.swift; sourceTree = "<group>"; };
+		0F37AFD164D55801B110A65E /* NewFolderSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewFolderSheet.swift; sourceTree = "<group>"; };
+		1372211908915584869C4331 /* AppModel+Archives.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Archives.swift"; sourceTree = "<group>"; };
+		1FEFB1CD24C751D685235EA2 /* FavoriteFolders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteFolders.swift; sourceTree = "<group>"; };
+		24F0B4C205BA506D92EA4865 /* AppModel+Connections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Connections.swift"; sourceTree = "<group>"; };
+		29B697EBD99450619AA8AB30 /* AppModel+Search.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Search.swift"; sourceTree = "<group>"; };
+		360ED59E4767541FB8D454B3 /* BatchRenameSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchRenameSheet.swift; sourceTree = "<group>"; };
+		3CBD71A0153753D688E7ADE4 /* SearchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchSheet.swift; sourceTree = "<group>"; };
+		41387753470059AF9DB5A553 /* AppModel+Comparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Comparison.swift"; sourceTree = "<group>"; };
+		C72BD4778B724D028C779333 /* AppModel+Volumes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Volumes.swift"; sourceTree = "<group>"; };
+		43D97A932E6F51ED985308A8 /* FileOperationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileOperationModels.swift; sourceTree = "<group>"; };
+		4487BD11E220526E84519C80 /* FolderComparisonSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderComparisonSheet.swift; sourceTree = "<group>"; };
+		4F6604E601F65E9DB13E2951 /* AppModel+Presentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Presentation.swift"; sourceTree = "<group>"; };
+		C1630000000000000200001A /* QuitProtection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitProtection.swift; sourceTree = "<group>"; };
+		C1640000000000000200001A /* FileExchange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileExchange.swift; sourceTree = "<group>"; };
+		C1650000000000000200001A /* FileQuarantine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileQuarantine.swift; sourceTree = "<group>"; };
+		52957A8741545CA99990BFFD /* AppModel+Inspection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Inspection.swift"; sourceTree = "<group>"; };
+		57E8E70B75DF5FAF99CAE454 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		5A0000000000000000000004 /* Sources/RangeCommander/Resources/SparkleLicense.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Sources/RangeCommander/Resources/SparkleLicense.txt; sourceTree = SOURCE_ROOT; };
+		5A0000000000000000000006 /* AppUpdater.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdater.swift; sourceTree = "<group>"; };
+		5A0000000000000000000008 /* AppUpdaterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdaterTests.swift; sourceTree = "<group>"; };
+		5B82161E42A55ED5A11BD862 /* AppModel+Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Navigation.swift"; sourceTree = "<group>"; };
+		5C1D587B62F6563E910630C4 /* NewFileSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewFileSheet.swift; sourceTree = "<group>"; };
+		65CAE882E8EC56D893552A1E /* AppModel+FileOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+FileOperations.swift"; sourceTree = "<group>"; };
+		73954023B72751D896BEE3BF /* FilePanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilePanelView.swift; sourceTree = "<group>"; };
+		77EFC24AF9725F5B95F6CD51 /* LocalVolumeBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalVolumeBar.swift; sourceTree = "<group>"; };
+		903D35AFD98558F3954EA5E7 /* ArchivePanelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchivePanelView.swift; sourceTree = "<group>"; };
+		920000000000000000000000 /* BoundedFileSystemWork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoundedFileSystemWork.swift; sourceTree = "<group>"; };
+		920000000000000000000001 /* MountedVolumeTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MountedVolumeTable.swift; sourceTree = "<group>"; };
+		9D5D528F102E545986D19850 /* AppModel+Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Session.swift"; sourceTree = "<group>"; };
+		9896467AAFEB4EBA8C3475AE /* AppModel+ExternalOpen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+ExternalOpen.swift"; sourceTree = "<group>"; };
+		A0DEA95A9CA05023A034EB52 /* AppModel+Clipboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Clipboard.swift"; sourceTree = "<group>"; };
+		A20000000000000000000001 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A20000000000000000000002 /* BatchRenameService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatchRenameService.swift; sourceTree = "<group>"; };
+		A20000000000000000000003 /* FileSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSystem.swift; sourceTree = "<group>"; };
+		A20000000000000000000004 /* RangeCommanderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeCommanderApp.swift; sourceTree = "<group>"; };
+		A20000000000000000000005 /* SafeFileOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafeFileOperations.swift; sourceTree = "<group>"; };
+		A20000000000000000000006 /* SearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchService.swift; sourceTree = "<group>"; };
+		A20000000000000000000007 /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		A20000000000000000000008 /* RangeCommanderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RangeCommanderTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000009 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
+		A2000000000000000000000A /* RangeCommander.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = RangeCommander.app; path = RangeCommanderDev.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000000000000000000000B /* RangeCommanderTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RangeCommanderTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2000000000000000000000C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2000000000000000000000D /* FileTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTableView.swift; sourceTree = "<group>"; };
+		BA0A002406F24CD1B7DB9D7B /* FileTableSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTableSupport.swift; sourceTree = "<group>"; };
+		2E8B1CABA77E4E0EBE6C53D8 /* FileClipboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileClipboard.swift; sourceTree = "<group>"; };
+		01F68E2391AE46ABA6B582F3 /* FileDropPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileDropPlanner.swift; sourceTree = "<group>"; };
+		AAECA178C51B47AA9171E47C /* FileTableView+Coordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FileTableView+Coordinator.swift"; sourceTree = "<group>"; };
+		8ED562697A484CB982BD0671 /* FileTableCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTableCells.swift; sourceTree = "<group>"; };
+		D23F4D87A9744B569B3A9457 /* LocalFileOperationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalFileOperationModels.swift; sourceTree = "<group>"; };
+		D69C4959F8814060AD217837 /* PermanentFileDeletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermanentFileDeletion.swift; sourceTree = "<group>"; };
+		F40501B1C9C84234AFA60E4D /* OperationHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationHistory.swift; sourceTree = "<group>"; };
+		FA3539CE0C6A4486A1ADF1FE /* FileOperationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileOperationEngine.swift; sourceTree = "<group>"; };
+		969DB0A4FEF14866B29097D7 /* FileOperationEngine+Copy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FileOperationEngine+Copy.swift"; sourceTree = "<group>"; };
+		A2000000000000000000000E /* FolderPermissionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderPermissionStore.swift; sourceTree = "<group>"; };
+		A20000000000000000000010 /* PreviewService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewService.swift; sourceTree = "<group>"; };
+		A20000000000000000000011 /* PreviewServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewServiceTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000012 /* SMBConnectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMBConnectionService.swift; sourceTree = "<group>"; };
+		A20000000000000000000013 /* SMBConnectionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMBConnectionServiceTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000014 /* RemoteFileProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteFileProvider.swift; sourceTree = "<group>"; };
+		A20000000000000000000015 /* ArchiveService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveService.swift; sourceTree = "<group>"; };
+		A20000000000000000000016 /* FTPConnectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FTPConnectionService.swift; sourceTree = "<group>"; };
+		A20000000000000000000017 /* ArchiveServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveServiceTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000018 /* FTPConnectionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FTPConnectionServiceTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000019 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = AppIcon.icns; sourceTree = "<group>"; };
+		A2000000000000000000001A /* ContentViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewer.swift; sourceTree = "<group>"; };
+		A2000000000000000000001B /* ContentViewerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewerTests.swift; sourceTree = "<group>"; };
+		A2000000000000000000001C /* FTPConnectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FTPConnectionManager.swift; sourceTree = "<group>"; };
+		A2000000000000000000001D /* FTPConnectionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FTPConnectionManagerTests.swift; sourceTree = "<group>"; };
+		A2000000000000000000001E /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
+		A2000000000000000000001F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A20000000000000000000020 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A20000000000000000000021 /* QuickSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSearch.swift; sourceTree = "<group>"; };
+		A20000000000000000000022 /* QuickSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickSearchTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000023 /* FolderComparisonService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderComparisonService.swift; sourceTree = "<group>"; };
+		A20000000000000000000024 /* FolderCopyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderCopyService.swift; sourceTree = "<group>"; };
+		A20000000000000000000025 /* FileContentComparisonService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileContentComparisonService.swift; sourceTree = "<group>"; };
+		A20000000000000000000027 /* ZIPBrowserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZIPBrowserTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000029 /* LibArchiveIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibArchiveIntegrationTests.swift; sourceTree = "<group>"; };
+		A2000000000000000000002A /* Fixtures/tiny.tar */ = {isa = PBXFileReference; lastKnownFileType = archive.tar; path = Fixtures/tiny.tar; sourceTree = "<group>"; };
+		A2000000000000000000002B /* Fixtures/tiny.tar.gz */ = {isa = PBXFileReference; lastKnownFileType = archive.gzip; path = Fixtures/tiny.tar.gz; sourceTree = "<group>"; };
+		A2000000000000000000002C /* ThirdPartyNotices.md */ = {isa = PBXFileReference; lastKnownFileType = text; path = ThirdPartyNotices.md; sourceTree = SOURCE_ROOT; };
+		A2000000000000000000002D /* ArchiveBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveBrowser.swift; sourceTree = "<group>"; };
+		A2000000000000000000002E /* TARBrowserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TARBrowserTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000031 /* ArchiveCopyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveCopyService.swift; sourceTree = "<group>"; };
+		A20000000000000000000032 /* FileByteComparisonService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileByteComparisonService.swift; sourceTree = "<group>"; };
+		A20000000000000000000033 /* FileContentComparisonSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileContentComparisonSheet.swift; sourceTree = "<group>"; };
+		A200000000000000000000E1 /* FileChecksumService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileChecksumService.swift; sourceTree = "<group>"; };
+		A20000000000000000000207 /* ChecksumList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChecksumList.swift; sourceTree = "<group>"; };
+		A20000000000000000000219 /* RemoteEdit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteEdit.swift; sourceTree = "<group>"; };
+		A20000000000000000000226 /* PathCompletion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathCompletion.swift; sourceTree = "<group>"; };
+		A20000000000000000000227 /* QuickViewPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickViewPanel.swift; sourceTree = "<group>"; };
+		A200000000000000000000E2 /* FileChecksumSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileChecksumSheet.swift; sourceTree = "<group>"; };
+		A2E74CF83FBA5E3D9FF64733 /* PanelModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelModel.swift; sourceTree = "<group>"; };
+		B17000000000000000000002 /* FolderCopyTransaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderCopyTransaction.swift; sourceTree = "<group>"; };
+		B20000000000000000000001 /* Fixtures/libarchive-rar4.rar */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/libarchive-rar4.rar"; sourceTree = "<group>"; };
+		B20000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/libarchive-rar5-stored.rar"; sourceTree = "<group>"; };
+		B20000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/libarchive-7zip-copy.7z"; sourceTree = "<group>"; };
+		B20000000000000000000004 /* Fixtures/FTP */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures/FTP; sourceTree = "<group>"; };
+		B6498EFE4980587987135C54 /* PanelTabStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelTabStrip.swift; sourceTree = "<group>"; };
+		C20000000000000000000001 /* SFTPConnectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFTPConnectionService.swift; sourceTree = "<group>"; };
+		C20000000000000000000002 /* SFTPConnectionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFTPConnectionServiceTests.swift; sourceTree = "<group>"; };
+		C20000000000000000000004 /* SFTPConnectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFTPConnectionManager.swift; sourceTree = "<group>"; };
+		C4EFB32C677F5BF89CA7D031 /* AppModel+Transfers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Transfers.swift"; sourceTree = "<group>"; };
+		C6E6217D9991502DB3D8F87D /* SMBConnectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMBConnectionSheet.swift; sourceTree = "<group>"; };
+		D20000000000000000000001 /* VectorscanRegex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VectorscanRegex.swift; sourceTree = "<group>"; };
+		D44000000000000000000002 /* RemoteTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTransfer.swift; sourceTree = "<group>"; };
+		D4400000000000000000785A /* FTPTransferService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FTPTransferService.swift; sourceTree = "<group>"; };
+		D4400000000000000000848A /* RemoteTransferTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTransferTests.swift; sourceTree = "<group>"; };
+		D4400000000000000000255A /* ProFTPDTestServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProFTPDTestServer.swift; sourceTree = "<group>"; };
+		D44000000000000000008C8A /* RemoteTransferEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTransferEngine.swift; sourceTree = "<group>"; };
+		D566796765D95E699150FBE3 /* TransferStatusStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferStatusStrip.swift; sourceTree = "<group>"; };
+		E10900000000000000000002 /* TransferConfirmation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransferConfirmation.swift; sourceTree = "<group>"; };
+		E11100000000000000000002 /* FunctionKeyBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FunctionKeyBar.swift; sourceTree = "<group>"; };
+		E12600000000000000000011 /* PermissionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionService.swift; sourceTree = "<group>"; };
+		E12600000000000000000012 /* PermissionEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionEditorSheet.swift; sourceTree = "<group>"; };
+		E20000000000000000000001 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = en; path = en.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		E20000000000000000000002 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = cs; path = cs.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		E23000000000000000000002 /* TerminalUtility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalUtility.swift; sourceTree = "<group>"; };
+		E23000000000000000000007 /* Sources/RangeCommander/Resources/SwiftTermDependencyLicenses.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Sources/RangeCommander/Resources/SwiftTermDependencyLicenses.txt; sourceTree = SOURCE_ROOT; };
+		E23000000000000000000009 /* TerminalUtilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerminalUtilityTests.swift; sourceTree = "<group>"; };
+		E7F690CD925D501CB938FD39 /* KeyEventBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyEventBridge.swift; sourceTree = "<group>"; };
+		ECB738E1EF865372B21CC523 /* FolderSizeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSizeSheet.swift; sourceTree = "<group>"; };
+		EF04397BEE955FB180CBAB6B /* NavigationToolbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationToolbar.swift; sourceTree = "<group>"; };
+		F11500000000000000000002 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F11500000000000000000003 /* cs */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = cs; path = cs.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		F1D94D6730AA4F1D00BD5184 /* FileIconGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FileIconGridView.swift; path = Sources/RangeCommander/FileIconGridView.swift; sourceTree = "<group>"; };
+		F1D94D6830AA4F1D00BD5184 /* FileThumbnailCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FileThumbnailCache.swift; path = Sources/RangeCommander/FileThumbnailCache.swift; sourceTree = "<group>"; };
+		F1D94D6B30AA4F3D00BD5184 /* IconViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IconViewTests.swift; path = Tests/RangeCommanderTests/IconViewTests.swift; sourceTree = "<group>"; };
+		F1D94E7139AB4F3D00BD5239 /* FunctionKeyBarStyleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FunctionKeyBarStyleTests.swift; path = Tests/RangeCommanderTests/FunctionKeyBarStyleTests.swift; sourceTree = "<group>"; };
+		F20000000000000000000001 /* Sources/RangeCommander/Resources/KeyboardShortcutsLicense.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = Sources/RangeCommander/Resources/KeyboardShortcutsLicense.txt; sourceTree = SOURCE_ROOT; };
+		F70000000000000000000002 /* FolderSizeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSizeService.swift; sourceTree = "<group>"; };
+		FB9C4F690CA05E50BB42A93A /* SingleRenameSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SingleRenameSheet.swift; sourceTree = "<group>"; };
+		C11600000000000002000001 /* ArchiveSelectionActionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveSelectionActionTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000002 /* CopyConflictTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyConflictTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000003 /* CoreBatchRenameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreBatchRenameTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000004 /* CoreClipboardAndDropTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreClipboardAndDropTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000005 /* CoreDeletionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreDeletionTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000006 /* CoreFavoritesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFavoritesTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000007 /* CoreFileComparisonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFileComparisonTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000008 /* CoreFileCreationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFileCreationTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000009 /* CoreFileOperationQueueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFileOperationQueueTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200000A /* CoreFileOperationSafetyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFileOperationSafetyTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200000B /* CoreFileTableDragTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFileTableDragTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200000C /* CoreFileTableSelectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFileTableSelectionTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200000D /* CoreFolderComparisonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFolderComparisonTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200000E /* CoreFolderPermissionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFolderPermissionsTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200000F /* CoreFolderSizeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreFolderSizeTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000010 /* CoreIdentityBoundFileOperationsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreIdentityBoundFileOperationsTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000011 /* CoreKeyboardAndLocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreKeyboardAndLocalizationTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000012 /* CorePanelNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePanelNavigationTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000013 /* CorePanelSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CorePanelSessionTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000014 /* CoreRemoteAndTabSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreRemoteAndTabSessionTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000015 /* CoreSearchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreSearchTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000016 /* CoreTestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreTestSupport.swift; sourceTree = "<group>"; };
+		C24800000000000002000016 /* IsolatedTestDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IsolatedTestDefaults.swift; sourceTree = "<group>"; };
+		C11600000000000002000017 /* CoreTransferHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreTransferHistoryTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000018 /* CoreTransferRetryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreTransferRetryTests.swift; sourceTree = "<group>"; };
+		C11600000000000002000019 /* FileMutationFootprintTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileMutationFootprintTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200001A /* FolderSynchronizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderSynchronizationTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200001B /* NativeRecursiveCopyProgressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeRecursiveCopyProgressTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200001C /* SearchDisplayStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchDisplayStateTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200001D /* CopyFailureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyFailureTests.swift; sourceTree = "<group>"; };
+		C1630000000000000200001B /* QuitProtectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuitProtectionTests.swift; sourceTree = "<group>"; };
+		C1640000000000000200001B /* FileExchangeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileExchangeTests.swift; sourceTree = "<group>"; };
+		C1860000000000000200001A /* ClipboardAndDragLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipboardAndDragLinkTests.swift; sourceTree = "<group>"; };
+		C1660000000000000200001B /* BrokenSymlinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrokenSymlinkTests.swift; sourceTree = "<group>"; };
+		C1670000000000000200001B /* RenameTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenameTests.swift; sourceTree = "<group>"; };
+		C1680000000000000200001C /* OperationErrorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OperationErrorTests.swift; sourceTree = "<group>"; };
+		C1700000000000000200001E /* FileOperationEngine+Move.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FileOperationEngine+Move.swift"; sourceTree = "<group>"; };
+		C1710000000000000200001E /* FileOperationEngine+VolumeMove.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FileOperationEngine+VolumeMove.swift"; sourceTree = "<group>"; };
+		C1700000000000000200001F /* MoveConflictTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveConflictTests.swift; sourceTree = "<group>"; };
+		C1710000000000000200001F /* VolumeMoveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeMoveTests.swift; sourceTree = "<group>"; };
+		C1690000000000000200001D /* CloneCopyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloneCopyTests.swift; sourceTree = "<group>"; };
+		C1660000000000000200001C /* PermanentDeletionLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermanentDeletionLinkTests.swift; sourceTree = "<group>"; };
+		C1650000000000000200001B /* FileQuarantineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileQuarantineTests.swift; sourceTree = "<group>"; };
+		C1160000000000000200001E /* CopyOwnershipTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyOwnershipTests.swift; sourceTree = "<group>"; };
+		D7A100000000000000000001 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000001 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = de; path = de.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000001 /* de */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = de; path = de.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000002 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000002 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ar; path = ar.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000002 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000003 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000003 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = es; path = es.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000003 /* es */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = es; path = es.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000004 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000004 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = fr; path = fr.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000004 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000005 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000005 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = it; path = it.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000005 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000006 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		D7A200000000000000000006 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = "pt-BR"; path = "pt-BR.lproj/Localizable.stringsdict"; sourceTree = "<group>"; };
+		D7A300000000000000000006 /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D7A100000000000000000007 /* pt-PT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		D7A200000000000000000007 /* pt-PT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = "pt-PT"; path = "pt-PT.lproj/Localizable.stringsdict"; sourceTree = "<group>"; };
+		D7A300000000000000000007 /* pt-PT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D7A100000000000000000008 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000008 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = nl; path = nl.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000008 /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000009 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000009 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = pl; path = pl.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000009 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000000A /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000000A /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ru; path = ru.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000000A /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000000B /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000000B /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = uk; path = uk.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000000B /* uk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = uk; path = uk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000000C /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sk; path = sk.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000000C /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = sk; path = sk.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000000C /* sk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sk; path = sk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000000D /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000000D /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = hu; path = hu.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000000D /* hu */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hu; path = hu.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000000E /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000000E /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ro; path = ro.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000000E /* ro */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ro; path = ro.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000000F /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = bg.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000000F /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = bg; path = bg.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000000F /* bg */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bg; path = bg.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000010 /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000010 /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = hr; path = hr.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000010 /* hr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hr; path = hr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000011 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sr; path = sr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000011 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = sr; path = sr.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000011 /* sr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sr; path = sr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000012 /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000012 /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = sl; path = sl.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000012 /* sl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sl; path = sl.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000013 /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000013 /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = sv; path = sv.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000013 /* sv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sv; path = sv.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000014 /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = da.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000014 /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = da; path = da.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000014 /* da */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = da; path = da.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000015 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000015 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = nb; path = nb.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000015 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000016 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000016 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ja; path = ja.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000016 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000017 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		D7A200000000000000000017 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.stringsdict"; sourceTree = "<group>"; };
+		D7A300000000000000000017 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D7A100000000000000000018 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		D7A200000000000000000018 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.stringsdict"; sourceTree = "<group>"; };
+		D7A300000000000000000018 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		D7A100000000000000000019 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000019 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = tr; path = tr.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000019 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000001A /* ca */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ca; path = ca.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000001A /* ca */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ca; path = ca.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000001A /* ca */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ca; path = ca.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000001B /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000001B /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ko; path = ko.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000001B /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000001C /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000001C /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = el; path = el.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000001C /* el */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = el; path = el.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000001D /* et */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = et; path = et.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000001D /* et */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = et; path = et.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000001D /* et */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = et; path = et.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000001E /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000001E /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = lt; path = lt.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000001E /* lt */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lt; path = lt.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000001F /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000001F /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = hi; path = hi.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000001F /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000020 /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000020 /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = lv; path = lv.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000020 /* lv */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = lv; path = lv.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000021 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000021 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = fi; path = fi.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000021 /* fi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fi; path = fi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000022 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000022 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = id; path = id.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000022 /* id */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = id; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000023 /* ms */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ms; path = ms.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000023 /* ms */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ms; path = ms.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000023 /* ms */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ms; path = ms.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000024 /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = fa.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000024 /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = fa; path = fa.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000024 /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = fa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000025 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000025 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = vi; path = vi.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000025 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000026 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000026 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = he; path = he.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000026 /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000027 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000027 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = th; path = th.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000027 /* th */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = th; path = th.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000028 /* mr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = mr; path = mr.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000028 /* mr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = mr; path = mr.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000028 /* mr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = mr; path = mr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000029 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000029 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ur; path = ur.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000029 /* ur */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ur; path = ur.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000002A /* kk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = kk; path = kk.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000002A /* kk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = kk; path = kk.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000002A /* kk */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = kk; path = kk.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000002B /* ta */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ta; path = ta.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000002B /* ta */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ta; path = ta.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000002B /* ta */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ta; path = ta.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000002C /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sw; path = sw.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000002C /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = sw; path = sw.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000002C /* sw */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = sw; path = sw.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000002D /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000002D /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = bn; path = bn.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000002D /* bn */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = bn; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000002E /* fil */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fil; path = fil.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000002E /* fil */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = fil; path = fil.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000002E /* fil */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fil; path = fil.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A10000000000000000002F /* te */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = te; path = te.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A20000000000000000002F /* te */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = te; path = te.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A30000000000000000002F /* te */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = te; path = te.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D7A100000000000000000030 /* pa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pa; path = pa.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D7A200000000000000000030 /* pa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = pa; path = pa.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
+		D7A300000000000000000030 /* pa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pa; path = pa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A30000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000026 /* LibArchiveBridge in Frameworks */,
+				A1000000000000000000002F /* LibCurlBridge in Frameworks */,
+				E55000000000000000000001 /* LibSSH2Bridge in Frameworks */,
+				D10000000000000000000002 /* VectorscanBridge in Frameworks */,
+				F10000000000000000000001 /* KeyboardShortcuts in Frameworks */,
+				E23000000000000000000003 /* SwiftTerm in Frameworks */,
+				5A0000000000000000000003 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A30000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000009 /* XCTest.framework in Frameworks */,
+				A10000000000000000000024 /* ZIPFoundation in Frameworks */,
+				A10000000000000000000027 /* LibArchiveBridge in Frameworks */,
+				A10000000000000000000030 /* LibCurlBridge in Frameworks */,
+				E55000000000000000000002 /* LibSSH2Bridge in Frameworks */,
+				D10000000000000000000003 /* VectorscanBridge in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A40000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000002 /* Sources */,
+				A40000000000000000000003 /* Tests */,
+				A40000000000000000000004 /* Resources */,
+				A40000000000000000000005 /* Products */,
+				A40000000000000000000008 /* Frameworks */,
+				F1D94D6730AA4F1D00BD5184 /* FileIconGridView.swift */,
+				F1D94D6830AA4F1D00BD5184 /* FileThumbnailCache.swift */,
+				F1D94D6B30AA4F3D00BD5184 /* IconViewTests.swift */,
+				F1D94E7139AB4F3D00BD5239 /* FunctionKeyBarStyleTests.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		A40000000000000000000002 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000006 /* RangeCommander */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000003 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				A40000000000000000000007 /* RangeCommanderTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000004 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000002C /* ThirdPartyNotices.md */,
+				A2000000000000000000000C /* Info.plist */,
+				A20000000000000000000019 /* AppIcon.icns */,
+				F20000000000000000000001 /* Sources/RangeCommander/Resources/KeyboardShortcutsLicense.txt */,
+				E23000000000000000000007 /* Sources/RangeCommander/Resources/SwiftTermDependencyLicenses.txt */,
+				5A0000000000000000000004 /* Sources/RangeCommander/Resources/SparkleLicense.txt */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000A /* RangeCommander.app */,
+				A2000000000000000000000B /* RangeCommanderTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000006 /* RangeCommander */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000001 /* AppModel.swift */,
+				4F6604E601F65E9DB13E2951 /* AppModel+Presentation.swift */,
+				C1630000000000000200001A /* QuitProtection.swift */,
+				C1640000000000000200001A /* FileExchange.swift */,
+				C1650000000000000200001A /* FileQuarantine.swift */,
+				9D5D528F102E545986D19850 /* AppModel+Session.swift */,
+				9896467AAFEB4EBA8C3475AE /* AppModel+ExternalOpen.swift */,
+				29B697EBD99450619AA8AB30 /* AppModel+Search.swift */,
+				52957A8741545CA99990BFFD /* AppModel+Inspection.swift */,
+				41387753470059AF9DB5A553 /* AppModel+Comparison.swift */,
+				C72BD4778B724D028C779333 /* AppModel+Volumes.swift */,
+				24F0B4C205BA506D92EA4865 /* AppModel+Connections.swift */,
+				A0DEA95A9CA05023A034EB52 /* AppModel+Clipboard.swift */,
+				C4EFB32C677F5BF89CA7D031 /* AppModel+Transfers.swift */,
+				E10900000000000000000002 /* TransferConfirmation.swift */,
+				E11100000000000000000002 /* FunctionKeyBar.swift */,
+				65CAE882E8EC56D893552A1E /* AppModel+FileOperations.swift */,
+				5B82161E42A55ED5A11BD862 /* AppModel+Navigation.swift */,
+				1FEFB1CD24C751D685235EA2 /* FavoriteFolders.swift */,
+				1372211908915584869C4331 /* AppModel+Archives.swift */,
+				43D97A932E6F51ED985308A8 /* FileOperationModels.swift */,
+				A2E74CF83FBA5E3D9FF64733 /* PanelModel.swift */,
+				A20000000000000000000002 /* BatchRenameService.swift */,
+				A20000000000000000000003 /* FileSystem.swift */,
+				A20000000000000000000004 /* RangeCommanderApp.swift */,
+				5A0000000000000000000006 /* AppUpdater.swift */,
+				A20000000000000000000005 /* SafeFileOperations.swift */,
+				A20000000000000000000006 /* SearchService.swift */,
+				A2000000000000000000000D /* FileTableView.swift */,
+				BA0A002406F24CD1B7DB9D7B /* FileTableSupport.swift */,
+				2E8B1CABA77E4E0EBE6C53D8 /* FileClipboard.swift */,
+				01F68E2391AE46ABA6B582F3 /* FileDropPlanner.swift */,
+				AAECA178C51B47AA9171E47C /* FileTableView+Coordinator.swift */,
+				8ED562697A484CB982BD0671 /* FileTableCells.swift */,
+				D23F4D87A9744B569B3A9457 /* LocalFileOperationModels.swift */,
+				D69C4959F8814060AD217837 /* PermanentFileDeletion.swift */,
+				F40501B1C9C84234AFA60E4D /* OperationHistory.swift */,
+				FA3539CE0C6A4486A1ADF1FE /* FileOperationEngine.swift */,
+				969DB0A4FEF14866B29097D7 /* FileOperationEngine+Copy.swift */,
+				C1700000000000000200001E /* FileOperationEngine+Move.swift */,
+				C1710000000000000200001E /* FileOperationEngine+VolumeMove.swift */,
+				A2000000000000000000000E /* FolderPermissionStore.swift */,
+				A20000000000000000000010 /* PreviewService.swift */,
+				A20000000000000000000012 /* SMBConnectionService.swift */,
+				920000000000000000000001 /* MountedVolumeTable.swift */,
+				920000000000000000000000 /* BoundedFileSystemWork.swift */,
+				A20000000000000000000014 /* RemoteFileProvider.swift */,
+				A20000000000000000000015 /* ArchiveService.swift */,
+				A20000000000000000000016 /* FTPConnectionService.swift */,
+				A2000000000000000000001A /* ContentViewer.swift */,
+				A2000000000000000000001C /* FTPConnectionManager.swift */,
+				A2000000000000000000001E /* Localization.swift */,
+				A20000000000000000000021 /* QuickSearch.swift */,
+				A20000000000000000000023 /* FolderComparisonService.swift */,
+				A20000000000000000000024 /* FolderCopyService.swift */,
+				B17000000000000000000002 /* FolderCopyTransaction.swift */,
+				F70000000000000000000002 /* FolderSizeService.swift */,
+				A20000000000000000000025 /* FileContentComparisonService.swift */,
+				A20000000000000000000033 /* FileContentComparisonSheet.swift */,
+				A2000000000000000000002D /* ArchiveBrowser.swift */,
+				A20000000000000000000031 /* ArchiveCopyService.swift */,
+				A20000000000000000000032 /* FileByteComparisonService.swift */,
+				A200000000000000000000E2 /* FileChecksumSheet.swift */,
+				A200000000000000000000E1 /* FileChecksumService.swift */,
+				A20000000000000000000207 /* ChecksumList.swift */,
+				A20000000000000000000219 /* RemoteEdit.swift */,
+				A20000000000000000000226 /* PathCompletion.swift */,
+				A20000000000000000000227 /* QuickViewPanel.swift */,
+				D44000000000000000000002 /* RemoteTransfer.swift */,
+				D4400000000000000000785A /* FTPTransferService.swift */,
+				D44000000000000000008C8A /* RemoteTransferEngine.swift */,
+				C20000000000000000000001 /* SFTPConnectionService.swift */,
+				C20000000000000000000004 /* SFTPConnectionManager.swift */,
+				D20000000000000000000001 /* VectorscanRegex.swift */,
+				F11500000000000000000004 /* InfoPlist.strings */,
+				A40000000000000000000009 /* Localizable.strings */,
+				E40000000000000000000001 /* Localizable.stringsdict */,
+				A20000000000000000000007 /* Views.swift */,
+				E7F690CD925D501CB938FD39 /* KeyEventBridge.swift */,
+				4487BD11E220526E84519C80 /* FolderComparisonSheet.swift */,
+				E12600000000000000000011 /* PermissionService.swift */,
+				E12600000000000000000012 /* PermissionEditorSheet.swift */,
+				024EA3ACECC25603A2D113F9 /* ItemInformationSheet.swift */,
+				ECB738E1EF865372B21CC523 /* FolderSizeSheet.swift */,
+				5C1D587B62F6563E910630C4 /* NewFileSheet.swift */,
+				0F37AFD164D55801B110A65E /* NewFolderSheet.swift */,
+				3CBD71A0153753D688E7ADE4 /* SearchSheet.swift */,
+				360ED59E4767541FB8D454B3 /* BatchRenameSheet.swift */,
+				FB9C4F690CA05E50BB42A93A /* SingleRenameSheet.swift */,
+				C6E6217D9991502DB3D8F87D /* SMBConnectionSheet.swift */,
+				B6498EFE4980587987135C54 /* PanelTabStrip.swift */,
+				903D35AFD98558F3954EA5E7 /* ArchivePanelView.swift */,
+				73954023B72751D896BEE3BF /* FilePanelView.swift */,
+				77EFC24AF9725F5B95F6CD51 /* LocalVolumeBar.swift */,
+				EF04397BEE955FB180CBAB6B /* NavigationToolbar.swift */,
+				D566796765D95E699150FBE3 /* TransferStatusStrip.swift */,
+				57E8E70B75DF5FAF99CAE454 /* MainView.swift */,
+				E23000000000000000000002 /* TerminalUtility.swift */,
+			);
+			path = RangeCommander;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000007 /* RangeCommanderTests */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000029 /* LibArchiveIntegrationTests.swift */,
+				A2000000000000000000002A /* Fixtures/tiny.tar */,
+				A2000000000000000000002B /* Fixtures/tiny.tar.gz */,
+				B20000000000000000000001 /* Fixtures/libarchive-rar4.rar */,
+				B20000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar */,
+				B20000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z */,
+				B20000000000000000000004 /* Fixtures/FTP */,
+				A20000000000000000000008 /* RangeCommanderTests.swift */,
+				C1160000000000000200001E /* CopyOwnershipTests.swift */,
+				C1160000000000000200001D /* CopyFailureTests.swift */,
+				C1630000000000000200001B /* QuitProtectionTests.swift */,
+				C1640000000000000200001B /* FileExchangeTests.swift */,
+				C1660000000000000200001B /* BrokenSymlinkTests.swift */,
+				C1860000000000000200001A /* ClipboardAndDragLinkTests.swift */,
+				C1670000000000000200001B /* RenameTests.swift */,
+				C1680000000000000200001C /* OperationErrorTests.swift */,
+				C1690000000000000200001D /* CloneCopyTests.swift */,
+				C1700000000000000200001F /* MoveConflictTests.swift */,
+				C1710000000000000200001F /* VolumeMoveTests.swift */,
+				C1660000000000000200001C /* PermanentDeletionLinkTests.swift */,
+				C1650000000000000200001B /* FileQuarantineTests.swift */,
+				C1160000000000000200001C /* SearchDisplayStateTests.swift */,
+				C1160000000000000200001B /* NativeRecursiveCopyProgressTests.swift */,
+				C1160000000000000200001A /* FolderSynchronizationTests.swift */,
+				C11600000000000002000019 /* FileMutationFootprintTests.swift */,
+				C11600000000000002000018 /* CoreTransferRetryTests.swift */,
+				C11600000000000002000017 /* CoreTransferHistoryTests.swift */,
+				C11600000000000002000016 /* CoreTestSupport.swift */,
+				C24800000000000002000016 /* IsolatedTestDefaults.swift */,
+				C11600000000000002000015 /* CoreSearchTests.swift */,
+				C11600000000000002000014 /* CoreRemoteAndTabSessionTests.swift */,
+				C11600000000000002000013 /* CorePanelSessionTests.swift */,
+				C11600000000000002000012 /* CorePanelNavigationTests.swift */,
+				C11600000000000002000011 /* CoreKeyboardAndLocalizationTests.swift */,
+				C11600000000000002000010 /* CoreIdentityBoundFileOperationsTests.swift */,
+				C1160000000000000200000F /* CoreFolderSizeTests.swift */,
+				C1160000000000000200000E /* CoreFolderPermissionsTests.swift */,
+				C1160000000000000200000D /* CoreFolderComparisonTests.swift */,
+				C1160000000000000200000C /* CoreFileTableSelectionTests.swift */,
+				C1160000000000000200000B /* CoreFileTableDragTests.swift */,
+				C1160000000000000200000A /* CoreFileOperationSafetyTests.swift */,
+				C11600000000000002000009 /* CoreFileOperationQueueTests.swift */,
+				C11600000000000002000008 /* CoreFileCreationTests.swift */,
+				C11600000000000002000007 /* CoreFileComparisonTests.swift */,
+				C11600000000000002000006 /* CoreFavoritesTests.swift */,
+				C11600000000000002000005 /* CoreDeletionTests.swift */,
+				C11600000000000002000004 /* CoreClipboardAndDropTests.swift */,
+				C11600000000000002000003 /* CoreBatchRenameTests.swift */,
+				C11600000000000002000002 /* CopyConflictTests.swift */,
+				C11600000000000002000001 /* ArchiveSelectionActionTests.swift */,
+				E23000000000000000000009 /* TerminalUtilityTests.swift */,
+				A20000000000000000000011 /* PreviewServiceTests.swift */,
+				A20000000000000000000013 /* SMBConnectionServiceTests.swift */,
+				A20000000000000000000017 /* ArchiveServiceTests.swift */,
+				D4400000000000000000848A /* RemoteTransferTests.swift */,
+				D4400000000000000000255A /* ProFTPDTestServer.swift */,
+				A20000000000000000000018 /* FTPConnectionServiceTests.swift */,
+				A2000000000000000000001B /* ContentViewerTests.swift */,
+				A2000000000000000000001D /* FTPConnectionManagerTests.swift */,
+				A20000000000000000000022 /* QuickSearchTests.swift */,
+				A20000000000000000000027 /* ZIPBrowserTests.swift */,
+				A2000000000000000000002E /* TARBrowserTests.swift */,
+				C20000000000000000000002 /* SFTPConnectionServiceTests.swift */,
+				5A0000000000000000000008 /* AppUpdaterTests.swift */,
+			);
+			path = RangeCommanderTests;
+			sourceTree = "<group>";
+		};
+		A40000000000000000000008 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000009 /* XCTest.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A50000000000000000000001 /* RangeCommander */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B60000000000000000000002 /* Build configuration list for PBXNativeTarget "RangeCommander" */;
+			buildPhases = (
+				A30000000000000000000001 /* Frameworks */,
+				A70000000000000000000001 /* Sources */,
+				A70000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RangeCommander;
+			packageProductDependencies = (
+				A50000000000000000000007 /* LibArchiveBridge */,
+				A50000000000000000000009 /* LibCurlBridge */,
+				E55000000000000000000003 /* LibSSH2Bridge */,
+				D50000000000000000000001 /* VectorscanBridge */,
+				F60000000000000000000001 /* KeyboardShortcuts */,
+				E23000000000000000000004 /* SwiftTerm */,
+				5A0000000000000000000002 /* Sparkle */,
+			);
+			productName = RangeCommander;
+			productReference = A2000000000000000000000A /* RangeCommander.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A50000000000000000000002 /* RangeCommanderTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B60000000000000000000003 /* Build configuration list for PBXNativeTarget "RangeCommanderTests" */;
+			buildPhases = (
+				A30000000000000000000002 /* Frameworks */,
+				A70000000000000000000002 /* Sources */,
+				A70000000000000000000004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A80000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = RangeCommanderTests;
+			packageProductDependencies = (
+				A50000000000000000000004 /* ZIPFoundation */,
+				A50000000000000000000008 /* LibArchiveBridge */,
+				A5000000000000000000000A /* LibCurlBridge */,
+				E55000000000000000000004 /* LibSSH2Bridge */,
+				D50000000000000000000002 /* VectorscanBridge */,
+			);
+			productName = RangeCommanderTests;
+			productReference = A2000000000000000000000B /* RangeCommanderTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A90000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+			};
+			buildConfigurationList = B60000000000000000000001 /* Build configuration list for PBXProject "RangeCommander" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				cs,
+				de,
+				ar,
+				es,
+				fr,
+				it,
+				"pt-BR",
+				"pt-PT",
+				nl,
+				pl,
+				ru,
+				uk,
+				sk,
+				hu,
+				ro,
+				bg,
+				hr,
+				sr,
+				sl,
+				sv,
+				da,
+				nb,
+				ja,
+				"zh-Hans",
+				"zh-Hant",
+				tr,
+				ca,
+				ko,
+				el,
+				et,
+				lt,
+				hi,
+				lv,
+				fi,
+				id,
+				ms,
+				fa,
+				vi,
+				he,
+				th,
+				mr,
+				ur,
+				kk,
+				ta,
+				sw,
+				bn,
+				fil,
+				te,
+				pa,
+				Base,
+			);
+			mainGroup = A40000000000000000000001;
+			packageReferences = (
+				F50000000000000000000001 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+				A50000000000000000000005 /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
+				A50000000000000000000006 /* XCLocalSwiftPackageReference "." */,
+				E23000000000000000000005 /* XCRemoteSwiftPackageReference "SwiftTerm" */,
+				5A0000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
+			productRefGroup = A40000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A50000000000000000000001 /* RangeCommander */,
+				A50000000000000000000002 /* RangeCommanderTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A70000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000015 /* AppIcon.icns in Resources */,
+				F11500000000000000000001 /* InfoPlist.strings in Resources */,
+				A1000000000000000000001B /* Localizable.strings in Resources */,
+				E10000000000000000000001 /* Localizable.stringsdict in Resources */,
+				A1000000000000000000002B /* ThirdPartyNotices.md in Resources */,
+				F10000000000000000000002 /* Sources/RangeCommander/Resources/KeyboardShortcutsLicense.txt in Resources */,
+				E23000000000000000000006 /* Sources/RangeCommander/Resources/SwiftTermDependencyLicenses.txt in Resources */,
+				5A0000000000000000000005 /* Sources/RangeCommander/Resources/SparkleLicense.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A70000000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000029 /* Fixtures/tiny.tar in Resources */,
+				A1000000000000000000002A /* Fixtures/tiny.tar.gz in Resources */,
+				B10000000000000000000001 /* Fixtures/libarchive-rar4.rar in Resources */,
+				B10000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar in Resources */,
+				B10000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z in Resources */,
+				B10000000000000000000004 /* Fixtures/FTP in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A70000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* AppModel.swift in Sources */,
+				C51C09A1813B5154AE4C49E8 /* AppModel+Presentation.swift in Sources */,
+				C1630000000000000100001A /* QuitProtection.swift in Sources */,
+				C1640000000000000100001A /* FileExchange.swift in Sources */,
+				C1650000000000000100001A /* FileQuarantine.swift in Sources */,
+				7E3B5A5EFD345206A57418A4 /* AppModel+Session.swift in Sources */,
+				C9E74F28BA384AEEAEAD0F99 /* AppModel+ExternalOpen.swift in Sources */,
+				A7CE585B7048548A9DDB3FC3 /* AppModel+Search.swift in Sources */,
+				8F2B58B68F6B557AA4928C2B /* AppModel+Inspection.swift in Sources */,
+				AF15C80BC413503D9FE8FD6B /* AppModel+Comparison.swift in Sources */,
+				7C946A9F95B446E5A05CEEE4 /* AppModel+Volumes.swift in Sources */,
+				DAD222B758DB528D84094884 /* AppModel+Connections.swift in Sources */,
+				EC21433DA6045681B999D6E6 /* AppModel+Clipboard.swift in Sources */,
+				BE145E9DD5535008ACAF02CC /* AppModel+Transfers.swift in Sources */,
+				E10900000000000000000001 /* TransferConfirmation.swift in Sources */,
+				E11100000000000000000001 /* FunctionKeyBar.swift in Sources */,
+				E7E92AFE2E395B7784FA9000 /* AppModel+FileOperations.swift in Sources */,
+				E88ED0CC859F5A86A5EA09BC /* AppModel+Navigation.swift in Sources */,
+				A086898DDD89527B96EFAB71 /* FavoriteFolders.swift in Sources */,
+				9AF6924304D953F6A18A1451 /* AppModel+Archives.swift in Sources */,
+				F4972A76609E5A63A476DE11 /* FileOperationModels.swift in Sources */,
+				8D38332D32B551218896BB72 /* PanelModel.swift in Sources */,
+				A10000000000000000000002 /* BatchRenameService.swift in Sources */,
+				A10000000000000000000003 /* FileSystem.swift in Sources */,
+				A10000000000000000000004 /* RangeCommanderApp.swift in Sources */,
+				5A0000000000000000000007 /* AppUpdater.swift in Sources */,
+				A10000000000000000000005 /* SafeFileOperations.swift in Sources */,
+				A10000000000000000000006 /* SearchService.swift in Sources */,
+				A1000000000000000000000A /* FileTableView.swift in Sources */,
+				8EF589A5C660419CBFCC1339 /* FileTableSupport.swift in Sources */,
+				1ACFAA14628F4146A8425704 /* FileClipboard.swift in Sources */,
+				9D286FA946C949E1ADFFAFA2 /* FileDropPlanner.swift in Sources */,
+				317544DFF4784FDAB3C5EABD /* FileTableView+Coordinator.swift in Sources */,
+				AF443C153D0F44C0B1E36E93 /* FileTableCells.swift in Sources */,
+				3F9684A56D664ADE9C2531F5 /* LocalFileOperationModels.swift in Sources */,
+				5226E474FFFA477C8446E6B3 /* PermanentFileDeletion.swift in Sources */,
+				CF6DD53D2BE34B35B9015B75 /* OperationHistory.swift in Sources */,
+				56761AE89D714DA18BF91339 /* FileOperationEngine.swift in Sources */,
+				409D14B0FC3F490399A94DA5 /* FileOperationEngine+Copy.swift in Sources */,
+				C1700000000000000100001E /* FileOperationEngine+Move.swift in Sources */,
+				C1710000000000000100001E /* FileOperationEngine+VolumeMove.swift in Sources */,
+				A1000000000000000000000B /* FolderPermissionStore.swift in Sources */,
+				A1000000000000000000000C /* PreviewService.swift in Sources */,
+				A1000000000000000000000E /* SMBConnectionService.swift in Sources */,
+				920000000000000000000011 /* MountedVolumeTable.swift in Sources */,
+				920000000000000000000010 /* BoundedFileSystemWork.swift in Sources */,
+				A10000000000000000000010 /* RemoteFileProvider.swift in Sources */,
+				A10000000000000000000011 /* ArchiveService.swift in Sources */,
+				A10000000000000000000012 /* FTPConnectionService.swift in Sources */,
+				A10000000000000000000016 /* ContentViewer.swift in Sources */,
+				A10000000000000000000018 /* FTPConnectionManager.swift in Sources */,
+				A1000000000000000000001A /* Localization.swift in Sources */,
+				F1D94D6930AA4F1D00BD5184 /* FileIconGridView.swift in Sources */,
+				F1D94D6A30AA4F1D00BD5184 /* FileThumbnailCache.swift in Sources */,
+				A1000000000000000000001C /* QuickSearch.swift in Sources */,
+				A1000000000000000000001E /* FolderComparisonService.swift in Sources */,
+				A1000000000000000000001F /* FolderCopyService.swift in Sources */,
+				B17000000000000000000001 /* FolderCopyTransaction.swift in Sources */,
+				F70000000000000000000001 /* FolderSizeService.swift in Sources */,
+				A10000000000000000000020 /* FileContentComparisonService.swift in Sources */,
+				A10000000000000000000033 /* FileContentComparisonSheet.swift in Sources */,
+				A1000000000000000000002D /* ArchiveBrowser.swift in Sources */,
+				A10000000000000000000031 /* ArchiveCopyService.swift in Sources */,
+				A10000000000000000000032 /* FileByteComparisonService.swift in Sources */,
+				A100000000000000000000E2 /* FileChecksumSheet.swift in Sources */,
+				A100000000000000000000E1 /* FileChecksumService.swift in Sources */,
+				A10000000000000000000207 /* ChecksumList.swift in Sources */,
+				A10000000000000000000219 /* RemoteEdit.swift in Sources */,
+				A10000000000000000000226 /* PathCompletion.swift in Sources */,
+				A10000000000000000000227 /* QuickViewPanel.swift in Sources */,
+				D44000000000000000000001 /* RemoteTransfer.swift in Sources */,
+				D4400000000000000000785B /* FTPTransferService.swift in Sources */,
+				D44000000000000000008C8B /* RemoteTransferEngine.swift in Sources */,
+				C10000000000000000000008 /* SFTPConnectionService.swift in Sources */,
+				C1000000000000000000000B /* SFTPConnectionManager.swift in Sources */,
+				D10000000000000000000001 /* VectorscanRegex.swift in Sources */,
+				A10000000000000000000007 /* Views.swift in Sources */,
+				F021D69BDA36570CAD71BC8B /* KeyEventBridge.swift in Sources */,
+				7AC55DD381CD5BEDA2CC919B /* FolderComparisonSheet.swift in Sources */,
+				E12600000000000000000001 /* PermissionService.swift in Sources */,
+				E12600000000000000000002 /* PermissionEditorSheet.swift in Sources */,
+				D85054C56CFF5AF3A7FA37C3 /* ItemInformationSheet.swift in Sources */,
+				47161368CAF752CE8604C1E4 /* FolderSizeSheet.swift in Sources */,
+				B39049DC7DE156B3B9340544 /* NewFileSheet.swift in Sources */,
+				E663A24F266E562CBA5E9497 /* NewFolderSheet.swift in Sources */,
+				FF9B073CC36A5F35A78D87F9 /* SearchSheet.swift in Sources */,
+				E7C85C09BD4655A1B7FB69A1 /* BatchRenameSheet.swift in Sources */,
+				5500350627015ECDB62380C5 /* SingleRenameSheet.swift in Sources */,
+				5549EE1D4B765114B81013E7 /* SMBConnectionSheet.swift in Sources */,
+				D3B1589F9AE058049C567CB6 /* PanelTabStrip.swift in Sources */,
+				FE45A67B88F95713B2278F1D /* ArchivePanelView.swift in Sources */,
+				A746B1AE8E75528298D08BC1 /* FilePanelView.swift in Sources */,
+				D31B59CC721958149D58B2F5 /* LocalVolumeBar.swift in Sources */,
+				2215FC822AF055EDB35B30B2 /* NavigationToolbar.swift in Sources */,
+				7BF7F3440DC55AEE80BD3C45 /* TransferStatusStrip.swift in Sources */,
+				547D0D4F00C2521E8A80C47D /* MainView.swift in Sources */,
+				E23000000000000000000001 /* TerminalUtility.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A70000000000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000028 /* LibArchiveIntegrationTests.swift in Sources */,
+				A10000000000000000000008 /* RangeCommanderTests.swift in Sources */,
+				C1160000000000000100001E /* CopyOwnershipTests.swift in Sources */,
+				C1160000000000000100001D /* CopyFailureTests.swift in Sources */,
+				C1630000000000000100001B /* QuitProtectionTests.swift in Sources */,
+				C1640000000000000100001B /* FileExchangeTests.swift in Sources */,
+				C1660000000000000100001B /* BrokenSymlinkTests.swift in Sources */,
+				C1860000000000000100001A /* ClipboardAndDragLinkTests.swift in Sources */,
+				C1670000000000000100001B /* RenameTests.swift in Sources */,
+				C1680000000000000100001C /* OperationErrorTests.swift in Sources */,
+				C1690000000000000100001D /* CloneCopyTests.swift in Sources */,
+				C1700000000000000100001F /* MoveConflictTests.swift in Sources */,
+				C1710000000000000100001F /* VolumeMoveTests.swift in Sources */,
+				C1660000000000000100001C /* PermanentDeletionLinkTests.swift in Sources */,
+				C1650000000000000100001B /* FileQuarantineTests.swift in Sources */,
+				C1160000000000000100001C /* SearchDisplayStateTests.swift in Sources */,
+				C1160000000000000100001B /* NativeRecursiveCopyProgressTests.swift in Sources */,
+				C1160000000000000100001A /* FolderSynchronizationTests.swift in Sources */,
+				C11600000000000001000019 /* FileMutationFootprintTests.swift in Sources */,
+				C11600000000000001000018 /* CoreTransferRetryTests.swift in Sources */,
+				C11600000000000001000017 /* CoreTransferHistoryTests.swift in Sources */,
+				C11600000000000001000016 /* CoreTestSupport.swift in Sources */,
+				C24800000000000001000016 /* IsolatedTestDefaults.swift in Sources */,
+				C11600000000000001000015 /* CoreSearchTests.swift in Sources */,
+				C11600000000000001000014 /* CoreRemoteAndTabSessionTests.swift in Sources */,
+				C11600000000000001000013 /* CorePanelSessionTests.swift in Sources */,
+				C11600000000000001000012 /* CorePanelNavigationTests.swift in Sources */,
+				C11600000000000001000011 /* CoreKeyboardAndLocalizationTests.swift in Sources */,
+				C11600000000000001000010 /* CoreIdentityBoundFileOperationsTests.swift in Sources */,
+				C1160000000000000100000F /* CoreFolderSizeTests.swift in Sources */,
+				C1160000000000000100000E /* CoreFolderPermissionsTests.swift in Sources */,
+				C1160000000000000100000D /* CoreFolderComparisonTests.swift in Sources */,
+				C1160000000000000100000C /* CoreFileTableSelectionTests.swift in Sources */,
+				C1160000000000000100000B /* CoreFileTableDragTests.swift in Sources */,
+				C1160000000000000100000A /* CoreFileOperationSafetyTests.swift in Sources */,
+				C11600000000000001000009 /* CoreFileOperationQueueTests.swift in Sources */,
+				C11600000000000001000008 /* CoreFileCreationTests.swift in Sources */,
+				C11600000000000001000007 /* CoreFileComparisonTests.swift in Sources */,
+				C11600000000000001000006 /* CoreFavoritesTests.swift in Sources */,
+				C11600000000000001000005 /* CoreDeletionTests.swift in Sources */,
+				C11600000000000001000004 /* CoreClipboardAndDropTests.swift in Sources */,
+				C11600000000000001000003 /* CoreBatchRenameTests.swift in Sources */,
+				C11600000000000001000002 /* CopyConflictTests.swift in Sources */,
+				C11600000000000001000001 /* ArchiveSelectionActionTests.swift in Sources */,
+				E23000000000000000000008 /* TerminalUtilityTests.swift in Sources */,
+				A1000000000000000000000D /* PreviewServiceTests.swift in Sources */,
+				A1000000000000000000000F /* SMBConnectionServiceTests.swift in Sources */,
+				A10000000000000000000013 /* ArchiveServiceTests.swift in Sources */,
+				D4400000000000000000848B /* RemoteTransferTests.swift in Sources */,
+				D4400000000000000000255B /* ProFTPDTestServer.swift in Sources */,
+				A10000000000000000000014 /* FTPConnectionServiceTests.swift in Sources */,
+				A10000000000000000000017 /* ContentViewerTests.swift in Sources */,
+				A10000000000000000000019 /* FTPConnectionManagerTests.swift in Sources */,
+				A1000000000000000000001D /* QuickSearchTests.swift in Sources */,
+				A10000000000000000000022 /* ZIPBrowserTests.swift in Sources */,
+				F1D94D6C30AA4F3D00BD5184 /* IconViewTests.swift in Sources */,
+				F1D94E7239AB4F3D00BD5239 /* FunctionKeyBarStyleTests.swift in Sources */,
+				A1000000000000000000002E /* TARBrowserTests.swift in Sources */,
+				C10000000000000000000009 /* SFTPConnectionServiceTests.swift in Sources */,
+				5A0000000000000000000009 /* AppUpdaterTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A80000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A50000000000000000000001 /* RangeCommander */;
+			targetProxy = A80000000000000000000002 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A40000000000000000000009 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A2000000000000000000001F /* en */,
+				A20000000000000000000020 /* cs */,
+				D7A100000000000000000001 /* de */,
+				D7A100000000000000000002 /* ar */,
+				D7A100000000000000000003 /* es */,
+				D7A100000000000000000004 /* fr */,
+				D7A100000000000000000005 /* it */,
+				D7A100000000000000000006 /* pt-BR */,
+				D7A100000000000000000007 /* pt-PT */,
+				D7A100000000000000000008 /* nl */,
+				D7A100000000000000000009 /* pl */,
+				D7A10000000000000000000A /* ru */,
+				D7A10000000000000000000B /* uk */,
+				D7A10000000000000000000C /* sk */,
+				D7A10000000000000000000D /* hu */,
+				D7A10000000000000000000E /* ro */,
+				D7A10000000000000000000F /* bg */,
+				D7A100000000000000000010 /* hr */,
+				D7A100000000000000000011 /* sr */,
+				D7A100000000000000000012 /* sl */,
+				D7A100000000000000000013 /* sv */,
+				D7A100000000000000000014 /* da */,
+				D7A100000000000000000015 /* nb */,
+				D7A100000000000000000016 /* ja */,
+				D7A100000000000000000017 /* zh-Hans */,
+				D7A100000000000000000018 /* zh-Hant */,
+				D7A100000000000000000019 /* tr */,
+				D7A10000000000000000001A /* ca */,
+				D7A10000000000000000001B /* ko */,
+				D7A10000000000000000001C /* el */,
+				D7A10000000000000000001D /* et */,
+				D7A10000000000000000001E /* lt */,
+				D7A10000000000000000001F /* hi */,
+				D7A100000000000000000020 /* lv */,
+				D7A100000000000000000021 /* fi */,
+				D7A100000000000000000022 /* id */,
+				D7A100000000000000000023 /* ms */,
+				D7A100000000000000000024 /* fa */,
+				D7A100000000000000000025 /* vi */,
+				D7A100000000000000000026 /* he */,
+				D7A100000000000000000027 /* th */,
+				D7A100000000000000000028 /* mr */,
+				D7A100000000000000000029 /* ur */,
+				D7A10000000000000000002A /* kk */,
+				D7A10000000000000000002B /* ta */,
+				D7A10000000000000000002C /* sw */,
+				D7A10000000000000000002D /* bn */,
+				D7A10000000000000000002E /* fil */,
+				D7A10000000000000000002F /* te */,
+				D7A100000000000000000030 /* pa */,
+			);
+			name = Localizable.strings;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		E40000000000000000000001 /* Localizable.stringsdict */ = {
+			isa = PBXVariantGroup;
+			children = (
+				E20000000000000000000001 /* en */,
+				E20000000000000000000002 /* cs */,
+				D7A200000000000000000001 /* de */,
+				D7A200000000000000000002 /* ar */,
+				D7A200000000000000000003 /* es */,
+				D7A200000000000000000004 /* fr */,
+				D7A200000000000000000005 /* it */,
+				D7A200000000000000000006 /* pt-BR */,
+				D7A200000000000000000007 /* pt-PT */,
+				D7A200000000000000000008 /* nl */,
+				D7A200000000000000000009 /* pl */,
+				D7A20000000000000000000A /* ru */,
+				D7A20000000000000000000B /* uk */,
+				D7A20000000000000000000C /* sk */,
+				D7A20000000000000000000D /* hu */,
+				D7A20000000000000000000E /* ro */,
+				D7A20000000000000000000F /* bg */,
+				D7A200000000000000000010 /* hr */,
+				D7A200000000000000000011 /* sr */,
+				D7A200000000000000000012 /* sl */,
+				D7A200000000000000000013 /* sv */,
+				D7A200000000000000000014 /* da */,
+				D7A200000000000000000015 /* nb */,
+				D7A200000000000000000016 /* ja */,
+				D7A200000000000000000017 /* zh-Hans */,
+				D7A200000000000000000018 /* zh-Hant */,
+				D7A200000000000000000019 /* tr */,
+				D7A20000000000000000001A /* ca */,
+				D7A20000000000000000001B /* ko */,
+				D7A20000000000000000001C /* el */,
+				D7A20000000000000000001D /* et */,
+				D7A20000000000000000001E /* lt */,
+				D7A20000000000000000001F /* hi */,
+				D7A200000000000000000020 /* lv */,
+				D7A200000000000000000021 /* fi */,
+				D7A200000000000000000022 /* id */,
+				D7A200000000000000000023 /* ms */,
+				D7A200000000000000000024 /* fa */,
+				D7A200000000000000000025 /* vi */,
+				D7A200000000000000000026 /* he */,
+				D7A200000000000000000027 /* th */,
+				D7A200000000000000000028 /* mr */,
+				D7A200000000000000000029 /* ur */,
+				D7A20000000000000000002A /* kk */,
+				D7A20000000000000000002B /* ta */,
+				D7A20000000000000000002C /* sw */,
+				D7A20000000000000000002D /* bn */,
+				D7A20000000000000000002E /* fil */,
+				D7A20000000000000000002F /* te */,
+				D7A200000000000000000030 /* pa */,
+			);
+			name = Localizable.stringsdict;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F11500000000000000000004 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F11500000000000000000002 /* en */,
+				F11500000000000000000003 /* cs */,
+				D7A300000000000000000001 /* de */,
+				D7A300000000000000000002 /* ar */,
+				D7A300000000000000000003 /* es */,
+				D7A300000000000000000004 /* fr */,
+				D7A300000000000000000005 /* it */,
+				D7A300000000000000000006 /* pt-BR */,
+				D7A300000000000000000007 /* pt-PT */,
+				D7A300000000000000000008 /* nl */,
+				D7A300000000000000000009 /* pl */,
+				D7A30000000000000000000A /* ru */,
+				D7A30000000000000000000B /* uk */,
+				D7A30000000000000000000C /* sk */,
+				D7A30000000000000000000D /* hu */,
+				D7A30000000000000000000E /* ro */,
+				D7A30000000000000000000F /* bg */,
+				D7A300000000000000000010 /* hr */,
+				D7A300000000000000000011 /* sr */,
+				D7A300000000000000000012 /* sl */,
+				D7A300000000000000000013 /* sv */,
+				D7A300000000000000000014 /* da */,
+				D7A300000000000000000015 /* nb */,
+				D7A300000000000000000016 /* ja */,
+				D7A300000000000000000017 /* zh-Hans */,
+				D7A300000000000000000018 /* zh-Hant */,
+				D7A300000000000000000019 /* tr */,
+				D7A30000000000000000001A /* ca */,
+				D7A30000000000000000001B /* ko */,
+				D7A30000000000000000001C /* el */,
+				D7A30000000000000000001D /* et */,
+				D7A30000000000000000001E /* lt */,
+				D7A30000000000000000001F /* hi */,
+				D7A300000000000000000020 /* lv */,
+				D7A300000000000000000021 /* fi */,
+				D7A300000000000000000022 /* id */,
+				D7A300000000000000000023 /* ms */,
+				D7A300000000000000000024 /* fa */,
+				D7A300000000000000000025 /* vi */,
+				D7A300000000000000000026 /* he */,
+				D7A300000000000000000027 /* th */,
+				D7A300000000000000000028 /* mr */,
+				D7A300000000000000000029 /* ur */,
+				D7A30000000000000000002A /* kk */,
+				D7A30000000000000000002B /* ta */,
+				D7A30000000000000000002C /* sw */,
+				D7A30000000000000000002D /* bn */,
+				D7A30000000000000000002E /* fil */,
+				D7A30000000000000000002F /* te */,
+				D7A300000000000000000030 /* pa */,
+			);
+			name = InfoPlist.strings;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		A60000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		A60000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		A60000000000000000000004 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				INFOPLIST_FILE = Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleIconFile = AppIcon.icns;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.milan.RangeCommander.debug;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				RC_DISPLAY_NAME = "Range Commander Dev";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SFTP_DEBUG_ACCEPTANCE";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				WRAPPER_NAME = RangeCommanderDev.app;
+			};
+			name = Debug;
+		};
+		A60000000000000000000005 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleIconFile = AppIcon.icns;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.milan.RangeCommander;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				RC_DISPLAY_NAME = "Range Commander";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		A60000000000000000000006 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_EXPAND_BUILD_SETTINGS = YES;
+				INFOPLIST_FILE = Tests/RangeCommanderTests/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.milan.RangeCommanderTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RangeCommanderDev.app/Contents/MacOS/RangeCommander";
+			};
+			name = Debug;
+		};
+		A60000000000000000000007 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_EXPAND_BUILD_SETTINGS = YES;
+				INFOPLIST_FILE = Tests/RangeCommanderTests/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.milan.RangeCommanderTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/RangeCommander.app/Contents/MacOS/RangeCommander";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B60000000000000000000001 /* Build configuration list for PBXProject "RangeCommander" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A60000000000000000000001 /* Debug */,
+				A60000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B60000000000000000000002 /* Build configuration list for PBXNativeTarget "RangeCommander" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A60000000000000000000004 /* Debug */,
+				A60000000000000000000005 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B60000000000000000000003 /* Build configuration list for PBXNativeTarget "RangeCommanderTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A60000000000000000000006 /* Debug */,
+				A60000000000000000000007 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A50000000000000000000006 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		A50000000000000000000005 /* XCRemoteSwiftPackageReference "ZIPFoundation" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/weichsel/ZIPFoundation.git";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.9.20;
+			};
+		};
+		E23000000000000000000005 /* XCRemoteSwiftPackageReference "SwiftTerm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/migueldeicaza/SwiftTerm.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.15.0;
+			};
+		};
+		F50000000000000000000001 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts.git";
+			requirement = {
+				kind = exactVersion;
+				version = 3.1.0;
+			};
+		};
+		5A0000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.10.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A50000000000000000000004 /* ZIPFoundation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A50000000000000000000005 /* XCRemoteSwiftPackageReference "ZIPFoundation" */;
+			productName = ZIPFoundation;
+		};
+		A50000000000000000000007 /* LibArchiveBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A50000000000000000000006 /* XCLocalSwiftPackageReference "." */;
+			productName = LibArchiveBridge;
+		};
+		A50000000000000000000008 /* LibArchiveBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A50000000000000000000006 /* XCLocalSwiftPackageReference "." */;
+			productName = LibArchiveBridge;
+		};
+		A50000000000000000000009 /* LibCurlBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A50000000000000000000006 /* XCLocalSwiftPackageReference "." */;
+			productName = LibCurlBridge;
+		};
+		A5000000000000000000000A /* LibCurlBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A50000000000000000000006 /* XCLocalSwiftPackageReference "." */;
+			productName = LibCurlBridge;
+		};
+		D50000000000000000000001 /* VectorscanBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A50000000000000000000006 /* XCLocalSwiftPackageReference "." */;
+			productName = VectorscanBridge;
+		};
+		D50000000000000000000002 /* VectorscanBridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A50000000000000000000006 /* XCLocalSwiftPackageReference "." */;
+			productName = VectorscanBridge;
+		};
+		E23000000000000000000004 /* SwiftTerm */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E23000000000000000000005 /* XCRemoteSwiftPackageReference "SwiftTerm" */;
+			productName = SwiftTerm;
+		};
+		E55000000000000000000003 /* LibSSH2Bridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A50000000000000000000006 /* XCLocalSwiftPackageReference "." */;
+			productName = LibSSH2Bridge;
+		};
+		E55000000000000000000004 /* LibSSH2Bridge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A50000000000000000000006 /* XCLocalSwiftPackageReference "." */;
+			productName = LibSSH2Bridge;
+		};
+		F60000000000000000000001 /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F50000000000000000000001 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
+		5A0000000000000000000002 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A0000000000000000000001 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A90000000000000000000001 /* Project object */;
+}

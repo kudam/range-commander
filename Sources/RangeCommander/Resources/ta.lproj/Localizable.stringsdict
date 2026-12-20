@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>size.bytes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@bytes@</string>
+		<key>bytes</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld பைட்</string>
+			<key>other</key>
+			<string>%lld பைட்டுகள்</string>
+		</dict>
+	</dict>
+	<key>status.items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படி</string>
+			<key>other</key>
+			<string>%lld உருப்படிகள்</string>
+		</dict>
+	</dict>
+	<key>selectionSummary.unknownSize</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>தெரியாத அளவு: %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படி</string>
+			<key>other</key>
+			<string>%lld உருப்படிகள்</string>
+		</dict>
+	</dict>
+	<key>folderCopy.previewSummary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>நகலெடுக்க: %#@files@, %@ · தவிர்த்தவை: %lld</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>folderCopy.confirm.leftToRight</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>இடமிருந்து வலமாக நகலெடுப்பதை உறுதிப்படுத்து (%#@files@)</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>folderCopy.confirm.rightToLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>வலமிருந்து இடமாக நகலெடுப்பதை உறுதிப்படுத்து (%#@files@)</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>folderCopy.queued</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>வரிசையில் சேர்த்த தொகுதி: %#@files@.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>folderCopy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@copied@; %#@skipped@. கோப்புறைகள் முழுமையாக ஒத்திசைக்கப்படவில்லை.</string>
+		<key>copied</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு நகலெடுக்கப்பட்டது</string>
+			<key>other</key>
+			<string>%lld கோப்புகள் நகலெடுக்கப்பட்டன</string>
+		</dict>
+		<key>skipped</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படி தவிர்க்கப்பட்டது</string>
+			<key>other</key>
+			<string>%lld உருப்படிகள் தவிர்க்கப்பட்டன</string>
+		</dict>
+	</dict>
+	<key>viewer.archive.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>காப்பக உள்ளடக்கம் · %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படி</string>
+			<key>other</key>
+			<string>%lld உருப்படிகள்</string>
+		</dict>
+	</dict>
+	<key>viewer.directory.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>கோப்புறை உள்ளடக்கம் · %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படி</string>
+			<key>other</key>
+			<string>%lld உருப்படிகள்</string>
+		</dict>
+	</dict>
+	<key>undo.copyItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ நகலெடுத்தல்</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படியை</string>
+			<key>other</key>
+			<string>%lld உருப்படிகளை</string>
+		</dict>
+	</dict>
+	<key>undo.moveItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ நகர்த்துதல்</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படியை</string>
+			<key>other</key>
+			<string>%lld உருப்படிகளை</string>
+		</dict>
+	</dict>
+	<key>undo.trashItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ குப்பைத்தொட்டிக்கு நகர்த்துதல்</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படியை</string>
+			<key>other</key>
+			<string>%lld உருப்படிகளை</string>
+		</dict>
+	</dict>
+	<key>undo.renameItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ மறுபெயரிடுதல்</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படியை</string>
+			<key>other</key>
+			<string>%lld உருப்படிகளை</string>
+		</dict>
+	</dict>
+	<key>tar.copy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>TAR இலிருந்து மற்ற பலகைக்கு நகலெடுத்தவை: %#@files@. இந்தச் செயல்பாட்டைச் செயல்தவிர்க்கலாம்.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>tar.copy.preview.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@, அறிவிக்கப்பட்ட மொத்த அளவு %@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>tar.copy.progress.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>செயலாக்கியவை: %lld / %#@files@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>tar.copy.undo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>TAR இலிருந்து %#@items@ நகலெடுத்தல்</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படியை</string>
+			<key>other</key>
+			<string>%lld உருப்படிகளை</string>
+		</dict>
+	</dict>
+	<key>zip.copy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>மற்ற பலகைக்கு நகலெடுத்தவை: %#@files@. இந்தச் செயல்பாட்டைச் செயல்தவிர்க்கலாம்.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>zip.copy.preview.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@, அறிவிக்கப்பட்ட மொத்த அளவு %@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>zip.copy.progress.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>செயலாக்கியவை: %lld / %#@files@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld கோப்பு</string>
+			<key>other</key>
+			<string>%lld கோப்புகள்</string>
+		</dict>
+	</dict>
+	<key>zip.copy.undo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>ZIP இலிருந்து %#@items@ நகலெடுத்தல்</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld உருப்படியை</string>
+			<key>other</key>
+			<string>%lld உருப்படிகளை</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

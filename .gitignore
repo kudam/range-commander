@@ -1,0 +1,18 @@
+.build/
+DerivedData/
+/build/
+.swiftpm/
+.idea/
+*.xcuserstate
+*.xcodeproj/xcuserdata/
+.DS_Store
+work/
+
+# Agent instructions, agent configuration and internal working documents stay local.
+/AGENTS.md
+/CLAUDE.md
+/GEMINI.md
+/.claude/
+/.codex/
+/.mcp.json
+/docs/

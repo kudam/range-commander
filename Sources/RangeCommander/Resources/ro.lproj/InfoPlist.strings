@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander are nevoie de acces la dosarele selectate pentru a le afișa și gestiona conținutul.";
+"NSDocumentsFolderUsageDescription" = "Range Commander are nevoie de acces la dosarele selectate pentru a le afișa și gestiona conținutul.";
+"NSDownloadsFolderUsageDescription" = "Range Commander are nevoie de acces la dosarele selectate pentru a le afișa și gestiona conținutul.";
+"NSNetworkVolumesUsageDescription" = "Range Commander are nevoie de acces la dosarele de rețea selectate atunci când le deschizi.";
+"NSRemovableVolumesUsageDescription" = "Range Commander are nevoie de acces la volumele amovibile selectate atunci când le deschizi.";

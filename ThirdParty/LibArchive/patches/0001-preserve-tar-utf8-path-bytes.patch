@@ -1,0 +1,212 @@
+--- a/libarchive/archive_read_support_format_tar.c
++++ b/libarchive/archive_read_support_format_tar.c
+@@ -1200,6 +1200,9 @@
+ /*
+  * Interpret 'L' long filename header.
+  */
++static int tar_set_pathname_utf8(struct archive_read *, struct archive_entry *,
++	const char *, size_t);
++
+ static int
+ header_gnu_longname(struct archive_read *a, struct tar *tar,
+     struct archive_entry *entry, const void *h, int64_t *unconsumed)
+@@ -1210,9 +1213,12 @@
+ 	archive_string_init(&longname);
+ 	err = read_body_to_string(a, tar, &longname, h, unconsumed);
+ 	if (err == ARCHIVE_OK) {
+-		if (archive_entry_copy_pathname_l(entry, longname.s,
+-		    archive_strlen(&longname), tar->sconv) != 0)
+-			err = set_conversion_failed_error(a, tar->sconv, "Pathname");
++		size_t pathname_length = longname.length;
++		/* GNU long-name records conventionally end the pathname with NUL. */
++		if (pathname_length > 0 && longname.s[pathname_length - 1] == '\0')
++			pathname_length--;
++		err = tar_set_pathname_utf8(a, entry, longname.s,
++		    pathname_length);
+ 	}
+ 	archive_string_free(&longname);
+ 	return (err);
+@@ -1277,8 +1283,83 @@
+ 	as->length = size;
+ 	*unconsumed += size;
+ 	return (ARCHIVE_OK);
++}
++
++static int
++tar_path_is_valid_utf8(const unsigned char *path, size_t length)
++{
++	size_t i = 0;
++	while (i < length) {
++		unsigned char c = path[i++];
++		if (c <= 0x7f)
++			continue;
++		if (c >= 0xc2 && c <= 0xdf) {
++			if (i >= length || (path[i++] & 0xc0) != 0x80)
++				return (0);
++			continue;
++		}
++		if (c >= 0xe0 && c <= 0xef) {
++			if (i + 1 >= length)
++				return (0);
++			unsigned char c1 = path[i++];
++			unsigned char c2 = path[i++];
++			if ((c1 & 0xc0) != 0x80 || (c2 & 0xc0) != 0x80 ||
++			    (c == 0xe0 && c1 < 0xa0) ||
++			    (c == 0xed && c1 >= 0xa0))
++				return (0);
++			continue;
++		}
++		if (c >= 0xf0 && c <= 0xf4) {
++			if (i + 2 >= length)
++				return (0);
++			unsigned char c1 = path[i++];
++			unsigned char c2 = path[i++];
++			unsigned char c3 = path[i++];
++			if ((c1 & 0xc0) != 0x80 || (c2 & 0xc0) != 0x80 ||
++			    (c3 & 0xc0) != 0x80 ||
++			    (c == 0xf0 && c1 < 0x90) ||
++			    (c == 0xf4 && c1 >= 0x90))
++				return (0);
++			continue;
++		}
++		return (0);
++	}
++	return (1);
+ }
+ 
++static int
++tar_set_pathname_utf8(struct archive_read *a, struct archive_entry *entry,
++	const char *path, size_t length)
++{
++	char *terminated;
++	if (length == 0) {
++		archive_set_error(&a->archive, EINVAL,
++		    "TAR pathname is empty");
++		return (ARCHIVE_FATAL);
++	}
++	if (path == NULL || memchr(path, '\0', length) != NULL) {
++		archive_set_error(&a->archive, EINVAL,
++		    "TAR pathname contains an embedded NUL byte");
++		return (ARCHIVE_FATAL);
++	}
++	if (!tar_path_is_valid_utf8((const unsigned char *)path, length)) {
++		archive_set_error(&a->archive, EINVAL,
++		    "TAR pathname is not valid UTF-8");
++		return (ARCHIVE_FATAL);
++	}
++	terminated = malloc(length + 1);
++	if (terminated == NULL) {
++		archive_set_error(&a->archive, ENOMEM,
++		    "Can't allocate memory for TAR pathname");
++		return (ARCHIVE_FATAL);
++	}
++	memcpy(terminated, path, length);
++	terminated[length] = '\0';
++	archive_entry_set_pathname_utf8(entry, terminated);
++	free(terminated);
++	return (ARCHIVE_OK);
++}
++
+ /*
+  * Read body of an archive entry into an archive_string object.
+  */
+@@ -1613,11 +1694,21 @@
+ 	const char *existing_pathname = archive_entry_pathname(entry);
+ 	const wchar_t *existing_wcs_pathname = archive_entry_pathname_w(entry);
+ 	if ((existing_pathname == NULL || existing_pathname[0] == '\0')
+-	    && (existing_wcs_pathname == NULL || existing_wcs_pathname[0] == '\0') &&
+-	    archive_entry_copy_pathname_l(entry,
+-	    header->name, sizeof(header->name), tar->sconv) != 0) {
+-		err = set_conversion_failed_error(a, tar->sconv, "Pathname");
+-		if (err == ARCHIVE_FATAL)
++	    && (existing_wcs_pathname == NULL || existing_wcs_pathname[0] == '\0')) {
++		size_t pathname_length = strnlen(header->name, sizeof(header->name));
++		/* Old TAR has no prefix field; accept only NUL padding after the name. */
++		if (pathname_length < sizeof(header->name)) {
++			size_t i;
++			for (i = pathname_length; i < sizeof(header->name); ++i) {
++				if (header->name[i] != '\0') {
++					archive_set_error(&a->archive, EINVAL,
++					    "Old TAR pathname contains data after NUL");
++					return (ARCHIVE_FATAL);
++				}
++			}
++		}
++		err = tar_set_pathname_utf8(a, entry, header->name, pathname_length);
++		if (err != ARCHIVE_OK)
+ 			return (err);
+ 	}
+ 
+@@ -1802,20 +1893,15 @@
+ 			if (as.s[archive_strlen(&as) - 1] != '/')
+ 				archive_strappend_char(&as, '/');
+ 			archive_strncat(&as, header->name, sizeof(header->name));
+-			pathname = as.s;
+-			pathname_length = archive_strlen(&as);
+ 		} else {
+-			pathname = header->name;
+-			pathname_length = sizeof(header->name);
++			archive_strncat(&as, header->name, sizeof(header->name));
+ 		}
+-		r = archive_entry_copy_pathname_l(entry, pathname,
+-		    pathname_length, tar->sconv);
++		pathname = as.s;
++		pathname_length = archive_strlen(&as);
++		r = tar_set_pathname_utf8(a, entry, pathname, pathname_length);
+ 		archive_string_free(&as);
+-		if (r != 0) {
+-			err = set_conversion_failed_error(a, tar->sconv, "Pathname");
+-			if (err == ARCHIVE_FATAL)
+-				return (err);
+-		}
++		if (r != ARCHIVE_OK)
++			return (r);
+ 	}
+ 
+ 	/* Handle rest of common fields. */
+@@ -2103,14 +2189,12 @@
+ 		pas = &(tar->entry_pathname);
+ 	}
+ 	if (pas != NULL) {
+-		if (archive_entry_copy_pathname_l(entry, pas->s,
+-		    archive_strlen(pas), sconv) != 0) {
+-			err = set_conversion_failed_error(a, sconv, "Pathname");
+-			if (err == ARCHIVE_FATAL)
+-				return (err);
+-			/* Use raw name without conversion */
+-			archive_entry_copy_pathname(entry, pas->s);
+-		}
++		size_t pathname_length = archive_strlen(pas);
++		/* Preserve UTF-8 bytes regardless of hdrcharset; the locale conversion
++		 * path normalizes canonically equivalent names on macOS. */
++		if (tar_set_pathname_utf8(a, entry, pas->s,
++		    pathname_length) != ARCHIVE_OK)
++			return (ARCHIVE_FATAL);
+ 	}
+ 	/* Uname */
+ 	if (archive_strlen(&(tar->entry_uname)) > 0) {
+@@ -2863,11 +2947,24 @@
+ 		break;
+ 	case 'p':
+ 		if (key_length == 4 && memcmp(key, "path", 4) == 0) {
++			if (value_length == 0) {
++				archive_set_error(&a->archive, EINVAL,
++				    "PAX pathname is empty");
++				return (ARCHIVE_FATAL);
++			}
+ 			if (value_length > pathname_limit) {
+ 				*unconsumed += value_length;
+ 				err = ARCHIVE_WARN;
+ 			} else {
+ 				err = read_bytes_to_string(a, &(tar->entry_pathname), value_length, unconsumed);
++				if (err == ARCHIVE_OK && tar->pax_hdrcharset_utf8 &&
++				    !tar_path_is_valid_utf8(
++					    (const unsigned char *)tar->entry_pathname.s,
++					    archive_strlen(&(tar->entry_pathname)))) {
++					archive_set_error(&a->archive, EINVAL,
++					    "PAX pathname is not valid UTF-8");
++					return (ARCHIVE_FATAL);
++				}
+ 			}
+ 			return (err);
+ 		}

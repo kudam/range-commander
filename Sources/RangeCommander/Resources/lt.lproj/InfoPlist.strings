@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Programai Range Commander reikia prieigos prie pasirinktų aplankų, kad galėtų rodyti ir tvarkyti jų turinį.";
+"NSDocumentsFolderUsageDescription" = "Programai Range Commander reikia prieigos prie pasirinktų aplankų, kad galėtų rodyti ir tvarkyti jų turinį.";
+"NSDownloadsFolderUsageDescription" = "Programai Range Commander reikia prieigos prie pasirinktų aplankų, kad galėtų rodyti ir tvarkyti jų turinį.";
+"NSNetworkVolumesUsageDescription" = "Programai Range Commander reikia prieigos prie pasirinktų tinklo aplankų, kai juos atidarote.";
+"NSRemovableVolumesUsageDescription" = "Programai Range Commander reikia prieigos prie pasirinktų keičiamųjų tomų, kai juos atidarote.";

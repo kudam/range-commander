@@ -1,0 +1,44 @@
+--- a/libarchive/archive_read_support_format_7zip.c
++++ b/libarchive/archive_read_support_format_7zip.c
+@@ -1246 +1246 @@
+-		    "Lzma library error: Out of memory");
++		    "LZMA decoder memory limit exceeded");
+@@ -1370,7 +1370,2 @@
+-#if LZMA_VERSION_MAJOR >= 5
+-/* Effectively disable the limiter. */
+-#define LZMA_MEMLIMIT   UINT64_MAX
+-#else
+-/* NOTE: This needs to check memory size which running system has. */
+-#define LZMA_MEMLIMIT   (1U << 30)
+-#endif
++/* Range Commander: bound decoder dictionaries independently of output size. */
++#define LZMA_MEMLIMIT ((uint64_t)256 << 20)
+@@ -1496 +1491,4 @@
+-		r = lzma_raw_decoder(&(zip->lzstream), filters);
++		if (lzma_raw_decoder_memusage(filters) > LZMA_MEMLIMIT)
++			r = LZMA_MEMLIMIT_ERROR;
++		else
++			r = lzma_raw_decoder(&(zip->lzstream), filters);
+--- a/libarchive/archive_read_support_filter_xz.c
++++ b/libarchive/archive_read_support_filter_xz.c
+@@ -67,7 +67,2 @@
+-#if LZMA_VERSION_MAJOR >= 5
+-/* Effectively disable the limiter. */
+-#define LZMA_MEMLIMIT	UINT64_MAX
+-#else
+-/* NOTE: This needs to check memory size which running system has. */
+-#define LZMA_MEMLIMIT	(1U << 30)
+-#endif
++/* Range Commander: bound decoder dictionaries independently of output size. */
++#define LZMA_MEMLIMIT ((uint64_t)256 << 20)
+@@ -426 +421 @@
+-		    "Lzma library error: Out of memory");
++		    "LZMA decoder memory limit exceeded");
+--- a/libarchive/archive_read_support_format_zip.c
++++ b/libarchive/archive_read_support_format_zip.c
+@@ -1933 +1933 @@
+-	r = lzma_stream_decoder(&zip->zipx_lzma_stream, UINT64_MAX, 0);
++	r = lzma_stream_decoder(&zip->zipx_lzma_stream, (uint64_t)256 << 20, 0);
+@@ -1985 +1985 @@
+-	r = lzma_alone_decoder(&zip->zipx_lzma_stream, 576 * ((uint64_t)1 << 20));
++	r = lzma_alone_decoder(&zip->zipx_lzma_stream, (uint64_t)256 << 20);

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#1E3A6E"/>
+      <stop offset="55%" stop-color="#13254B"/>
+      <stop offset="100%" stop-color="#0B152C"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="peak-left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A5F3FC"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="peak-right" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="outer-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#020817" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#outer-shadow)">
+    <rect x="100" y="100" width="824" height="824" rx="188" fill="url(#bg)"/>
+    <rect x="100" y="100" width="824" height="440" rx="188" fill="url(#sky)"/>
+    <line x1="512" y1="140" x2="512" y2="884" stroke="#7DD3FC" stroke-opacity="0.16" stroke-width="5"/>
+    <rect x="103" y="103" width="818" height="818" rx="185" fill="none" stroke="url(#rim)" stroke-width="6"/>
+  </g>
+
+  <path d="M180 735 L382 320 C395 294 429 294 442 320 L592 628 L512 735 Z" fill="url(#peak-left)"/>
+  <path d="M412 304 L512 735 L592 628 Z" fill="#0B3B75" opacity="0.34"/>
+
+  <path d="M446 735 L622 365 C635 339 669 339 682 365 L844 735 Z" fill="url(#peak-right)"/>
+  <path d="M652 349 L652 735 L844 735 Z" fill="#334155" opacity="0.28"/>
+
+  <rect x="196" y="758" width="290" height="24" rx="12" fill="#38BDF8" opacity="0.9"/>
+  <rect x="538" y="758" width="290" height="24" rx="12" fill="#E2E8F0" opacity="0.88"/>
+  <circle cx="512" cy="222" r="18" fill="#7DD3FC"/>
+</svg>

@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander trenger tilgang til valgte mapper for å vise og administrere innholdet i dem.";
+"NSDocumentsFolderUsageDescription" = "Range Commander trenger tilgang til valgte mapper for å vise og administrere innholdet i dem.";
+"NSDownloadsFolderUsageDescription" = "Range Commander trenger tilgang til valgte mapper for å vise og administrere innholdet i dem.";
+"NSNetworkVolumesUsageDescription" = "Range Commander trenger tilgang til valgte nettverksmapper når du åpner dem.";
+"NSRemovableVolumesUsageDescription" = "Range Commander trenger tilgang til valgte flyttbare volumer når du åpner dem.";

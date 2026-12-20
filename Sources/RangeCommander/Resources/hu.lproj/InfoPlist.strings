@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "A Range Commandernek hozzáférésre van szüksége a kiválasztott mappákhoz, hogy megjeleníthesse és kezelhesse azok tartalmát.";
+"NSDocumentsFolderUsageDescription" = "A Range Commandernek hozzáférésre van szüksége a kiválasztott mappákhoz, hogy megjeleníthesse és kezelhesse azok tartalmát.";
+"NSDownloadsFolderUsageDescription" = "A Range Commandernek hozzáférésre van szüksége a kiválasztott mappákhoz, hogy megjeleníthesse és kezelhesse azok tartalmát.";
+"NSNetworkVolumesUsageDescription" = "A Range Commandernek hozzáférésre van szüksége a kiválasztott hálózati mappákhoz, amikor megnyitja őket.";
+"NSRemovableVolumesUsageDescription" = "A Range Commandernek hozzáférésre van szüksége a kiválasztott cserélhető kötetekhez, amikor megnyitja őket.";

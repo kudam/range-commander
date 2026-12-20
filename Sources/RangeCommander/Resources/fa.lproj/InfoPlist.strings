@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander برای نمایش و مدیریت محتوای پوشه‌های انتخاب‌شده به دسترسی به آن‌ها نیاز دارد.";
+"NSDocumentsFolderUsageDescription" = "Range Commander برای نمایش و مدیریت محتوای پوشه‌های انتخاب‌شده به دسترسی به آن‌ها نیاز دارد.";
+"NSDownloadsFolderUsageDescription" = "Range Commander برای نمایش و مدیریت محتوای پوشه‌های انتخاب‌شده به دسترسی به آن‌ها نیاز دارد.";
+"NSNetworkVolumesUsageDescription" = "Range Commander هنگامی که پوشه‌های شبکه‌ای انتخاب‌شده را باز می‌کنید به دسترسی به آن‌ها نیاز دارد.";
+"NSRemovableVolumesUsageDescription" = "Range Commander هنگامی که دیسک‌های جداشدنی انتخاب‌شده را باز می‌کنید به دسترسی به آن‌ها نیاز دارد.";

@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "O Range Commander necessita de acesso às pastas selecionadas para apresentar e gerir o respetivo conteúdo.";
+"NSDocumentsFolderUsageDescription" = "O Range Commander necessita de acesso às pastas selecionadas para apresentar e gerir o respetivo conteúdo.";
+"NSDownloadsFolderUsageDescription" = "O Range Commander necessita de acesso às pastas selecionadas para apresentar e gerir o respetivo conteúdo.";
+"NSNetworkVolumesUsageDescription" = "O Range Commander necessita de acesso às pastas de rede selecionadas quando as abre.";
+"NSRemovableVolumesUsageDescription" = "O Range Commander necessita de acesso aos volumes amovíveis selecionados quando os abre.";

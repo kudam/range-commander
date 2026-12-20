@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander को चुने गए फ़ोल्डरों की सामग्री दिखाने और प्रबंधित करने के लिए उनका ऐक्सेस चाहिए।";
+"NSDocumentsFolderUsageDescription" = "Range Commander को चुने गए फ़ोल्डरों की सामग्री दिखाने और प्रबंधित करने के लिए उनका ऐक्सेस चाहिए।";
+"NSDownloadsFolderUsageDescription" = "Range Commander को चुने गए फ़ोल्डरों की सामग्री दिखाने और प्रबंधित करने के लिए उनका ऐक्सेस चाहिए।";
+"NSNetworkVolumesUsageDescription" = "जब आप चुने गए नेटवर्क फ़ोल्डर खोलते हैं, तब Range Commander को उनका ऐक्सेस चाहिए।";
+"NSRemovableVolumesUsageDescription" = "जब आप चुने गए रिमूवेबल वॉल्यूम खोलते हैं, तब Range Commander को उनका ऐक्सेस चाहिए।";

@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander treba pristup odabranim mapama kako bi mogao prikazati njihov sadržaj i upravljati njime.";
+"NSDocumentsFolderUsageDescription" = "Range Commander treba pristup odabranim mapama kako bi mogao prikazati njihov sadržaj i upravljati njime.";
+"NSDownloadsFolderUsageDescription" = "Range Commander treba pristup odabranim mapama kako bi mogao prikazati njihov sadržaj i upravljati njime.";
+"NSNetworkVolumesUsageDescription" = "Range Commander treba pristup odabranim mrežnim mapama kad ih otvorite.";
+"NSRemovableVolumesUsageDescription" = "Range Commander treba pristup odabranim prijenosnim volumenima kad ih otvorite.";

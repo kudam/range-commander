@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "ఎంచుకున్న ఫోల్డర్‌ల కంటెంట్‌ను చూపడానికి, నిర్వహించడానికి Range Commanderకు వాటి యాక్సెస్ అవసరం.";
+"NSDocumentsFolderUsageDescription" = "ఎంచుకున్న ఫోల్డర్‌ల కంటెంట్‌ను చూపడానికి, నిర్వహించడానికి Range Commanderకు వాటి యాక్సెస్ అవసరం.";
+"NSDownloadsFolderUsageDescription" = "ఎంచుకున్న ఫోల్డర్‌ల కంటెంట్‌ను చూపడానికి, నిర్వహించడానికి Range Commanderకు వాటి యాక్సెస్ అవసరం.";
+"NSNetworkVolumesUsageDescription" = "ఎంచుకున్న నెట్‌వర్క్ ఫోల్డర్‌లను మీరు తెరిచినప్పుడు Range Commanderకు వాటి యాక్సెస్ అవసరం.";
+"NSRemovableVolumesUsageDescription" = "ఎంచుకున్న తొలగించగల వాల్యూమ్‌లను మీరు తెరిచినప్పుడు Range Commanderకు వాటి యాక్సెస్ అవసరం.";

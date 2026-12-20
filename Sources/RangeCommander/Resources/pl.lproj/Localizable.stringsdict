@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>size.bytes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@bytes@</string>
+		<key>bytes</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld bajt</string>
+			<key>few</key>
+			<string>%lld bajty</string>
+			<key>many</key>
+			<string>%lld bajtów</string>
+			<key>other</key>
+			<string>%lld bajta</string>
+		</dict>
+	</dict>
+	<key>status.items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+	<key>selectionSummary.unknownSize</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Nieznany rozmiar: %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+	<key>folderCopy.previewSummary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopiowanie: %#@files@, %@ · Pominięto: %lld</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld plik</string>
+			<key>few</key>
+			<string>%lld pliki</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>folderCopy.confirm.leftToRight</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Potwierdź kopiowanie z lewej na prawą (%#@files@)</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld plik</string>
+			<key>few</key>
+			<string>%lld pliki</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>folderCopy.confirm.rightToLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Potwierdź kopiowanie z prawej na lewą (%#@files@)</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld plik</string>
+			<key>few</key>
+			<string>%lld pliki</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>folderCopy.queued</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Partia w kolejce: %#@files@.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld plik</string>
+			<key>few</key>
+			<string>%lld pliki</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>folderCopy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@copied@; %#@skipped@. Foldery nie są w pełni zsynchronizowane.</string>
+		<key>copied</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Skopiowano %lld plik</string>
+			<key>few</key>
+			<string>Skopiowano %lld pliki</string>
+			<key>many</key>
+			<string>Skopiowano %lld plików</string>
+			<key>other</key>
+			<string>Skopiowano %lld pliku</string>
+		</dict>
+		<key>skipped</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>pominięto %lld element</string>
+			<key>few</key>
+			<string>pominięto %lld elementy</string>
+			<key>many</key>
+			<string>pominięto %lld elementów</string>
+			<key>other</key>
+			<string>pominięto %lld elementu</string>
+		</dict>
+	</dict>
+	<key>viewer.archive.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Zawartość archiwum · %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+	<key>viewer.directory.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Zawartość katalogu · %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+	<key>undo.copyItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopiuj %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+	<key>undo.moveItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Przenieś %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+	<key>undo.trashItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Przenieś %#@items@ do Kosza</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+	<key>undo.renameItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Zmień nazwy: %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+	<key>tar.copy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Skopiowano %#@files@ z TAR do drugiego panelu. Operację można cofnąć.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld plik</string>
+			<key>few</key>
+			<string>%lld pliki</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>tar.copy.preview.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@, deklarowany łączny rozmiar %@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld plik</string>
+			<key>few</key>
+			<string>%lld pliki</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>tar.copy.progress.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Przetworzono %lld z %#@files@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld pliku</string>
+			<key>few</key>
+			<string>%lld plików</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>tar.copy.undo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopiuj %#@items@ z TAR</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+	<key>zip.copy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Skopiowano %#@files@ do drugiego panelu. Operację można cofnąć.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld plik</string>
+			<key>few</key>
+			<string>%lld pliki</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>zip.copy.preview.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@, deklarowany łączny rozmiar %@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld plik</string>
+			<key>few</key>
+			<string>%lld pliki</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>zip.copy.progress.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Przetworzono %lld z %#@files@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld pliku</string>
+			<key>few</key>
+			<string>%lld plików</string>
+			<key>many</key>
+			<string>%lld plików</string>
+			<key>other</key>
+			<string>%lld pliku</string>
+		</dict>
+	</dict>
+	<key>zip.copy.undo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopiuj %#@items@ z ZIP</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld element</string>
+			<key>few</key>
+			<string>%lld elementy</string>
+			<key>many</key>
+			<string>%lld elementów</string>
+			<key>other</key>
+			<string>%lld elementu</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

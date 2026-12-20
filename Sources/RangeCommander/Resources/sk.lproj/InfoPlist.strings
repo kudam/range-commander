@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander potrebuje prístup k vybraným priečinkom, aby mohol zobrazovať a spravovať ich obsah.";
+"NSDocumentsFolderUsageDescription" = "Range Commander potrebuje prístup k vybraným priečinkom, aby mohol zobrazovať a spravovať ich obsah.";
+"NSDownloadsFolderUsageDescription" = "Range Commander potrebuje prístup k vybraným priečinkom, aby mohol zobrazovať a spravovať ich obsah.";
+"NSNetworkVolumesUsageDescription" = "Range Commander potrebuje prístup k vybraným sieťovým priečinkom, keď ich otvoríte.";
+"NSRemovableVolumesUsageDescription" = "Range Commander potrebuje prístup k vybraným vymeniteľným zväzkom, keď ich otvoríte.";

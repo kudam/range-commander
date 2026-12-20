@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>size.bytes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@bytes@</string>
+		<key>bytes</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld bait</string>
+		</dict>
+	</dict>
+	<key>status.items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+	<key>selectionSummary.unknownSize</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Saiz tidak diketahui: %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+	<key>folderCopy.previewSummary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Salin: %#@files@, %@ · Dilangkau: %lld</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>folderCopy.confirm.leftToRight</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Sahkan penyalinan dari kiri ke kanan (%#@files@)</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>folderCopy.confirm.rightToLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Sahkan penyalinan dari kanan ke kiri (%#@files@)</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>folderCopy.queued</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kelompok dalam baris gilir: %#@files@.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>folderCopy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@copied@, %#@skipped@. Folder belum diselaraskan sepenuhnya.</string>
+		<key>copied</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail disalin</string>
+		</dict>
+		<key>skipped</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item dilangkau</string>
+		</dict>
+	</dict>
+	<key>viewer.archive.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kandungan arkib · %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+	<key>viewer.directory.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kandungan direktori · %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+	<key>undo.copyItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Salin %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+	<key>undo.moveItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Alih %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+	<key>undo.trashItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Alih %#@items@ ke Sampah</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+	<key>undo.renameItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Namakan Semula %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+	<key>tar.copy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@ disalin daripada TAR ke panel sebelah. Operasi boleh dibuat asal.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>tar.copy.preview.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@, jumlah yang dinyatakan %@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>tar.copy.progress.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%lld daripada %#@files@ diproses</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>tar.copy.undo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Salin %#@items@ daripada TAR</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+	<key>zip.copy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@ disalin ke panel sebelah. Operasi boleh dibuat asal.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>zip.copy.preview.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@, jumlah yang dinyatakan %@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>zip.copy.progress.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%lld daripada %#@files@ diproses</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld fail</string>
+		</dict>
+	</dict>
+	<key>zip.copy.undo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Salin %#@items@ daripada ZIP</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>other</key>
+			<string>%lld item</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

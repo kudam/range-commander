@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander се нуждае от достъп до избраните папки, за да показва и управлява съдържанието им.";
+"NSDocumentsFolderUsageDescription" = "Range Commander се нуждае от достъп до избраните папки, за да показва и управлява съдържанието им.";
+"NSDownloadsFolderUsageDescription" = "Range Commander се нуждае от достъп до избраните папки, за да показва и управлява съдържанието им.";
+"NSNetworkVolumesUsageDescription" = "Range Commander се нуждае от достъп до избраните мрежови папки, когато ги отваряте.";
+"NSRemovableVolumesUsageDescription" = "Range Commander се нуждае от достъп до избраните преносими томове, когато ги отваряте.";

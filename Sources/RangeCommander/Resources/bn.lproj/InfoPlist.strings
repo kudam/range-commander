@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "নির্বাচিত ফোল্ডারের বিষয়বস্তু দেখাতে ও পরিচালনা করতে Range Commander-এর সেগুলোতে অ্যাক্সেস প্রয়োজন।";
+"NSDocumentsFolderUsageDescription" = "নির্বাচিত ফোল্ডারের বিষয়বস্তু দেখাতে ও পরিচালনা করতে Range Commander-এর সেগুলোতে অ্যাক্সেস প্রয়োজন।";
+"NSDownloadsFolderUsageDescription" = "নির্বাচিত ফোল্ডারের বিষয়বস্তু দেখাতে ও পরিচালনা করতে Range Commander-এর সেগুলোতে অ্যাক্সেস প্রয়োজন।";
+"NSNetworkVolumesUsageDescription" = "আপনি নির্বাচিত নেটওয়ার্ক ফোল্ডার খুললে Range Commander-এর সেগুলোতে অ্যাক্সেস প্রয়োজন।";
+"NSRemovableVolumesUsageDescription" = "আপনি নির্বাচিত অপসারণযোগ্য ভলিউম খুললে Range Commander-এর সেগুলোতে অ্যাক্সেস প্রয়োজন।";

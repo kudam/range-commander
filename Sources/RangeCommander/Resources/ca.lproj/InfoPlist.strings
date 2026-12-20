@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "El Range Commander necessita accés a les carpetes seleccionades per mostrar-ne i gestionar-ne el contingut.";
+"NSDocumentsFolderUsageDescription" = "El Range Commander necessita accés a les carpetes seleccionades per mostrar-ne i gestionar-ne el contingut.";
+"NSDownloadsFolderUsageDescription" = "El Range Commander necessita accés a les carpetes seleccionades per mostrar-ne i gestionar-ne el contingut.";
+"NSNetworkVolumesUsageDescription" = "El Range Commander necessita accés a les carpetes de xarxa seleccionades quan les obres.";
+"NSRemovableVolumesUsageDescription" = "El Range Commander necessita accés als volums extraïbles seleccionats quan els obres.";

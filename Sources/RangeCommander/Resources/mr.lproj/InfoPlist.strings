@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander ला निवडलेल्या फोल्डरमधील आशय दाखवण्यासाठी आणि व्यवस्थापित करण्यासाठी त्या फोल्डरचा प्रवेश आवश्यक आहे.";
+"NSDocumentsFolderUsageDescription" = "Range Commander ला निवडलेल्या फोल्डरमधील आशय दाखवण्यासाठी आणि व्यवस्थापित करण्यासाठी त्या फोल्डरचा प्रवेश आवश्यक आहे.";
+"NSDownloadsFolderUsageDescription" = "Range Commander ला निवडलेल्या फोल्डरमधील आशय दाखवण्यासाठी आणि व्यवस्थापित करण्यासाठी त्या फोल्डरचा प्रवेश आवश्यक आहे.";
+"NSNetworkVolumesUsageDescription" = "तुम्ही निवडलेले नेटवर्क फोल्डर उघडता तेव्हा Range Commander ला त्यांचा प्रवेश आवश्यक आहे.";
+"NSRemovableVolumesUsageDescription" = "तुम्ही निवडलेले काढता येणारे व्हॉल्यूम उघडता तेव्हा Range Commander ला त्यांचा प्रवेश आवश्यक आहे.";

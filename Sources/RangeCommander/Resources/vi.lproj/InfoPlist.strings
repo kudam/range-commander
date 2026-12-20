@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander cần quyền truy cập vào các thư mục đã chọn để hiển thị và quản lý nội dung của chúng.";
+"NSDocumentsFolderUsageDescription" = "Range Commander cần quyền truy cập vào các thư mục đã chọn để hiển thị và quản lý nội dung của chúng.";
+"NSDownloadsFolderUsageDescription" = "Range Commander cần quyền truy cập vào các thư mục đã chọn để hiển thị và quản lý nội dung của chúng.";
+"NSNetworkVolumesUsageDescription" = "Range Commander cần quyền truy cập vào các thư mục mạng đã chọn khi bạn mở chúng.";
+"NSRemovableVolumesUsageDescription" = "Range Commander cần quyền truy cập vào các ổ đĩa di động đã chọn khi bạn mở chúng.";

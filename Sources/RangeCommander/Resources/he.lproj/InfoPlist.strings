@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander זקוק לגישה לתיקיות שנבחרו כדי להציג את תוכנן ולנהל אותו.";
+"NSDocumentsFolderUsageDescription" = "Range Commander זקוק לגישה לתיקיות שנבחרו כדי להציג את תוכנן ולנהל אותו.";
+"NSDownloadsFolderUsageDescription" = "Range Commander זקוק לגישה לתיקיות שנבחרו כדי להציג את תוכנן ולנהל אותו.";
+"NSNetworkVolumesUsageDescription" = "Range Commander זקוק לגישה לתיקיות רשת שנבחרו כשפותחים אותן.";
+"NSRemovableVolumesUsageDescription" = "Range Commander זקוק לגישה לאמצעי אחסון נשלפים שנבחרו כשפותחים אותם.";

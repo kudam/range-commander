@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander vajab juurdepääsu valitud kaustadele, et kuvada ja hallata nende sisu.";
+"NSDocumentsFolderUsageDescription" = "Range Commander vajab juurdepääsu valitud kaustadele, et kuvada ja hallata nende sisu.";
+"NSDownloadsFolderUsageDescription" = "Range Commander vajab juurdepääsu valitud kaustadele, et kuvada ja hallata nende sisu.";
+"NSNetworkVolumesUsageDescription" = "Range Commander vajab juurdepääsu valitud võrgukaustadele, kui te need avate.";
+"NSRemovableVolumesUsageDescription" = "Range Commander vajab juurdepääsu valitud eemaldatavatele köidetele, kui te need avate.";

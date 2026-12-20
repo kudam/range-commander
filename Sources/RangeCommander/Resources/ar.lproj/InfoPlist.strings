@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "يحتاج Range Commander إلى الوصول إلى المجلدات المحددة لعرض محتواها وإدارته.";
+"NSDocumentsFolderUsageDescription" = "يحتاج Range Commander إلى الوصول إلى المجلدات المحددة لعرض محتواها وإدارته.";
+"NSDownloadsFolderUsageDescription" = "يحتاج Range Commander إلى الوصول إلى المجلدات المحددة لعرض محتواها وإدارته.";
+"NSNetworkVolumesUsageDescription" = "يحتاج Range Commander إلى الوصول إلى مجلدات الشبكة المحددة عند فتحها.";
+"NSRemovableVolumesUsageDescription" = "يحتاج Range Commander إلى الوصول إلى وحدات التخزين القابلة للإزالة المحددة عند فتحها.";

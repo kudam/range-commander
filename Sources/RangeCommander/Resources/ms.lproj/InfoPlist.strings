@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander memerlukan akses ke folder yang dipilih untuk memaparkan dan mengurus kandungannya.";
+"NSDocumentsFolderUsageDescription" = "Range Commander memerlukan akses ke folder yang dipilih untuk memaparkan dan mengurus kandungannya.";
+"NSDownloadsFolderUsageDescription" = "Range Commander memerlukan akses ke folder yang dipilih untuk memaparkan dan mengurus kandungannya.";
+"NSNetworkVolumesUsageDescription" = "Range Commander memerlukan akses ke folder rangkaian yang dipilih apabila anda membukanya.";
+"NSRemovableVolumesUsageDescription" = "Range Commander memerlukan akses ke volum boleh tanggal yang dipilih apabila anda membukanya.";

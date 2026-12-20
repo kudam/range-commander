@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>size.bytes</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@bytes@</string>
+		<key>bytes</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld bait</string>
+			<key>other</key>
+			<string>%lld baiti</string>
+		</dict>
+	</dict>
+	<key>status.items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksus</string>
+			<key>other</key>
+			<string>%lld üksust</string>
+		</dict>
+	</dict>
+	<key>selectionSummary.unknownSize</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Teadmata suurus: %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksus</string>
+			<key>other</key>
+			<string>%lld üksust</string>
+		</dict>
+	</dict>
+	<key>folderCopy.previewSummary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kopeeritakse: %#@files@, %@ · Vahele jäetud: %lld</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>folderCopy.confirm.leftToRight</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kinnita kopeerimine vasakult paremale (%#@files@)</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>folderCopy.confirm.rightToLeft</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kinnita kopeerimine paremalt vasakule (%#@files@)</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>folderCopy.queued</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Järjekorda lisatud pakett: %#@files@.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>folderCopy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@copied@; %#@skipped@. Kaustad pole täielikult sünkroonitud.</string>
+		<key>copied</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Kopeeriti %lld fail</string>
+			<key>other</key>
+			<string>Kopeeriti %lld faili</string>
+		</dict>
+		<key>skipped</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>vahele jäeti %lld üksus</string>
+			<key>other</key>
+			<string>vahele jäeti %lld üksust</string>
+		</dict>
+	</dict>
+	<key>viewer.archive.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Arhiivi sisu · %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksus</string>
+			<key>other</key>
+			<string>%lld üksust</string>
+		</dict>
+	</dict>
+	<key>viewer.directory.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Kausta sisu · %#@items@</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksus</string>
+			<key>other</key>
+			<string>%lld üksust</string>
+		</dict>
+	</dict>
+	<key>undo.copyItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ kopeerimine</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksuse</string>
+			<key>other</key>
+			<string>%lld üksuse</string>
+		</dict>
+	</dict>
+	<key>undo.moveItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ teisaldamine</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksuse</string>
+			<key>other</key>
+			<string>%lld üksuse</string>
+		</dict>
+	</dict>
+	<key>undo.trashItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ teisaldamine prügikasti</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksuse</string>
+			<key>other</key>
+			<string>%lld üksuse</string>
+		</dict>
+	</dict>
+	<key>undo.renameItems</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ ümbernimetamine</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksuse</string>
+			<key>other</key>
+			<string>%lld üksuse</string>
+		</dict>
+	</dict>
+	<key>tar.copy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>TAR-ist kopeeriti teise paneeli %#@files@. Toimingu saab tagasi võtta.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>tar.copy.preview.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@, deklareeritud kogumaht %@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>tar.copy.progress.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Töödeldud %lld / %#@files@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>tar.copy.undo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ kopeerimine TAR-ist</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksuse</string>
+			<key>other</key>
+			<string>%lld üksuse</string>
+		</dict>
+	</dict>
+	<key>zip.copy.completed</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Teise paneeli kopeeriti %#@files@. Toimingu saab tagasi võtta.</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>zip.copy.preview.summary</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@files@, deklareeritud kogumaht %@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>zip.copy.progress.count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Töödeldud %lld / %#@files@</string>
+		<key>files</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld fail</string>
+			<key>other</key>
+			<string>%lld faili</string>
+		</dict>
+	</dict>
+	<key>zip.copy.undo</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@items@ kopeerimine ZIP-ist</string>
+		<key>items</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld üksuse</string>
+			<key>other</key>
+			<string>%lld üksuse</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

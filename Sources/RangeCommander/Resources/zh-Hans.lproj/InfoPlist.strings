@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander 需要访问所选文件夹，以显示和管理其内容。";
+"NSDocumentsFolderUsageDescription" = "Range Commander 需要访问所选文件夹，以显示和管理其内容。";
+"NSDownloadsFolderUsageDescription" = "Range Commander 需要访问所选文件夹，以显示和管理其内容。";
+"NSNetworkVolumesUsageDescription" = "Range Commander 需要在你打开所选网络文件夹时访问它们。";
+"NSRemovableVolumesUsageDescription" = "Range Commander 需要在你打开所选可移除宗卷时访问它们。";

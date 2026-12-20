@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander tarvitsee pääsyn valittuihin kansioihin näyttääkseen ja hallitakseen niiden sisältöä.";
+"NSDocumentsFolderUsageDescription" = "Range Commander tarvitsee pääsyn valittuihin kansioihin näyttääkseen ja hallitakseen niiden sisältöä.";
+"NSDownloadsFolderUsageDescription" = "Range Commander tarvitsee pääsyn valittuihin kansioihin näyttääkseen ja hallitakseen niiden sisältöä.";
+"NSNetworkVolumesUsageDescription" = "Range Commander tarvitsee pääsyn valittuihin verkkokansioihin, kun avaat ne.";
+"NSRemovableVolumesUsageDescription" = "Range Commander tarvitsee pääsyn valittuihin siirrettäviin taltioihin, kun avaat ne.";

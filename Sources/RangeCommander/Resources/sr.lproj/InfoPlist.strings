@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Апликацији Range Commander потребан је приступ изабраним фасциклама да би приказала њихов садржај и управљао њиме.";
+"NSDocumentsFolderUsageDescription" = "Апликацији Range Commander потребан је приступ изабраним фасциклама да би приказала њихов садржај и управљао њиме.";
+"NSDownloadsFolderUsageDescription" = "Апликацији Range Commander потребан је приступ изабраним фасциклама да би приказала њихов садржај и управљао њиме.";
+"NSNetworkVolumesUsageDescription" = "Апликацији Range Commander потребан је приступ изабраним мрежним фасциклама када их отворите.";
+"NSRemovableVolumesUsageDescription" = "Апликацији Range Commander потребан је приступ изабраним преносивим волуменима када их отворите.";

@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander nepieciešama piekļuve atlasītajām mapēm, lai parādītu un pārvaldītu to saturu.";
+"NSDocumentsFolderUsageDescription" = "Range Commander nepieciešama piekļuve atlasītajām mapēm, lai parādītu un pārvaldītu to saturu.";
+"NSDownloadsFolderUsageDescription" = "Range Commander nepieciešama piekļuve atlasītajām mapēm, lai parādītu un pārvaldītu to saturu.";
+"NSNetworkVolumesUsageDescription" = "Range Commander nepieciešama piekļuve atlasītajām tīkla mapēm, kad tās atverat.";
+"NSRemovableVolumesUsageDescription" = "Range Commander nepieciešama piekļuve atlasītajiem noņemamajiem sējumiem, kad tos atverat.";

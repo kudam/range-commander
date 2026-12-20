@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Kailangan ng Range Commander ng access sa mga napiling folder para maipakita at mapamahalaan ang laman ng mga ito.";
+"NSDocumentsFolderUsageDescription" = "Kailangan ng Range Commander ng access sa mga napiling folder para maipakita at mapamahalaan ang laman ng mga ito.";
+"NSDownloadsFolderUsageDescription" = "Kailangan ng Range Commander ng access sa mga napiling folder para maipakita at mapamahalaan ang laman ng mga ito.";
+"NSNetworkVolumesUsageDescription" = "Kailangan ng Range Commander ng access sa mga napiling network folder kapag binuksan mo ang mga ito.";
+"NSRemovableVolumesUsageDescription" = "Kailangan ng Range Commander ng access sa mga napiling naaalis na volume kapag binuksan mo ang mga ito.";

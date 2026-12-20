@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander は、選択したフォルダの内容を表示および管理するために、それらのフォルダへのアクセスを必要とします。";
+"NSDocumentsFolderUsageDescription" = "Range Commander は、選択したフォルダの内容を表示および管理するために、それらのフォルダへのアクセスを必要とします。";
+"NSDownloadsFolderUsageDescription" = "Range Commander は、選択したフォルダの内容を表示および管理するために、それらのフォルダへのアクセスを必要とします。";
+"NSNetworkVolumesUsageDescription" = "Range Commander は、選択したネットワークフォルダを開くときに、それらのフォルダへのアクセスを必要とします。";
+"NSRemovableVolumesUsageDescription" = "Range Commander は、選択したリムーバブルボリュームを開くときに、それらのボリュームへのアクセスを必要とします。";

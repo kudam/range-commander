@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Το Range Commander χρειάζεται πρόσβαση στους επιλεγμένους φακέλους για να εμφανίζει και να διαχειρίζεται το περιεχόμενό τους.";
+"NSDocumentsFolderUsageDescription" = "Το Range Commander χρειάζεται πρόσβαση στους επιλεγμένους φακέλους για να εμφανίζει και να διαχειρίζεται το περιεχόμενό τους.";
+"NSDownloadsFolderUsageDescription" = "Το Range Commander χρειάζεται πρόσβαση στους επιλεγμένους φακέλους για να εμφανίζει και να διαχειρίζεται το περιεχόμενό τους.";
+"NSNetworkVolumesUsageDescription" = "Το Range Commander χρειάζεται πρόσβαση στους επιλεγμένους φακέλους δικτύου όταν τους ανοίγετε.";
+"NSRemovableVolumesUsageDescription" = "Το Range Commander χρειάζεται πρόσβαση στους επιλεγμένους αφαιρούμενους τόμους όταν τους ανοίγετε.";

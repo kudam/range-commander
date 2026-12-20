@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander heeft toegang nodig tot geselecteerde mappen om de inhoud ervan te tonen en te beheren.";
+"NSDocumentsFolderUsageDescription" = "Range Commander heeft toegang nodig tot geselecteerde mappen om de inhoud ervan te tonen en te beheren.";
+"NSDownloadsFolderUsageDescription" = "Range Commander heeft toegang nodig tot geselecteerde mappen om de inhoud ervan te tonen en te beheren.";
+"NSNetworkVolumesUsageDescription" = "Range Commander heeft toegang nodig tot geselecteerde netwerkmappen wanneer je ze opent.";
+"NSRemovableVolumesUsageDescription" = "Range Commander heeft toegang nodig tot geselecteerde verwisselbare volumes wanneer je ze opent.";

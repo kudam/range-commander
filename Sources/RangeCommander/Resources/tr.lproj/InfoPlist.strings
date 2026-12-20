@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander’ın, seçilen klasörlerin içeriğini görüntülemek ve yönetmek için bu klasörlere erişmesi gerekiyor.";
+"NSDocumentsFolderUsageDescription" = "Range Commander’ın, seçilen klasörlerin içeriğini görüntülemek ve yönetmek için bu klasörlere erişmesi gerekiyor.";
+"NSDownloadsFolderUsageDescription" = "Range Commander’ın, seçilen klasörlerin içeriğini görüntülemek ve yönetmek için bu klasörlere erişmesi gerekiyor.";
+"NSNetworkVolumesUsageDescription" = "Range Commander’ın, seçilen ağ klasörlerini açtığınızda bunlara erişmesi gerekiyor.";
+"NSRemovableVolumesUsageDescription" = "Range Commander’ın, seçilen çıkarılabilir birimleri açtığınızda bunlara erişmesi gerekiyor.";

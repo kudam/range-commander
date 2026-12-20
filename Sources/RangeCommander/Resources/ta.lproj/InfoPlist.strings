@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "தேர்ந்தெடுத்த கோப்புறைகளின் உள்ளடக்கத்தைக் காட்டவும் நிர்வகிக்கவும் Range Commander க்கு அவற்றுக்கான அணுகல் தேவை.";
+"NSDocumentsFolderUsageDescription" = "தேர்ந்தெடுத்த கோப்புறைகளின் உள்ளடக்கத்தைக் காட்டவும் நிர்வகிக்கவும் Range Commander க்கு அவற்றுக்கான அணுகல் தேவை.";
+"NSDownloadsFolderUsageDescription" = "தேர்ந்தெடுத்த கோப்புறைகளின் உள்ளடக்கத்தைக் காட்டவும் நிர்வகிக்கவும் Range Commander க்கு அவற்றுக்கான அணுகல் தேவை.";
+"NSNetworkVolumesUsageDescription" = "தேர்ந்தெடுத்த நெட்வொர்க் கோப்புறைகளை நீங்கள் திறக்கும்போது Range Commander க்கு அவற்றுக்கான அணுகல் தேவை.";
+"NSRemovableVolumesUsageDescription" = "தேர்ந்தெடுத்த நீக்கக்கூடிய தொகுதிகளை நீங்கள் திறக்கும்போது Range Commander க்கு அவற்றுக்கான அணுகல் தேவை.";

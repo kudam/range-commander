@@ -1,0 +1,5 @@
+"NSDesktopFolderUsageDescription" = "Range Commander ต้องการเข้าถึงโฟลเดอร์ที่เลือกเพื่อแสดงและจัดการเนื้อหาภายใน";
+"NSDocumentsFolderUsageDescription" = "Range Commander ต้องการเข้าถึงโฟลเดอร์ที่เลือกเพื่อแสดงและจัดการเนื้อหาภายใน";
+"NSDownloadsFolderUsageDescription" = "Range Commander ต้องการเข้าถึงโฟลเดอร์ที่เลือกเพื่อแสดงและจัดการเนื้อหาภายใน";
+"NSNetworkVolumesUsageDescription" = "Range Commander ต้องการเข้าถึงโฟลเดอร์เครือข่ายที่เลือกเมื่อคุณเปิดโฟลเดอร์นั้น";
+"NSRemovableVolumesUsageDescription" = "Range Commander ต้องการเข้าถึงดิสก์โวลุ่มแบบถอดได้ที่เลือกเมื่อคุณเปิดดิสก์โวลุ่มนั้น";
