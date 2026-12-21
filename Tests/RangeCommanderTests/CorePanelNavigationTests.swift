@@ -167,6 +167,48 @@ extension RangeCommanderTests {
         XCTAssertFalse(HistoryNavigationMenu.existsWithoutFollowingLinks(.directory(loop)))
     }
 
+    func testOpeningNetworkVolumeWithFullRestoredHistory() async throws {
+        let start = try temporaryDirectory()
+        let share = try temporaryDirectory()
+        try Data("fixture".utf8).write(to: share.appendingPathComponent("marker.txt"))
+        let history = (0..<PanelModel.historyLimit).map { start.appendingPathComponent("folder\($0)", isDirectory: true) }
+        let panel = PanelModel(directory: start, backHistory: history, forwardHistory: [history[0]])
+        try await waitForPanel(panel)
+
+        let store = LocalVolumeStore(loader: LocalVolumeLoader(networkProbe: { _ in }), loadPlaces: { [] })
+        let volume = LocalVolume(url: share, name: "Share", isNetwork: true)
+        let navigation = try XCTUnwrap(store.open(volume, in: panel))
+        await navigation.value
+        try await waitForPanel(panel)
+
+        XCTAssertEqual(panel.directory, share)
+        XCTAssertEqual(panel.entries.map(\.name), ["marker.txt"])
+        XCTAssertEqual(panel.savedLocalBackHistory, history.dropFirst().map(\.path) + [start.path])
+        XCTAssertTrue(panel.forwardHistoryMenu.isEmpty)
+        panel.goBack()
+        try await waitForPanel(panel)
+        XCTAssertEqual(panel.directory, start)
+        XCTAssertEqual(panel.savedLocalForwardHistory, [share.path])
+    }
+
+    func testHistoryJumpTrimsFullDestinationAfterRestore() async throws {
+        let start = try temporaryDirectory()
+        let target = try temporaryDirectory()
+        let intermediate = try temporaryDirectory()
+        let full = (0..<PanelModel.historyLimit).map { start.appendingPathComponent("folder\($0)", isDirectory: true) }
+        for back in [true, false] {
+            let source = [target, intermediate]
+            let panel = PanelModel(directory: start, backHistory: back ? source : full,
+                                   forwardHistory: back ? full : source)
+            try await waitForPanel(panel)
+            panel.navigateHistory(back: back, count: 2)
+            try await waitForPanel(panel)
+            XCTAssertEqual(panel.directory, target)
+            let destination = back ? panel.savedLocalForwardHistory : panel.savedLocalBackHistory
+            XCTAssertEqual(destination, full.dropFirst(2).map(\.path) + [start.path, intermediate.path])
+        }
+    }
+
     func testHistoryMenuJumpPreservesBothDirections() async throws {
         let root = try temporaryDirectory()
         let directories = try (0..<4).map { index in

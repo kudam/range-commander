@@ -446,12 +446,8 @@ final class PanelModel {
     @ObservationIgnored private var localStateBeforeRemote: LocalState?
     /// Entries kept per tab and direction; older ones are dropped.
     static let historyLimit = 50
-    private var backHistory: [PanelNavigationAddress] = [] {
-        didSet { if backHistory.count > Self.historyLimit { backHistory.removeFirst(backHistory.count - Self.historyLimit) } }
-    }
-    private var forwardHistory: [PanelNavigationAddress] = [] {
-        didSet { if forwardHistory.count > Self.historyLimit { forwardHistory.removeFirst(forwardHistory.count - Self.historyLimit) } }
-    }
+    private var backHistory: [PanelNavigationAddress] = []
+    private var forwardHistory: [PanelNavigationAddress] = []
 
     struct NestedArchiveExtractionProgress: Equatable, Sendable {
         let name: String
@@ -545,7 +541,6 @@ final class PanelModel {
         self.viewMode = viewMode
         self.showHiddenLocalFiles = showHiddenLocalFiles
         self.restoreFallback = restoreFallback
-        // Observers do not run in init; keep only the newest entries of a long saved history.
         self.backHistory = Self.localHistory(backHistory).suffix(Self.historyLimit).map(PanelNavigationAddress.directory)
         self.forwardHistory = Self.localHistory(forwardHistory).suffix(Self.historyLimit).map(PanelNavigationAddress.directory)
         folderSizeScanner.onPublish = { [weak self] values, runEnded in
@@ -1026,7 +1021,7 @@ final class PanelModel {
                 return
             }
             switch pending.direction {
-            case .new: self.backHistory.append(pending.fallback.address); self.forwardHistory.removeAll()
+            case .new: self.recordNavigation(from: pending.fallback.address)
             case .back(let count): self.moveHistory(back: true, count: count, current: pending.fallback.address)
             case .forward(let count): self.moveHistory(back: false, count: count, current: pending.fallback.address)
             }
@@ -1072,8 +1067,7 @@ final class PanelModel {
                       let previous = self.archiveNavigationAddress else { return }
                 let next = PanelNavigationAddress.archive(outerURL, frame.displayPrefixComponents + components)
                 guard previous != next else { return }
-                self.backHistory.append(previous)
-                self.forwardHistory.removeAll()
+                self.recordNavigation(from: previous)
                 self.archiveNavigationAddress = next
                 self.pathText = next.path
                 self.loadError = nil
@@ -1671,8 +1665,7 @@ final class PanelModel {
         }
 
         let fallback = navigationFallback()
-        backHistory.append(currentNavigationAddress)
-        forwardHistory.removeAll()
+        recordNavigation(from: currentNavigationAddress)
         beginNavigation(to: normalized, fallback: fallback, favoriteFailureMessage: favoriteFailureMessage)
     }
 
@@ -1786,12 +1779,19 @@ final class PanelModel {
         }
     }
 
+    // Trim before publishing. Mutating the observed array again in didSet can trap in Release.
+    private func recordNavigation(from previous: PanelNavigationAddress) {
+        backHistory = Array((backHistory + [previous]).suffix(Self.historyLimit))
+        forwardHistory.removeAll()
+    }
+
     private func moveHistory(back: Bool, count: Int, current: PanelNavigationAddress) {
         var source = back ? backHistory : forwardHistory
         var destination = back ? forwardHistory : backHistory
         destination.append(current)
         for _ in 1..<count { destination.append(source.removeLast()) }
         source.removeLast()
+        destination = Array(destination.suffix(Self.historyLimit))
         if back { backHistory = source; forwardHistory = destination }
         else { forwardHistory = source; backHistory = destination }
     }
@@ -2000,7 +2000,7 @@ final class PanelModel {
             return
         }
         let fallback = navigationFallback()
-        if target != directory { backHistory.append(currentNavigationAddress); forwardHistory.removeAll() }
+        if target != directory { recordNavigation(from: currentNavigationAddress) }
         navigateFTPWithoutPushing(to: target, fallback: fallback, linkName: linkName)
     }
 

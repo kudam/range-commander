@@ -3,6 +3,10 @@
 A native dual-pane file manager for macOS in the Total Commander tradition, with
 Finder conventions. It works with local files, archives, FTP, FTPS, SFTP and SMB.
 
+![Range Commander in light mode with a detailed file list on the left and an icon grid on the right](screenshots/dual-pane.png)
+
+*Keep two folders open side by side. Each tab remembers its own location, history and view.*
+
 Range Commander needs macOS 26 or later on Apple silicon. It is written in Swift with
 SwiftUI and AppKit and is still before version 1.0: expect rough edges and read the
 [known limits](#known-limits) before trusting it with important data.
@@ -34,6 +38,14 @@ SwiftUI and AppKit and is still before version 1.0: expect rough edges and read 
   a private local copy.
 - Checksums, tags and permissions, a built-in terminal, and the System, Light and Dark
   appearance.
+
+### Compare folders
+
+See which files are missing on either side and which have changed in size or
+modification time. Turn on **Compare file contents** for a closer check, then
+choose what to copy or skip.
+
+![Folder Comparison in dark mode showing files unique to each folder and files with different metadata](screenshots/folder-comparison.png)
 
 ## Install
 
