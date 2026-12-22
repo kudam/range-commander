@@ -29,6 +29,7 @@ struct RCSftpOperation {
      * cancellation (`draining`). See `check`. */
     int soft;
     int draining;
+    int local_error;
     int64_t deadline;
     int64_t timeout;
 };
@@ -59,7 +60,8 @@ RCSftpOperation *rc_sftp_operation_create(int64_t timeout_ms) {
 }
 void rc_sftp_operation_progress(RCSftpOperation *op, RCSftpProgress progress, void *context) { op->progress = progress; op->progress_context = context; }
 void rc_sftp_operation_released(RCSftpOperation *op, RCSftpReleased released, void *context) { op->released = released; op->released_context = context; }
-void rc_sftp_operation_begin(RCSftpOperation *op) { op->deadline = now_ms() + op->timeout; op->draining = 0; }
+int rc_sftp_operation_local_error(const RCSftpOperation *op) { return op->local_error; }
+void rc_sftp_operation_begin(RCSftpOperation *op) { op->deadline = now_ms() + op->timeout; op->draining = 0; op->local_error = 0; }
 void rc_sftp_operation_cancel(RCSftpOperation *op) { if(op) atomic_store(&op->cancelled, 1); }
 void rc_sftp_operation_abort(RCSftpOperation *op) { if(op) { atomic_store(&op->aborted, 1); atomic_store(&op->cancelled, 1); } }
 void rc_sftp_operation_destroy(RCSftpOperation *op) { free(op); }
@@ -544,9 +546,28 @@ int rc_sftp_connect_agent(RCSftpConnection *c, const char *host, int port, const
     if(status) return status <= -2000 ? status : RC_SFTP_AUTH;
     return open_sftp(c, op);
 }
-static int remote_error(RCSftpConnection *c) {
-    unsigned long status = libssh2_sftp_last_error(c->sftp);
-    return status == LIBSSH2_FX_NO_SUCH_FILE || status == LIBSSH2_FX_NO_SUCH_PATH ? RC_SFTP_MISSING : RC_SFTP_IO;
+/* Only a complete status reply distinguishes a refusal from a protocol error. */
+static int answered(RCSftpConnection *c, int result) {
+    if(!result) return 1;
+    if(result != LIBSSH2_ERROR_SFTP_PROTOCOL) return 0;
+    unsigned long code = libssh2_sftp_last_error(c->sftp);
+    return code != LIBSSH2_FX_OK && code != LIBSSH2_FX_NO_CONNECTION && code != LIBSSH2_FX_CONNECTION_LOST;
+}
+static int remote_error(RCSftpConnection *c, int result) {
+    if(!result || result <= -2000) return result;
+    if(!answered(c, result)) return RC_SFTP_IO;
+    switch(libssh2_sftp_last_error(c->sftp)) {
+        case LIBSSH2_FX_NO_SUCH_FILE:
+        case LIBSSH2_FX_NO_SUCH_PATH: return RC_SFTP_MISSING;
+        case LIBSSH2_FX_PERMISSION_DENIED:
+        case LIBSSH2_FX_WRITE_PROTECT: return RC_SFTP_PERMISSION_DENIED;
+        case LIBSSH2_FX_FILE_ALREADY_EXISTS: return RC_SFTP_COLLISION;
+        case LIBSSH2_FX_NO_SPACE_ON_FILESYSTEM: return RC_SFTP_SERVER_NO_SPACE;
+        case LIBSSH2_FX_QUOTA_EXCEEDED: return RC_SFTP_QUOTA_EXCEEDED;
+        case LIBSSH2_FX_OP_UNSUPPORTED: return RC_SFTP_UNSUPPORTED;
+        /* OpenSSH also sends BAD_MESSAGE for ordinary invalid names. */
+        default: return RC_SFTP_REFUSED;
+    }
 }
 /* `mode` is requested only when `flags` create a file; the server applies its umask. */
 static LIBSSH2_SFTP_HANDLE *open_remote(RCSftpConnection *c, const char *path, unsigned long flags, long mode, int kind,
@@ -555,7 +576,8 @@ static LIBSSH2_SFTP_HANDLE *open_remote(RCSftpConnection *c, const char *path, u
         if((*status = check(op))) return NULL;
         LIBSSH2_SFTP_HANDLE *handle = libssh2_sftp_open_ex(c->sftp, path, (unsigned int)strlen(path), flags, mode & 0777, kind);
         if(handle) { *status = 0; return handle; }
-        if(libssh2_session_last_errno(c->session) != LIBSSH2_ERROR_EAGAIN) { *status = remote_error(c); return NULL; }
+        int result = libssh2_session_last_errno(c->session);
+        if(result != LIBSSH2_ERROR_EAGAIN) { *status = result ? remote_error(c, result) : RC_SFTP_IO; return NULL; }
         if((*status = wait_socket(c, op, 0))) return NULL;
     }
 }
@@ -563,6 +585,18 @@ static int close_remote(RCSftpConnection *c, LIBSSH2_SFTP_HANDLE *file, RCSftpOp
     int status;
     RETRY_INT(c, op, libssh2_sftp_close_handle(file), status);
     return status <= -2000 ? status : (status ? RC_SFTP_IO : 0);
+}
+/* A refusal or local failure is recoverable only after an acknowledged CLOSE.
+ * Never append a CLOSE to a possibly half-sent request. */
+static int failed_handle(RCSftpConnection *c, LIBSSH2_SFTP_HANDLE *file, RCSftpOperation *op,
+                         int status, int uncertain, int uploading) {
+    int closed = check(op);
+    if(!closed) closed = uncertain ? RC_SFTP_IO : close_remote(c, file, op);
+    if(op->draining && closed) return RC_SFTP_CANCELLED;
+    /* These end the session anyway and say more than the failed close. */
+    if(status == RC_SFTP_SIZE_CHANGED || status == RC_SFTP_LIMIT) return status;
+    if(closed) return uploading ? RC_SFTP_INCOMPLETE : closed;
+    return status;
 }
 /* On an interrupted protocol request the session is no longer reusable. The
  * Swift owner discards it; shutdown/free releases all outstanding handles. */
@@ -581,7 +615,7 @@ int rc_sftp_list(RCSftpConnection *c, const char *path, RCSftpListing *listing, 
         LIBSSH2_SFTP_ATTRIBUTES attrs;
         int length;
         RETRY_INT(c, op, libssh2_sftp_readdir_ex(directory, name, sizeof(name) - 1, NULL, 0, &attrs), length);
-        if(length <= 0) { status = length < 0 ? (length <= -2000 ? length : RC_SFTP_IO) : 0; break; }
+        if(length <= 0) { status = remote_error(c, length); break; }
         if((length == 1 && name[0] == '.') || (length == 2 && !memcmp(name, "..", 2))) continue;
         total += (size_t)length;
         if(listing->count >= 100000 || total > 16 * 1024 * 1024) { status = RC_SFTP_LIMIT; break; }
@@ -599,15 +633,7 @@ int rc_sftp_list(RCSftpConnection *c, const char *path, RCSftpListing *listing, 
             .modified = attrs.mtime, .has_modified = !!(attrs.flags & LIBSSH2_SFTP_ATTR_ACMODTIME),
             .has_size = !!(attrs.flags & LIBSSH2_SFTP_ATTR_SIZE), .has_mode = !!(attrs.flags & LIBSSH2_SFTP_ATTR_PERMISSIONS) };
     }
-    if(!status) status = close_remote(c, directory, op);
-    else if(!check(op)) (void)close_remote(c, directory, op);
-    return status;
-}
-/* A single request (stat, open, fstat, fsetstat) that ran to its end: a status the server
- * sent leaves the protocol in order; anything else, such as a malformed or missing reply,
- * does not. */
-static int answered(RCSftpConnection *c, int result) {
-    return result == 0 || (result == LIBSSH2_ERROR_SFTP_PROTOCOL && libssh2_sftp_last_error(c->sftp) != LIBSSH2_FX_OK);
+    return status ? failed_handle(c, directory, op, status, status == RC_SFTP_IO, 0) : close_remote(c, directory, op);
 }
 /* The end of a cancelled transfer (#217). `clean`: every libssh2 call ran to its end
  * without leaving a request half sent. Only then, and only when the open handle closes
@@ -630,13 +656,23 @@ static int read_window_low(RCSftpConnection *c) {
     LIBSSH2_CHANNEL *channel = libssh2_sftp_get_channel(c->sftp);
     return !channel || libssh2_channel_window_write_ex(channel, NULL) < RC_SFTP_READ_WINDOW;
 }
+/* OpenSSH may report only FAILURE for an existing destination. Probe once,
+ * never truncate or unlink. An unanswered probe takes precedence. */
+static int probe_collision(RCSftpConnection *c, const char *path, int refusal, RCSftpOperation *op) {
+    LIBSSH2_SFTP_ATTRIBUTES existing;
+    int result;
+    RETRY_INT(c, op, libssh2_sftp_stat_ex(c->sftp, path, (unsigned int)strlen(path), LIBSSH2_SFTP_LSTAT, &existing), result);
+    if(op->draining) return cancelled_end(c, NULL, answered(c, result), op);
+    if(!result) return RC_SFTP_COLLISION;
+    return answered(c, result) ? refusal : remote_error(c, result);
+}
 static int download(RCSftpConnection *c, const char *path, int fd, uint64_t *bytes, int follow, RCSftpOperation *op) {
     if(!c || !c->sftp) return RC_SFTP_NOT_CONNECTED;
     LIBSSH2_SFTP_ATTRIBUTES attrs;
     int status;
     RETRY_INT(c, op, libssh2_sftp_stat_ex(c->sftp, path, (unsigned int)strlen(path), follow ? LIBSSH2_SFTP_STAT : LIBSSH2_SFTP_LSTAT, &attrs), status);
     if(op->draining) return cancelled_end(c, NULL, answered(c, status), op);
-    if(status) return status <= -2000 ? status : remote_error(c);
+    if(status) return remote_error(c, status);
     if(!(attrs.flags & LIBSSH2_SFTP_ATTR_PERMISSIONS) || !LIBSSH2_SFTP_S_ISREG(attrs.permissions)) return RC_SFTP_NOT_REGULAR;
     if((status = stopping(op))) return status;
     LIBSSH2_SFTP_HANDLE *file = open_remote(c, path, LIBSSH2_FXF_READ, 0600, LIBSSH2_SFTP_OPENFILE, op, &status);
@@ -649,7 +685,7 @@ static int download(RCSftpConnection *c, const char *path, int fd, uint64_t *byt
     if((status = stopping(op))) goto done;
     RETRY_INT(c, op, libssh2_sftp_fstat(file, &opened), status);
     if(op->draining) return cancelled_end(c, file, answered(c, status), op);
-    if(status) { status = status <= -2000 ? status : RC_SFTP_IO; goto done; }
+    if(status) { status = remote_error(c, status); goto done; }
     if(!(opened.flags & LIBSSH2_SFTP_ATTR_PERMISSIONS) || !LIBSSH2_SFTP_S_ISREG(opened.permissions)) {
         status = RC_SFTP_NOT_REGULAR;
         goto done;
@@ -665,7 +701,7 @@ static int download(RCSftpConnection *c, const char *path, int fd, uint64_t *byt
         RETRY_INT(c, op, (uncertain |= read_window_low(c), libssh2_sftp_read(file, buffer, sizeof(buffer))), length);
         /* The data of a cancelled read is dropped: never written, never reported. */
         if(op->draining) return cancelled_end(c, file, length >= 0 && !uncertain, op);
-        if(length < 0) { status = length <= -2000 ? (int)length : RC_SFTP_IO; goto done; }
+        if(length < 0) { status = remote_error(c, (int)length); goto done; }
         if(!length) break;
         if((opened.flags & LIBSSH2_SFTP_ATTR_SIZE) && (count > opened.filesize || (uint64_t)length > opened.filesize - count)) {
             status = RC_SFTP_SIZE_CHANGED;
@@ -675,8 +711,13 @@ static int download(RCSftpConnection *c, const char *path, int fd, uint64_t *byt
         while(offset < (size_t)length) {
             if((status = stopping(op))) goto done;
             ssize_t written = write(fd, buffer + offset, (size_t)length - offset);
-            if(written < 0 && errno == EINTR) continue;
-            if(written <= 0) { status = RC_SFTP_IO; goto done; }
+            if(written <= 0) {
+                int error = written < 0 ? errno : EIO;
+                if(error == EINTR) continue;
+                op->local_error = error;
+                status = RC_SFTP_LOCAL_WRITE;
+                goto done;
+            }
             offset += (size_t)written;
         }
         count += (uint64_t)length;
@@ -697,12 +738,7 @@ done:
         *bytes = count;
         return 0;
     }
-    if(!check(op)) {
-        int closed = close_remote(c, file, op);
-        /* A close cut short by its cancellation leaves the session unusable. */
-        if(op->draining && closed) return RC_SFTP_CANCELLED;
-    }
-    return status;
+    return failed_handle(c, file, op, status, uncertain || status == RC_SFTP_IO, 0);
 }
 /* Download and upload drain after a cancellation (`check`); nothing else does. */
 static void soft(RCSftpOperation *op, int enable) { if(op) op->soft = enable; }
@@ -732,14 +768,11 @@ static int upload(RCSftpConnection *c, const char *path, int fd, long mode, int 
                                            mode < 0 ? (long)(attrs.st_mode & 0777) : (mode & 0777), LIBSSH2_SFTP_OPENFILE, op, &status);
     if(op->draining) return cancelled_end(c, file, file || answered(c, libssh2_session_last_errno(c->session)), op);
     if(!file) {
-        if(status <= -2000 && status != RC_SFTP_IO) return status;
-        /* Servers may return generic FAILURE for an EXCL collision. Do not
-         * retry with truncation or remove the name, regardless of the error. */
-        LIBSSH2_SFTP_ATTRIBUTES existing;
-        RETRY_INT(c, op, libssh2_sftp_stat_ex(c->sftp, path, (unsigned int)strlen(path), LIBSSH2_SFTP_LSTAT, &existing), status);
-        if(op->draining) return cancelled_end(c, NULL, answered(c, status), op);
-        return status == 0 ? RC_SFTP_COLLISION : (status <= -2000 ? status : RC_SFTP_IO);
+        if(status == RC_SFTP_MISSING || status == RC_SFTP_IO || status == RC_SFTP_TIMEOUT || status == RC_SFTP_CANCELLED)
+            return status;
+        return probe_collision(c, path, status, op);
     }
+    int uncertain = 0;
     if(mode >= 0) {
         /* A server that refuses it keeps the bits it created the file with; the caller
          * compares them afterwards. An interrupted request leaves an unusable session. */
@@ -748,7 +781,7 @@ static int upload(RCSftpConnection *c, const char *path, int fd, long mode, int 
         if((status = stopping(op))) goto done;
         RETRY_INT(c, op, libssh2_sftp_fsetstat(file, &bits), set);
         if(op->draining) return cancelled_end(c, file, answered(c, set), op);
-        if(set <= -2000) { status = RC_SFTP_INCOMPLETE; goto done; }
+        if(!answered(c, set)) { uncertain = 1; status = RC_SFTP_INCOMPLETE; goto done; }
     }
     char buffer[65536];
     uint64_t count = 0;
@@ -757,10 +790,19 @@ static int upload(RCSftpConnection *c, const char *path, int fd, long mode, int 
         /* Blocks start and end with every write acknowledged: nothing is in flight here. */
         if((status = stopping(op))) goto done;
         ssize_t length = read(fd, buffer, sizeof(buffer));
-        if(length < 0 && errno == EINTR) continue;
-        if(length < 0) { status = RC_SFTP_INCOMPLETE; goto done; }
+        if(length < 0) {
+            int error = errno;
+            if(error == EINTR) continue;
+            op->local_error = error;
+            status = RC_SFTP_LOCAL_READ;
+            goto done;
+        }
         if(!length) break;
         size_t offset = 0;
+        /* libssh2 drops pending writes after a refusal. A whole block plus up to
+         * three request headers must fit or a dropped write may be half sent. */
+        LIBSSH2_CHANNEL *channel = libssh2_sftp_get_channel(c->sftp);
+        int low_window = !channel || libssh2_channel_window_write_ex(channel, NULL) < (size_t)length + 3 * 281;
         /* A cancellation finishes this block (at most 64 KiB, already read) and no more:
          * libssh2 completes a pipelined write only when it is called again with the rest. */
         while(offset < (size_t)length) {
@@ -768,7 +810,8 @@ static int upload(RCSftpConnection *c, const char *path, int fd, long mode, int 
             RETRY_INT(c, op, libssh2_sftp_write(file, buffer + offset, (size_t)length - offset), written);
             if(written <= 0) {
                 if(op->draining) return RC_SFTP_CANCELLED;
-                status = RC_SFTP_INCOMPLETE;
+                uncertain = low_window || !written || !answered(c, (int)written);
+                status = uncertain ? RC_SFTP_INCOMPLETE : remote_error(c, (int)written);
                 goto done;
             }
             offset += (size_t)written;
@@ -797,7 +840,7 @@ static int upload(RCSftpConnection *c, const char *path, int fd, long mode, int 
         if((status = stopping(op))) goto done;
         RETRY_INT(c, op, libssh2_sftp_fsetstat(file, &times), set);
         if(op->draining) return cancelled_end(c, file, answered(c, set), op);
-        if(set <= -2000) { status = RC_SFTP_INCOMPLETE; goto done; }
+        if(!answered(c, set)) { uncertain = 1; status = RC_SFTP_INCOMPLETE; goto done; }
         if(time_kept) *time_kept = set == 0;
     }
     if((status = stopping(op))) goto done;
@@ -808,13 +851,7 @@ static int upload(RCSftpConnection *c, const char *path, int fd, long mode, int 
 done:
     /* The file on the server stays as it is, under its own name (#44). */
     if(status == RC_SFTP_CANCELLED_USABLE) return cancelled_end(c, file, 1, op);
-    if(status <= -2000 && status != RC_SFTP_INCOMPLETE) status = RC_SFTP_INCOMPLETE;
-    if(!check(op)) {
-        int closed = close_remote(c, file, op);
-        /* A close cut short by its cancellation leaves the session unusable. */
-        if(op->draining && closed) return RC_SFTP_CANCELLED;
-    }
-    return status;
+    return failed_handle(c, file, op, status, uncertain, 1);
 }
 int rc_sftp_upload(RCSftpConnection *c, const char *path, int fd, int *time_kept, RCSftpOperation *op) {
     soft(op, 1);
@@ -870,7 +907,7 @@ static int stat_path(RCSftpConnection *c, const char *path, RCSftpEntry *entry, 
     LIBSSH2_SFTP_ATTRIBUTES attrs;
     int status;
     RETRY_INT(c, op, libssh2_sftp_stat_ex(c->sftp, path, (unsigned int)strlen(path), follow ? LIBSSH2_SFTP_STAT : LIBSSH2_SFTP_LSTAT, &attrs), status);
-    if(status) return status <= -2000 ? status : remote_error(c);
+    if(status) return remote_error(c, status);
     *entry = (RCSftpEntry){ .size = attrs.filesize, .mode = (uint32_t)attrs.permissions,
         .has_size = !!(attrs.flags & LIBSSH2_SFTP_ATTR_SIZE), .has_mode = !!(attrs.flags & LIBSSH2_SFTP_ATTR_PERMISSIONS),
         .modified = attrs.mtime, .has_modified = !!(attrs.flags & LIBSSH2_SFTP_ATTR_ACMODTIME) };
@@ -886,7 +923,8 @@ int rc_sftp_mkdir(RCSftpConnection *c, const char *path, long mode, RCSftpOperat
     if(!c || !c->sftp) return RC_SFTP_NOT_CONNECTED;
     int status;
     RETRY_INT(c, op, libssh2_sftp_mkdir_ex(c->sftp, path, (unsigned int)strlen(path), mode & 0777), status);
-    return status <= -2000 ? status : (status ? RC_SFTP_IO : 0);
+    status = remote_error(c, status);
+    return status == RC_SFTP_REFUSED ? probe_collision(c, path, status, op) : status;
 }
 int rc_sftp_rename(RCSftpConnection *c, const char *source, const char *target, int replace, RCSftpOperation *op) {
     if(!c || !c->sftp) return RC_SFTP_NOT_CONNECTED;
@@ -894,11 +932,21 @@ int rc_sftp_rename(RCSftpConnection *c, const char *source, const char *target, 
     /* Standard SFTP rename with flags=0 must fail if the destination exists.
        Replacement uses the explicitly requested OpenSSH atomic extension only. */
     if(replace) {
+        /* Unlike other calls, libssh2 1.11.1 posix_rename does not clear last_error.
+         * A stale refusal would disguise a malformed reply as a complete status. */
+        if(libssh2_sftp_last_error(c->sftp) != LIBSSH2_FX_OK) {
+            RCSftpEntry entry;
+            status = rc_sftp_stat(c, source, &entry, op);
+            if(status) return status;
+        }
         RETRY_INT(c, op, libssh2_sftp_posix_rename_ex(c->sftp, source, (unsigned int)strlen(source), target, (unsigned int)strlen(target)), status);
+        /* No extension advertised: libssh2 returns a positive status without sending. */
+        return status == LIBSSH2_FX_OP_UNSUPPORTED ? RC_SFTP_UNSUPPORTED : remote_error(c, status);
     } else {
         RETRY_INT(c, op, libssh2_sftp_rename_ex(c->sftp, source, (unsigned int)strlen(source), target, (unsigned int)strlen(target), 0), status);
     }
-    return status <= -2000 ? status : (status ? RC_SFTP_IO : 0);
+    status = remote_error(c, status);
+    return status == RC_SFTP_REFUSED ? probe_collision(c, target, status, op) : status;
 }
 int rc_sftp_remove(RCSftpConnection *c, const char *path, int directory, RCSftpOperation *op) {
     if(!c || !c->sftp) return RC_SFTP_NOT_CONNECTED;
@@ -908,5 +956,5 @@ int rc_sftp_remove(RCSftpConnection *c, const char *path, int directory, RCSftpO
     } else {
         RETRY_INT(c, op, libssh2_sftp_unlink_ex(c->sftp, path, (unsigned int)strlen(path)), status);
     }
-    return status <= -2000 ? status : (status ? remote_error(c) : 0);
+    return remote_error(c, status);
 }

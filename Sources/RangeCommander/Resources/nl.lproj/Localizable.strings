@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Verplaats verwijderde onderdelen naar prullenmand";
 "folderMirror.quarantineChanged" = "Dit is niet meer de map met de verwijderde onderdelen van de spiegeling, dus er is niets naar de prullenmand verplaatst: %@";
 "folderMirror.undoUnavailable" = "De spiegeling kan niet ongedaan worden gemaakt, omdat de verwijderde onderdelen niet meer in hun map staan (ze zijn bijvoorbeeld naar de prullenmand verplaatst). Er is niets gewijzigd: %@";
+"replacedOriginals.title" = "De oorspronkelijke onderdelen zijn niet in de prullenmand terechtgekomen";
+"replacedOriginals.message" = "Een kopieer- of verplaatsactie met ‘Vervang’ is niet voltooid. De oorspronkelijke onderdelen staan op de hieronder getoonde plaatsen, meestal in verborgen mappen in de bestemmingsmap. Er wordt niets automatisch hersteld of verwijderd.";
+"replacedOriginals.forget" = "Toon niet opnieuw";
+"replacedOriginals.forgetExplanation" = "‘Toon niet opnieuw’ verwijdert alleen deze melding. De onderdelen blijven waar ze zijn.";
+"replacedOriginals.recordFailed" = "%@ is niet vervangen omdat de registratie die nodig is voor herstel niet kon worden bewaard: %@";
 "folderCopy.actionHint" = "Kopieert alleen uitdrukkelijk geselecteerde ontbrekende bestanden. Er wordt niets overschreven of verwijderd.";
 "folderCopy.chooseDirection" = "Kies een kopieerrichting";
 "folderCopy.leftToRight" = "Van links naar rechts";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Downloaden via SFTP…";
 "sftp.error.notConnected" = "SFTP is niet verbonden. Kies Maak verbinding in SFTP-verbindingen om opnieuw verbinding te maken.";
 "sftp.error.invalidName" = "De bestandsnaam is niet veilig voor extern gebruik via SFTP.";
-"sftp.error.collision" = "Het externe bestand bestaat al. Het is niet overschreven.";
+"sftp.error.permissionDenied" = "De SFTP-server heeft de toegang geweigerd. Je hebt niet de vereiste bevoegdheden op de server.";
+"sftp.error.refused" = "De SFTP-server heeft de bewerking zonder opgaaf van reden geweigerd.";
+"sftp.error.serverNoSpace" = "Er is onvoldoende vrije ruimte op de SFTP-server.";
+"sftp.error.quotaExceeded" = "Je opslagquotum op de SFTP-server is opgebruikt.";
+"sftp.error.operationUnsupported" = "De SFTP-server ondersteunt deze bewerking niet.";
+"sftp.error.collision" = "Er bestaat al een onderdeel met deze naam op de server. Het is niet overschreven.";
 "sftp.error.regularFileOnly" = "SFTP-overdrachten ondersteunen alleen gewone bestanden.";
 "sftp.error.incompleteUpload" = "De SFTP-upload is niet voltooid. Er kan een gedeeltelijk of verplaatst extern bestand achterblijven; controleer de externe map.";
 "sftp.error.hostKeyUnavailable" = "De SFTP-serversleutel kon tijdens het verbinden niet veilig worden gecontroleerd.";

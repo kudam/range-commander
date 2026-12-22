@@ -30,9 +30,10 @@ OpenSSL 3.5.8 is distributed under Apache License 2.0, reproduced in
 
 Range Commander uses a static universal arm64/x86_64 libssh2 build with
 OpenSSL 3.5.8 for SFTP. FTP/FTPS continue to use the unchanged libcurl build.
-Official source pins, signature verification and build instructions are in
-`ThirdParty/LibSSH2/README.md`. OpenSSL retains the Apache License 2.0 notice
-in `ThirdParty/LibCurl/LICENSE.openssl.txt`.
+The bundled libssh2 1.11.1 includes backported upstream security fixes and
+one local patch. See `ThirdParty/LibSSH2/README.md` for the patch list,
+source pins, signature verification and build instructions. OpenSSL retains
+the Apache License 2.0 notice in `ThirdParty/LibCurl/LICENSE.openssl.txt`.
 
 /* Copyright (C) 2004-2007 Sara Golemon <sarag@libssh2.org>
  * Copyright (C) 2005,2006 Mikhail Gusarov <dottedmag@dottedmag.net>
@@ -242,9 +243,9 @@ LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
 NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
 CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-## SwiftTerm 1.15.0
+## SwiftTerm 1.21.0
 
-The embedded terminal uses upstream SwiftTerm 1.15.0 (MIT), pinned exactly in both manifests and lockfiles. Complete upstream notices ship in `SwiftTermDependencyLicenses.txt`. Its resolved swift-argument-parser 1.8.2 package is Apache-2.0 with the Swift Runtime Library Exception and is only used by upstream termcast, not linked into this app. swift-docc-plugin and swift-docc-symbolkit are documentation tooling declared upstream but excluded from the app resolution/build; no documentation plugin is shipped.
+The embedded terminal uses upstream SwiftTerm 1.21.0 (MIT), pinned exactly in both manifests and lockfiles. Its build-time SwiftTermBuildInfoPlugin runs SwiftTermBuildInfoGenerator to generate `SwiftTermBuildInfo.swift` from the package’s own Git metadata. Complete upstream notices ship in `SwiftTermDependencyLicenses.txt`. Its resolved swift-argument-parser 1.8.2 package is Apache-2.0 with the Swift Runtime Library Exception and is only used by upstream termcast, not linked into this app. swift-docc-plugin and swift-docc-symbolkit are documentation tooling declared upstream but excluded from the app resolution/build; no documentation plugin is shipped.
 
 ## KeyboardShortcuts 3.1.0
 

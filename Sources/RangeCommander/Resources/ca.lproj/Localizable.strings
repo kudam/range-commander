@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Moure els ítems eliminats a la Paperera";
 "folderMirror.quarantineChanged" = "Aquesta ja no és la carpeta amb els ítems eliminats de la rèplica, de manera que no s’ha mogut res a la Paperera: %@";
 "folderMirror.undoUnavailable" = "La rèplica no es pot desfer perquè els seus ítems eliminats ja no són a la seva carpeta (per exemple, s’han mogut a la Paperera). No s’ha canviat res: %@";
+"replacedOriginals.title" = "Els ítems originals no van arribar a la Paperera";
+"replacedOriginals.message" = "Una còpia o un trasllat amb «Substituir» no va acabar. Els ítems originals són als llocs que es mostren a continuació, normalment en carpetes ocultes dins de la carpeta de destinació. No es restaura ni s’elimina res automàticament.";
+"replacedOriginals.forget" = "No tornar a mostrar";
+"replacedOriginals.forgetExplanation" = "«No tornar a mostrar» només elimina aquest avís. Els ítems es queden on són.";
+"replacedOriginals.recordFailed" = "No s’ha substituït %@ perquè no s’ha pogut desar el registre necessari per recuperar-lo: %@";
 "folderCopy.actionHint" = "Copia només els fitxers que falten seleccionats explícitament. No se sobreescriu ni s’elimina res.";
 "folderCopy.chooseDirection" = "Tria la direcció de la còpia";
 "folderCopy.leftToRight" = "D’esquerra a dreta";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Baixant per SFTP…";
 "sftp.error.notConnected" = "L’SFTP està desconnectat. Tria Connectar a Connexions SFTP per tornar-te a connectar.";
 "sftp.error.invalidName" = "El nom del fitxer no és segur per a l’ús remot per SFTP.";
-"sftp.error.collision" = "El fitxer remot ja existeix. No s’ha sobreescrit.";
+"sftp.error.permissionDenied" = "El servidor SFTP ha denegat l’accés. No tens els permisos necessaris al servidor.";
+"sftp.error.refused" = "El servidor SFTP ha rebutjat l’operació sense indicar-ne el motiu.";
+"sftp.error.serverNoSpace" = "No hi ha prou espai lliure al servidor SFTP.";
+"sftp.error.quotaExceeded" = "Has exhaurit la quota d’emmagatzematge al servidor SFTP.";
+"sftp.error.operationUnsupported" = "El servidor SFTP no admet aquesta operació.";
+"sftp.error.collision" = "Ja hi ha un element amb aquest nom al servidor. No s’ha sobreescrit.";
 "sftp.error.regularFileOnly" = "Les transferències SFTP només admeten fitxers normals.";
 "sftp.error.incompleteUpload" = "La pujada per SFTP no s’ha acabat. Pot quedar un fitxer remot parcial o mogut; revisa la carpeta remota.";
 "sftp.error.hostKeyUnavailable" = "No s’ha pogut verificar de manera segura la clau del servidor SFTP durant la connexió.";

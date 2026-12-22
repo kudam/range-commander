@@ -1,0 +1,16 @@
+Upstream: b2816ba7f486f4ab52e4adbce58540e4728f46da
+Subject: openssl: do not return an unwritten RSA signature on failure (#2730)
+Reject unwritten RSA signatures.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/openssl.c
++++ b/src/openssl.c
+@@ -2838,7 +2838,7 @@
+     }
+ #endif
+ 
+-    if(!ret) {
++    if(ret != 1) {
+         LIBSSH2_FREE(session, sig);
+         return -1;
+     }

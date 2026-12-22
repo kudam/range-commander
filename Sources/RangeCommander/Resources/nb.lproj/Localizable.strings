@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Flytt fjernede objekter til papirkurven";
 "folderMirror.quarantineChanged" = "Dette er ikke lenger mappen med de fjernede objektene fra speilingen, så ingenting ble flyttet til papirkurven: %@";
 "folderMirror.undoUnavailable" = "Speilingen kan ikke angres fordi de fjernede objektene ikke lenger ligger i mappen sin (de ble for eksempel flyttet til papirkurven). Ingenting ble endret: %@";
+"replacedOriginals.title" = "De originale objektene havnet ikke i papirkurven";
+"replacedOriginals.message" = "En kopiering eller flytting med «Erstatt» ble ikke fullført. De originale objektene ligger på stedene som vises nedenfor, vanligvis i skjulte mapper i målmappen. Ingenting gjenopprettes eller slettes automatisk.";
+"replacedOriginals.forget" = "Ikke vis igjen";
+"replacedOriginals.forgetExplanation" = "«Ikke vis igjen» fjerner bare denne meldingen. Objektene blir liggende der de er.";
+"replacedOriginals.recordFailed" = "%@ ble ikke erstattet fordi oppføringen som trengs for å gjenopprette objektet, ikke kunne arkiveres: %@";
 "folderCopy.actionHint" = "Kopierer bare manglende filer som er uttrykkelig valgt. Ingenting overskrives eller slettes.";
 "folderCopy.chooseDirection" = "Velg kopieringsretning";
 "folderCopy.leftToRight" = "Fra venstre til høyre";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Laster ned via SFTP…";
 "sftp.error.notConnected" = "SFTP er frakoblet. Velg Koble til i SFTP-tilkoblinger for å koble til på nytt.";
 "sftp.error.invalidName" = "Filnavnet er ikke trygt å bruke eksternt over SFTP.";
-"sftp.error.collision" = "Den eksterne filen finnes allerede. Den ble ikke overskrevet.";
+"sftp.error.permissionDenied" = "SFTP-tjeneren nektet tilgang. Du har ikke de nødvendige rettighetene på tjeneren.";
+"sftp.error.refused" = "SFTP-tjeneren avviste handlingen uten å oppgi noen grunn.";
+"sftp.error.serverNoSpace" = "Det er ikke nok ledig plass på SFTP-tjeneren.";
+"sftp.error.quotaExceeded" = "Lagringskvoten din på SFTP-tjeneren er brukt opp.";
+"sftp.error.operationUnsupported" = "SFTP-tjeneren støtter ikke denne handlingen.";
+"sftp.error.collision" = "Det finnes allerede et objekt med dette navnet på tjeneren. Det ble ikke overskrevet.";
 "sftp.error.regularFileOnly" = "SFTP-overføringer støtter bare vanlige filer.";
 "sftp.error.incompleteUpload" = "SFTP-opplastingen ble ikke fullført. En delvis eller flyttet ekstern fil kan være igjen; undersøk den eksterne mappen.";
 "sftp.error.hostKeyUnavailable" = "Nøkkelen til SFTP-tjeneren kunne ikke kontrolleres sikkert under tilkoblingen.";

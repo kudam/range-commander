@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Mută elementele eliminate în Coș";
 "folderMirror.quarantineChanged" = "Acesta nu mai este dosarul cu elementele eliminate ale oglindirii, așa că nimic nu a fost mutat în Coș: %@";
 "folderMirror.undoUnavailable" = "Oglindirea nu poate fi anulată, deoarece elementele ei eliminate nu mai sunt în dosarul lor (de exemplu, au fost mutate în Coș). Nu s-a modificat nimic: %@";
+"replacedOriginals.title" = "Articolele originale nu au ajuns în Coș";
+"replacedOriginals.message" = "O copiere sau o mutare cu „Înlocuiește” nu s-a încheiat. Articolele originale se află în locurile afișate mai jos, de obicei în dosare ascunse din dosarul de destinație. Nimic nu este restaurat sau șters automat.";
+"replacedOriginals.forget" = "Nu mai afișa";
+"replacedOriginals.forgetExplanation" = "„Nu mai afișa” elimină doar această notificare. Articolele rămân unde sunt.";
+"replacedOriginals.recordFailed" = "%@ nu a fost înlocuit deoarece înregistrarea necesară pentru recuperare nu a putut fi salvată: %@";
 "folderCopy.actionHint" = "Copiază doar fișierele lipsă selectate explicit. Nimic nu este suprascris sau șters.";
 "folderCopy.chooseDirection" = "Alege direcția copierii";
 "folderCopy.leftToRight" = "De la stânga la dreapta";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Se descarcă prin SFTP…";
 "sftp.error.notConnected" = "SFTP este deconectat. Alege Conectează în Conexiuni SFTP pentru a te reconecta.";
 "sftp.error.invalidName" = "Numele fișierului nu este sigur pentru utilizarea la distanță prin SFTP.";
-"sftp.error.collision" = "Fișierul la distanță există deja. Nu a fost suprascris.";
+"sftp.error.permissionDenied" = "Serverul SFTP a refuzat accesul. Nu ai permisiunile necesare pe server.";
+"sftp.error.refused" = "Serverul SFTP a refuzat operația fără a preciza motivul.";
+"sftp.error.serverNoSpace" = "Nu există suficient spațiu liber pe serverul SFTP.";
+"sftp.error.quotaExceeded" = "Ai epuizat cota de stocare pe serverul SFTP.";
+"sftp.error.operationUnsupported" = "Serverul SFTP nu acceptă această operație.";
+"sftp.error.collision" = "Pe server există deja un articol cu acest nume. Nu a fost suprascris.";
 "sftp.error.regularFileOnly" = "Transferurile SFTP acceptă doar fișiere obișnuite.";
 "sftp.error.incompleteUpload" = "Încărcarea SFTP nu s-a încheiat. Poate rămâne un fișier la distanță parțial sau mutat; verifică dosarul la distanță.";
 "sftp.error.hostKeyUnavailable" = "Cheia serverului SFTP nu a putut fi verificată în siguranță în timpul conectării.";

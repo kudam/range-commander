@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "取り除かれた項目をゴミ箱に入れる";
 "folderMirror.quarantineChanged" = "これはもうミラーで取り除かれた項目のフォルダではないため、ゴミ箱には何も移動されませんでした: %@";
 "folderMirror.undoUnavailable" = "ミラーで取り除かれた項目がフォルダにもうないため（ゴミ箱に入れられた場合など）、ミラーを取り消せません。何も変更されていません: %@";
+"replacedOriginals.title" = "元の項目がゴミ箱に入っていません";
+"replacedOriginals.message" = "「置き換える」を選んだコピーまたは移動が完了しませんでした。元の項目は以下に示す場所にあります。通常は、転送先フォルダ内の不可視フォルダです。自動的に復元または削除されることはありません。";
+"replacedOriginals.forget" = "今後表示しない";
+"replacedOriginals.forgetExplanation" = "「今後表示しない」は、この通知だけを削除します。項目は今の場所に残ります。";
+"replacedOriginals.recordFailed" = "%@ は、復旧に必要な記録を保存できなかったため、置き換えられませんでした: %@";
 "folderCopy.actionHint" = "明示的に選択した不足ファイルだけをコピーします。上書きや削除は一切行いません。";
 "folderCopy.chooseDirection" = "コピーの方向を選択";
 "folderCopy.leftToRight" = "左から右へ";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "SFTP でダウンロード中…";
 "sftp.error.notConnected" = "SFTP は切断されています。再接続するには、「SFTP 接続」で「接続」を選択してください。";
 "sftp.error.invalidName" = "このファイル名はリモートの SFTP で安全に使用できません。";
-"sftp.error.collision" = "リモートファイルはすでに存在します。上書きされませんでした。";
+"sftp.error.permissionDenied" = "SFTP サーバがアクセスを拒否しました。サーバ上で必要なアクセス権がありません。";
+"sftp.error.refused" = "SFTP サーバが操作を拒否しました。理由は示されませんでした。";
+"sftp.error.serverNoSpace" = "SFTP サーバの空き領域が不足しています。";
+"sftp.error.quotaExceeded" = "SFTP サーバで割り当てられたストレージ容量を使い切りました。";
+"sftp.error.operationUnsupported" = "SFTP サーバはこの操作に対応していません。";
+"sftp.error.collision" = "サーバ上に同じ名前の項目がすでにあります。上書きされませんでした。";
 "sftp.error.regularFileOnly" = "SFTP 転送では通常のファイルのみがサポートされます。";
 "sftp.error.incompleteUpload" = "SFTP のアップロードが完了しませんでした。部分的なリモートファイルまたは移動されたリモートファイルが残っている可能性があります。リモートフォルダを確認してください。";
 "sftp.error.hostKeyUnavailable" = "接続中に SFTP サーバの鍵を安全に検証できませんでした。";

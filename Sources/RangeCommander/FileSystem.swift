@@ -35,6 +35,24 @@ extension String {
     func isPath(below root: String) -> Bool { pathBelow(root) != nil }
 }
 
+extension [String] {
+    /// True if `isPath(below:)` holds for any two of these paths. Each path only looks up the folders
+    /// above it, so the cost grows with the number of paths and not with its square (#278).
+    /// `compared` is called for every lookup. Only tests use it, to count them.
+    func containsPathBelowAnother(compared: () -> Void = {}) -> Bool {
+        // Equal keys are equal in any Unicode form. `isPath(below:)` then decides about the exact one.
+        let roots = Dictionary(grouping: self) { $0.hasSuffix("/") ? String($0.dropLast()) : $0 }
+        return contains { path in
+            let scalars = path.unicodeScalars
+            return scalars.indices.contains { index in
+                guard scalars[index] == "/" else { return false }
+                compared()
+                return roots[String(scalars[..<index])]?.contains { path.isPath(below: $0) } == true
+            }
+        }
+    }
+}
+
 enum FileSelectionSize: Hashable, Sendable {
     case folder
     case knownRegularFile(Int64)

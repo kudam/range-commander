@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "將已移除的項目丟到垃圾桶";
 "folderMirror.quarantineChanged" = "這已不是存放鏡像移除項目的檔案夾，因此沒有將任何項目丟到垃圾桶：%@";
 "folderMirror.undoUnavailable" = "無法還原此鏡像，因為其移除的項目已不在原檔案夾中（例如已被丟到垃圾桶）。未變更任何內容：%@";
+"replacedOriginals.title" = "原始項目沒有丟到垃圾桶";
+"replacedOriginals.message" = "一次選擇了「取代」的拷貝或搬移未完成。原始項目位於下方顯示的位置，通常在目的地檔案夾內的隱藏檔案夾中。不會自動恢復或刪除任何內容。";
+"replacedOriginals.forget" = "不再顯示";
+"replacedOriginals.forgetExplanation" = "「不再顯示」只會移除此通知。項目會留在原處。";
+"replacedOriginals.recordFailed" = "未取代 %@，因為無法儲存恢復它所需的記錄：%@";
 "folderCopy.actionHint" = "只拷貝明確選取的缺少檔案。不會覆寫或刪除任何項目。";
 "folderCopy.chooseDirection" = "選擇拷貝方向";
 "folderCopy.leftToRight" = "從左到右";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "正在透過 SFTP 下載…";
 "sftp.error.notConnected" = "SFTP 已中斷連線。請在「SFTP 連線」中選擇「連線」以重新連線。";
 "sftp.error.invalidName" = "此檔案名稱不適合在遠端 SFTP 上使用。";
-"sftp.error.collision" = "遠端檔案已存在。未將其覆寫。";
+"sftp.error.permissionDenied" = "SFTP 伺服器拒絕存取。你在伺服器上沒有所需的權限。";
+"sftp.error.refused" = "SFTP 伺服器拒絕了此操作，未說明原因。";
+"sftp.error.serverNoSpace" = "SFTP 伺服器上的可用空間不足。";
+"sftp.error.quotaExceeded" = "你在 SFTP 伺服器上的儲存空間配額已用完。";
+"sftp.error.operationUnsupported" = "SFTP 伺服器不支援此操作。";
+"sftp.error.collision" = "伺服器上已有同名項目。該項目未被覆寫。";
 "sftp.error.regularFileOnly" = "SFTP 傳輸只支援一般檔案。";
 "sftp.error.incompleteUpload" = "SFTP 上傳沒有完成。遠端可能仍留有部分或已搬移的檔案；請檢查遠端檔案夾。";
 "sftp.error.hostKeyUnavailable" = "連線期間無法安全地驗證 SFTP 伺服器金鑰。";

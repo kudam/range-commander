@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Flyt fjernede emner til papirkurven";
 "folderMirror.quarantineChanged" = "Dette er ikke længere mappen med spejlingens fjernede emner, så intet blev flyttet til papirkurven: %@";
 "folderMirror.undoUnavailable" = "Spejlingen kan ikke fortrydes, fordi dens fjernede emner ikke længere ligger i deres mappe (de er f.eks. flyttet til papirkurven). Intet blev ændret: %@";
+"replacedOriginals.title" = "De originale emner kom ikke i papirkurven";
+"replacedOriginals.message" = "En kopiering eller flytning med “Erstat” blev ikke færdig. De originale emner ligger på de steder, der er vist nedenfor, normalt i skjulte mapper i destinationsmappen. Intet gendannes eller slettes automatisk.";
+"replacedOriginals.forget" = "Vis ikke igen";
+"replacedOriginals.forgetExplanation" = "“Vis ikke igen” fjerner kun denne meddelelse. Emnerne bliver, hvor de er.";
+"replacedOriginals.recordFailed" = "%@ blev ikke erstattet, fordi den registrering, der skal bruges til at gendanne emnet, ikke kunne gemmes: %@";
 "folderCopy.actionHint" = "Kopierer kun udtrykkeligt valgte manglende filer. Intet overskrives eller slettes.";
 "folderCopy.chooseDirection" = "Vælg en kopieringsretning";
 "folderCopy.leftToRight" = "Venstre til højre";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Downloader via SFTP…";
 "sftp.error.notConnected" = "SFTP-forbindelsen er afbrudt. Vælg Opret forbindelse i SFTP-forbindelser for at oprette forbindelse igen.";
 "sftp.error.invalidName" = "Filnavnet er ikke sikkert at bruge på en SFTP-server.";
-"sftp.error.collision" = "Fjernfilen findes allerede. Den blev ikke overskrevet.";
+"sftp.error.permissionDenied" = "SFTP-serveren nægtede adgang. Du har ikke de nødvendige tilladelser på serveren.";
+"sftp.error.refused" = "SFTP-serveren afviste handlingen uden at angive en årsag.";
+"sftp.error.serverNoSpace" = "Der er ikke nok ledig plads på SFTP-serveren.";
+"sftp.error.quotaExceeded" = "Din lagerkvote på SFTP-serveren er brugt op.";
+"sftp.error.operationUnsupported" = "SFTP-serveren understøtter ikke denne handling.";
+"sftp.error.collision" = "Der findes allerede et emne med dette navn på serveren. Det blev ikke overskrevet.";
 "sftp.error.regularFileOnly" = "SFTP-overførsler understøtter kun almindelige filer.";
 "sftp.error.incompleteUpload" = "SFTP-uploaden blev ikke færdig. En delvis eller flyttet fjernfil kan være tilbage; undersøg fjernmappen.";
 "sftp.error.hostKeyUnavailable" = "SFTP-serverens nøgle kunne ikke bekræftes sikkert under forbindelsen.";

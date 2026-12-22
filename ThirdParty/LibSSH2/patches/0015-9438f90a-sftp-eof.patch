@@ -1,0 +1,34 @@
+Upstream: 9438f90ae03f52d54297f15ef23b05ebb7c5f598
+Subject: sftp: fix handling unexpected EOF in `sftp_packet_read()`
+Reference: GHSA-2q3j-q544-xxp7
+Stop reads on premature channel EOF.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/sftp.c
++++ b/src/sftp.c
+@@ -307,6 +307,11 @@
+                 return (int)rc;
+             else if(rc < 0)
+                 return _libssh2_error(session, (int)rc, "channel read");
++            else if(rc == 0) {
++                sftp->packet_header_len = 0;
++                return _libssh2_error(session, LIBSSH2_ERROR_SOCKET_RECV,
++                                      "Unexpected SFTP packet header EOF");
++            }
+ 
+             sftp->packet_header_len += rc;
+ 
+@@ -387,9 +392,12 @@
+                 sftp->packet_state = libssh2_NB_state_sent1;
+                 return (int)rc;
+             }
+-            else if(rc < 0) {
++            else if(rc <= 0) {
+                 LIBSSH2_FREE(session, packet);
+                 sftp->partial_packet = NULL;
++                if(!rc)
++                    return _libssh2_error(session, LIBSSH2_ERROR_SOCKET_RECV,
++                                          "Unexpected SFTP packet body EOF");
+                 return _libssh2_error(session, (int)rc,
+                                       "Error waiting for SFTP packet");
+             }

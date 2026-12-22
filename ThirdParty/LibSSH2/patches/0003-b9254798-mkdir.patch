@@ -1,0 +1,26 @@
+Upstream: b9254798b6437af5dd43180c6d3b3db555f03f6e
+Subject: sftp: fix double free after failed write in `sftp_mkdir()` (#2706)
+Reference: #2706
+Prevent double free on failed mkdir write.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/sftp.c
++++ b/src/sftp.c
+@@ -3481,15 +3481,14 @@
+             sftp->mkdir_packet = packet;
+             return (int)nwritten;
+         }
++        LIBSSH2_FREE(session, packet);
++        sftp->mkdir_packet = NULL;
+         if(packet_len != nwritten) {
+-            LIBSSH2_FREE(session, packet);
+             sftp->mkdir_state = libssh2_NB_state_idle;
+             return _libssh2_error(session, LIBSSH2_ERROR_SOCKET_SEND,
+                                   "_libssh2_channel_write() failed");
+         }
+-        LIBSSH2_FREE(session, packet);
+         sftp->mkdir_state = libssh2_NB_state_sent;
+-        sftp->mkdir_packet = NULL;
+     }
+ 
+     rc = sftp_packet_require(sftp, SSH_FXP_STATUS, sftp->mkdir_request_id,

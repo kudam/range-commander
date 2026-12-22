@@ -197,6 +197,14 @@ public struct SFTPRemoteEntry: Sendable, Equatable {
     public var isSymbolicLink = false
 }
 
+private func keepsSFTPSession(_ error: Error) -> Bool {
+    switch error {
+    case is SFTPDrainingCancellation, FileManagerError.writeFailed, FileManagerError.readFailed: true
+    case let failure as SFTPConnectionError: failure.preservesSession
+    default: false
+    }
+}
+
 public enum SFTPConnectionError: Error, Equatable, LocalizedError {
     case notConnected, invalidRemoteName, destinationAlreadyExists, remoteEntryIsNotARegularFile
     /// `invalidPrivateKey`: a damaged file or not a private key at all (#220).
@@ -204,12 +212,18 @@ public enum SFTPConnectionError: Error, Equatable, LocalizedError {
     case privateKeyUnsupported, privateKeyPassphraseRequired, privateKeyPassphraseWrong
     case agentUnavailable, agentHasNoIdentities, agentIdentitiesRejected
     case invalidDownloadChunk, downloadSizeChanged, invalidRemotePath, remoteEntryMissing, remoteMutationsUnsupported
+    case permissionDenied, refused, serverNoSpace, quotaExceeded, operationUnsupported
     case authenticationFailed, timedOut, transportFailed
 
     public var errorDescription: String? {
         switch self {
         case .notConnected: L10n.string("sftp.error.notConnected")
         case .invalidRemoteName: L10n.string("sftp.error.invalidName")
+        case .permissionDenied: L10n.string("sftp.error.permissionDenied")
+        case .refused: L10n.string("sftp.error.refused")
+        case .serverNoSpace: L10n.string("sftp.error.serverNoSpace")
+        case .quotaExceeded: L10n.string("sftp.error.quotaExceeded")
+        case .operationUnsupported: L10n.string("sftp.error.operationUnsupported")
         case .destinationAlreadyExists: L10n.string("sftp.error.collision")
         case .remoteEntryIsNotARegularFile: L10n.string("sftp.error.regularFileOnly")
         case .incompleteRemoteUpload: L10n.string("sftp.error.incompleteUpload")
@@ -235,6 +249,7 @@ public enum SFTPConnectionError: Error, Equatable, LocalizedError {
 
     fileprivate var preservesSession: Bool {
         switch self {
+        case .permissionDenied, .refused, .serverNoSpace, .quotaExceeded, .operationUnsupported: true
         case .destinationAlreadyExists, .remoteEntryMissing, .remoteEntryIsNotARegularFile, .invalidRemoteName: true
         default: false
         }
@@ -255,6 +270,11 @@ public enum SFTPConnectionError: Error, Equatable, LocalizedError {
         case RC_SFTP_AGENT_UNAVAILABLE: throw Self.agentUnavailable
         case RC_SFTP_AGENT_EMPTY: throw Self.agentHasNoIdentities
         case RC_SFTP_AGENT_REJECTED: throw Self.agentIdentitiesRejected
+        case RC_SFTP_PERMISSION_DENIED: throw Self.permissionDenied
+        case RC_SFTP_REFUSED: throw Self.refused
+        case RC_SFTP_SERVER_NO_SPACE: throw Self.serverNoSpace
+        case RC_SFTP_QUOTA_EXCEEDED: throw Self.quotaExceeded
+        case RC_SFTP_UNSUPPORTED: throw Self.operationUnsupported
         case RC_SFTP_COLLISION: throw Self.destinationAlreadyExists
         case RC_SFTP_NOT_REGULAR: throw Self.remoteEntryIsNotARegularFile
         case RC_SFTP_SIZE_CHANGED: throw Self.downloadSizeChanged
@@ -431,7 +451,7 @@ private final class SFTPTransport: @unchecked Sendable {
                     } catch {
                         // Interrupted protocol state and handles cannot be reused. Closing the
                         // socket releases them without unlinking any remote pathname.
-                        let preserved = error is SFTPDrainingCancellation || (error as? SFTPConnectionError)?.preservesSession == true
+                        let preserved = keepsSFTPSession(error)
                         if !preserved {
                             if let connection = self.connection { rc_sftp_destroy(connection) }
                             self.connection = nil
@@ -764,8 +784,13 @@ public actor SFTPConnectionService {
                 do {
                     return try await client.perform(timeout: self.timeoutMilliseconds) { connection, operation in
                         var bytes: UInt64 = 0
-                        try SFTPConnectionError.check(followingLink ? rc_sftp_download_target(connection, path, descriptor, &bytes, operation)
-                                                                    : rc_sftp_download(connection, path, descriptor, &bytes, operation))
+                        let result = followingLink
+                            ? rc_sftp_download_target(connection, path, descriptor, &bytes, operation)
+                            : rc_sftp_download(connection, path, descriptor, &bytes, operation)
+                        if result == RC_SFTP_LOCAL_WRITE {
+                            throw FileManagerError.writeFailed(destination, rc_sftp_operation_local_error(operation))
+                        }
+                        try SFTPConnectionError.check(result)
                         return bytes
                     }
                 } catch {
@@ -785,7 +810,7 @@ public actor SFTPConnectionService {
     }
 
     private func closeIfUnusable(_ client: SFTPTransport, after error: Error) async {
-        guard error is CancellationError || (error as? SFTPConnectionError).map({ !$0.preservesSession }) == true else { return }
+        guard !keepsSFTPSession(error), error is CancellationError || error is SFTPConnectionError else { return }
         let wasActive = transport === client
         if wasActive { transport = nil }
         await client.close()
@@ -813,11 +838,15 @@ public actor SFTPConnectionService {
         defer { Darwin.close(source) }
         return try await perform { connection, operation in
             var kept: Int32 = 0
-            if let permissions {
-                try SFTPConnectionError.check(rc_sftp_upload_mode(connection, path, source, Int(permissions & 0o777), &kept, operation))
+            let result = if let permissions {
+                rc_sftp_upload_mode(connection, path, source, Int(permissions & 0o777), &kept, operation)
             } else {
-                try SFTPConnectionError.check(rc_sftp_upload(connection, path, source, &kept, operation))
+                rc_sftp_upload(connection, path, source, &kept, operation)
             }
+            if result == RC_SFTP_LOCAL_READ {
+                throw FileManagerError.readFailed(localFile, rc_sftp_operation_local_error(operation))
+            }
+            try SFTPConnectionError.check(result)
             return kept != 0
         }
     }
@@ -828,7 +857,7 @@ public actor SFTPConnectionService {
         catch is SFTPQueuedCancellation { throw CancellationError() }
         catch is SFTPDrainingCancellation { throw CancellationError() }
         catch {
-            if (error as? SFTPConnectionError)?.preservesSession != true, transport === client {
+            if !keepsSFTPSession(error), transport === client {
                 transport = nil
                 await onDisconnected?()
             }

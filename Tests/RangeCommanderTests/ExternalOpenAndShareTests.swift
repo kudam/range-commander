@@ -193,6 +193,8 @@ final class ExternalOpenAndShareTests: XCTestCase {
         let sheets: [(String, (AppModel) -> Void, (AppModel) -> Void)] = [
             ("Compare Folders", { $0.folderComparisonPresentation = comparison }, { $0.folderComparisonPresentation = nil }),
             ("mirror recovery", { $0.mirrorRecoveryJournal = journal }, { $0.mirrorRecoveryJournal = nil }),
+            ("replaced originals", { $0.replacedOriginalsPresentation = ReplacedOriginalsPresentation(originals: []) },
+             { $0.replacedOriginalsPresentation = nil }),
         ]
         for (index, (name, open, close)) in sheets.enumerated() {
             let target = try makeFolder("target-\(index)", in: root)

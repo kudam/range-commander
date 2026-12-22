@@ -1,0 +1,16 @@
+Upstream: 5e4776146552d898b9c0e1b313cd093fa8dc92d0
+Subject: Prevent dangling pointer by nullifying data (#2180)
+Reference: GHSA-px3w-7g75-hg7w
+Avoid a dangling SFTP open response.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/sftp.c
++++ b/src/sftp.c
+@@ -1279,6 +1279,7 @@
+                                "got HANDLE FXOK"));
+ 
+                 LIBSSH2_FREE(session, data);
++                data = NULL;
+ 
+                 /* silly situation, but check for a HANDLE */
+                 rc = sftp_packet_require(sftp, SSH_FXP_HANDLE,

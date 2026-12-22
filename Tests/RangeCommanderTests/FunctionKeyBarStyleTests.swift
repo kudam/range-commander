@@ -167,12 +167,13 @@ final class PanelListFocusReturnTests: XCTestCase {
 
     /// The main window with two text files in the left panel, the first one selected, and the
     /// left list holding the keys.
-    private func hostMainWindow(extraFiles: (URL) throws -> Void = { _ in }) async throws -> Host {
+    private func hostMainWindow(activate: Bool = true, extraFiles: (URL) throws -> Void = { _ in }) async throws -> Host {
         _ = NSApplication.shared
         let left = try temporaryDirectory("left")
         let right = try temporaryDirectory("right")
         let files = ["a.txt", "b.txt"].map { left.appendingPathComponent($0) }
         for file in files { try Data("fixture\n".utf8).write(to: file) }
+        for file in files { try Data("fixture\n".utf8).write(to: right.appendingPathComponent(file.lastPathComponent)) }
         try extraFiles(left)
         let defaults = try isolatedTestDefaults().defaults
         defaults.set(left.path, forKey: "RangeCommander.panel.left.path")
@@ -195,6 +196,7 @@ final class PanelListFocusReturnTests: XCTestCase {
         try await wait("the left fixture folder") {
             !model.leftPanel.isLoading && model.leftPanel.entries.count == count
         }
+        guard activate else { return host }
         model.leftPanel.selection = [try FileEntry(url: files[0]).id]
         model.activate(.left)
         try await wait("the left list to have the keys") { listHasKeys(.left, in: host) }
@@ -242,6 +244,205 @@ final class PanelListFocusReturnTests: XCTestCase {
             windowNumber: host.window.windowNumber, context: nil, characters: arrow,
             charactersIgnoringModifiers: arrow, isARepeat: false, keyCode: keyCode))
         host.window.sendEvent(event)
+    }
+
+    private func checkTabFocus(in host: Host, panel: PanelID = .left, after change: () -> Void) async throws {
+        let old = fileTable(panel, in: host)
+        change()
+        let tab = host.model.activePanel(for: panel)
+        try await wait("the replacement list") {
+            guard let list = fileTable(panel, in: host) else { return false }
+            return list !== old && !tab.isLoading && list.numberOfRows == 3
+        }
+        try await Task.sleep(nanoseconds: 150_000_000)
+        XCTAssertFalse(listHasKeys(panel == .left ? .right : .left, in: host))
+        guard listHasKeys(panel, in: host) else {
+            return XCTFail("The active panel's current list is not first responder")
+        }
+        let first = try FileEntry(url: tab.directory.appendingPathComponent("a.txt")).id
+        let second = try FileEntry(url: tab.directory.appendingPathComponent("b.txt")).id
+        tab.selection = [first]
+        try await wait("the first file selected") { fileTable(panel, in: host)?.selectedRow == 1 }
+        try pressDownArrow(in: host)
+        try await wait("Down to select the second file") { tab.selection == [second] }
+    }
+
+    func testNewTabFocus() async throws {
+        let host = try await hostMainWindow()
+        try await checkTabFocus(in: host) { host.model.createTab(in: .left) }
+    }
+
+    private func hostWithTwoTabs(in panel: PanelID = .left) async throws -> Host {
+        let host = try await hostMainWindow()
+        let old = try XCTUnwrap(fileTable(panel, in: host))
+        host.model.createTab(in: panel)
+        try await wait("second tab") { fileTable(panel, in: host).map { $0 !== old && $0.numberOfRows == 3 } == true }
+        return host
+    }
+
+    func testNextTabFocus() async throws {
+        let host = try await hostWithTwoTabs()
+        try await checkTabFocus(in: host) { host.model.cycleTab(in: .left, by: 1) }
+    }
+
+    func testPreviousTabFocusOnRight() async throws {
+        let host = try await hostWithTwoTabs(in: .right)
+        try await checkTabFocus(in: host, panel: .right) { host.model.cycleTab(in: .right, by: -1) }
+    }
+
+    func testClosingActiveTabFocus() async throws {
+        let host = try await hostWithTwoTabs()
+        try await checkTabFocus(in: host) { XCTAssertTrue(host.model.closeTab(host.model.active, in: .left)) }
+    }
+
+    func testSelectingTabFocus() async throws {
+        let host = try await hostWithTwoTabs()
+        try await checkTabFocus(in: host) { host.model.activateTab(host.model.leftTabs[0], in: .left) }
+    }
+
+    func testReturningFromIconsFocus() async throws {
+        let host = try await hostMainWindow()
+        host.model.leftPanel.setViewMode(.icons)
+        try await wait("icons") { host.window.firstResponder is FileIconGridView.CollectionView }
+        try await checkTabFocus(in: host) { host.model.leftPanel.setViewMode(.list) }
+    }
+
+    private func editPath(in host: Host) async throws {
+        host.model.leftPanel.requestPathEditing()
+        try await wait("path editor") { fieldEditor(in: host)?.delegate is FocusablePathNSTextField }
+    }
+
+    func testNewTabFocusWhileEditingOldPath() async throws {
+        let host = try await hostMainWindow()
+        try await editPath(in: host)
+        try await checkTabFocus(in: host) { host.model.createTab(in: .left) }
+    }
+
+    func testStartupLeavesKeysWithWindow() async throws {
+        let host = try await hostMainWindow(activate: false)
+        try await Task.sleep(nanoseconds: 150_000_000)
+        XCTAssertTrue(host.window.firstResponder === host.window)
+    }
+
+    private func checkBackgroundClose(in host: Host) async throws {
+        let responder = try XCTUnwrap(host.window.firstResponder)
+        XCTAssertTrue(host.model.closeTab(host.model.leftTabs[0], in: .left))
+        try await Task.sleep(nanoseconds: 150_000_000)
+        XCTAssertTrue(host.window.firstResponder === responder)
+    }
+
+    func testBackgroundClosePreservesPath() async throws {
+        let host = try await hostWithTwoTabs()
+        try await editPath(in: host)
+        try await checkBackgroundClose(in: host)
+    }
+
+    func testBackgroundClosePreservesFilter() async throws {
+        let host = try await hostWithTwoTabs()
+        host.model.active.openQuickSearch()
+        try await wait("filter") { fieldEditor(in: host) != nil }
+        try await checkBackgroundClose(in: host)
+    }
+
+    func testBackgroundClosePreservesTerminal() async throws {
+        let host = try await hostWithTwoTabs()
+        _ = try focusTerminal(in: host)
+        try await checkBackgroundClose(in: host)
+    }
+
+    private func returnToLockedTab() async throws -> Host {
+        let host = try await openPasswordPrompt()
+        let locked = host.model.leftPanel
+        host.model.createTab(in: .left)
+        try await wait("folder tab") { fileTable(.left, in: host) != nil }
+        host.model.activateTab(locked, in: .left)
+        try await wait("password prompt again") { fileTable(.left, in: host) == nil && fieldEditor(in: host) != nil }
+        return host
+    }
+
+    func testUnlockAfterTabSwitchPreservesPath() async throws {
+        let host = try await returnToLockedTab()
+        try await editPath(in: host)
+        try await unlockArchive(in: host)
+        XCTAssertTrue(fieldEditor(in: host)?.delegate is FocusablePathNSTextField)
+    }
+
+    func testUnlockAfterTabSwitchPreservesTerminal() async throws {
+        let host = try await returnToLockedTab()
+        let terminal = try focusTerminal(in: host)
+        try await unlockArchive(in: host)
+        XCTAssertTrue(host.window.firstResponder === terminal)
+    }
+
+    func testAttachedSheetBlocksListFocus() async throws {
+        final class SheetHost: NSWindow {
+            var simulatedSheet: NSWindow?
+            override var attachedSheet: NSWindow? { simulatedSheet }
+        }
+        let window = SheetHost(contentRect: .zero, styleMask: [.titled], backing: .buffered, defer: false)
+        let list = NSTableView()
+        window.contentView = list
+        window.simulatedSheet = NSWindow(contentRect: .zero, styleMask: [.titled], backing: .buffered, defer: false)
+        TableFocusRequest(yieldsToOtherInput: false).scheduleFocus(on: list, firstListUpdate: true)
+        try await Task.sleep(nanoseconds: 150_000_000)
+        XCTAssertTrue(window.firstResponder === window)
+    }
+
+    /// Chosen from the menu, a tab switch asks for the focus before its new list is in the window.
+    private func checkFocusRequestedBeforeWindow(_ list: NSView) async throws {
+        let window = NSWindow(contentRect: .zero, styleMask: [.titled], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        TableFocusRequest(yieldsToOtherInput: false).scheduleFocus(on: list, firstListUpdate: true)
+        try await Task.sleep(nanoseconds: 50_000_000)
+        window.contentView?.addSubview(list)
+        try await wait("the list to take the keys once it is in the window") { window.firstResponder === list }
+
+        // The request is used up: moving the list again must not take the keys back.
+        window.makeFirstResponder(nil)
+        list.removeFromSuperview()
+        window.contentView?.addSubview(list)
+        try await Task.sleep(nanoseconds: 50_000_000)
+        XCTAssertTrue(window.firstResponder === window)
+    }
+
+    /// A table without a column or rows refuses the keys.
+    private func listWithOneRow() -> (FileTableView.ContextFileTableView, NSTableViewDataSource) {
+        final class OneRow: NSObject, NSTableViewDataSource {
+            func numberOfRows(in tableView: NSTableView) -> Int { 1 }
+        }
+        let list = FileTableView.ContextFileTableView()
+        let rows = OneRow()
+        list.addTableColumn(NSTableColumn(identifier: .init("name")))
+        list.dataSource = rows
+        list.reloadData()
+        XCTAssertTrue(list.acceptsFirstResponder)
+        return (list, rows)
+    }
+
+    func testListTakesFocusRequestedBeforeItsWindow() async throws {
+        let (list, rows) = listWithOneRow()
+        try await checkFocusRequestedBeforeWindow(list)
+        withExtendedLifetime(rows) {}
+    }
+
+    func testIconGridTakesFocusRequestedBeforeItsWindow() async throws {
+        try await checkFocusRequestedBeforeWindow(FileIconGridView.CollectionView())
+    }
+
+    func testFocusRequestedBeforeItsWindowYieldsToATextField() async throws {
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 200, height: 100), styleMask: [.titled],
+                              backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 100, height: 22))
+        window.contentView?.addSubview(field)
+        let (list, rows) = listWithOneRow()
+        TableFocusRequest(yieldsToOtherInput: false).scheduleFocus(on: list)
+        try await Task.sleep(nanoseconds: 50_000_000)
+        XCTAssertTrue(window.makeFirstResponder(field))
+        window.contentView?.addSubview(list)
+        try await Task.sleep(nanoseconds: 50_000_000)
+        XCTAssertNotNil(field.currentEditor())
+        withExtendedLifetime(rows) {}
     }
 
     func testEscapeInThePathFieldGivesTheKeysBackToThatPanelsList() async throws {

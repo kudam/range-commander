@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Teisalda eemaldatud üksused prügikasti";
 "folderMirror.quarantineChanged" = "See pole enam peegeldamise eemaldatud üksuste kaust, seega prügikasti ei teisaldatud midagi: %@";
 "folderMirror.undoUnavailable" = "Peegeldamist ei saa tagasi võtta, sest selle eemaldatud üksusi pole enam nende kaustas (näiteks teisaldati need prügikasti). Midagi ei muudetud: %@";
+"replacedOriginals.title" = "Algsed üksused ei jõudnud prügikasti";
+"replacedOriginals.message" = "Kopeerimine või teisaldamine valikuga „Asenda“ jäi lõpetamata. Algsed üksused on allpool näidatud kohtades, tavaliselt sihtkaustas olevates peidetud kaustades. Midagi ei taastata ega kustutata automaatselt.";
+"replacedOriginals.forget" = "Ära enam näita";
+"replacedOriginals.forgetExplanation" = "„Ära enam näita“ eemaldab ainult selle teate. Üksused jäävad sinna, kus nad on.";
+"replacedOriginals.recordFailed" = "Üksust %@ ei asendatud, sest selle taastamiseks vajalikku kirjet ei õnnestunud salvestada: %@";
 "folderCopy.actionHint" = "Kopeerib ainult selgesõnaliselt valitud puuduvad failid. Midagi ei kirjutata üle ega kustutata.";
 "folderCopy.chooseDirection" = "Valige kopeerimise suund";
 "folderCopy.leftToRight" = "Vasakult paremale";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "SFTP kaudu allalaadimine…";
 "sftp.error.notConnected" = "SFTP-ühendus on katkenud. Uuesti ühendamiseks valige SFTP-ühendustes Ühenda.";
 "sftp.error.invalidName" = "Failinimi pole SFTP kaugkasutuseks ohutu.";
-"sftp.error.collision" = "Kaugfail on juba olemas. Seda ei kirjutatud üle.";
+"sftp.error.permissionDenied" = "SFTP-server keelas juurdepääsu. Teil pole serveris vajalikke õigusi.";
+"sftp.error.refused" = "SFTP-server keeldus toimingust põhjust märkimata.";
+"sftp.error.serverNoSpace" = "SFTP-serveris pole piisavalt vaba ruumi.";
+"sftp.error.quotaExceeded" = "Teie salvestusruumi kvoot SFTP-serveris on täis.";
+"sftp.error.operationUnsupported" = "SFTP-server ei toeta seda toimingut.";
+"sftp.error.collision" = "Serveris on juba selle nimega üksus. Seda ei kirjutatud üle.";
 "sftp.error.regularFileOnly" = "SFTP-ülekanded toetavad ainult tavalisi faile.";
 "sftp.error.incompleteUpload" = "SFTP-üleslaadimine ei lõppenud. Alles võib olla osaline või teisaldatud kaugfail; kontrollige kaugkausta.";
 "sftp.error.hostKeyUnavailable" = "SFTP-serveri võtit ei õnnestunud ühendamise ajal ohutult kontrollida.";

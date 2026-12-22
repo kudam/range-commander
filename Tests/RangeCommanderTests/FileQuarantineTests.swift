@@ -971,7 +971,7 @@ private final class PublishedItems: @unchecked Sendable {
     }
 }
 
-private func quarantine(at url: URL) throws -> Data? {
+func quarantine(at url: URL) throws -> Data? {
     var value = [UInt8](repeating: 0, count: 4_096)
     let count = getxattr(url.path, quarantineName, &value, value.count, 0, XATTR_NOFOLLOW)
     if count < 0 {
@@ -981,7 +981,7 @@ private func quarantine(at url: URL) throws -> Data? {
     return Data(value.prefix(count))
 }
 
-private func setQuarantine(_ value: Data, at url: URL) throws {
+func setQuarantine(_ value: Data, at url: URL) throws {
     let result = value.withUnsafeBytes { setxattr(url.path, quarantineName, $0.baseAddress, $0.count, 0, XATTR_NOFOLLOW) }
     guard result == 0 else { throw POSIXError(POSIXErrorCode(rawValue: errno) ?? .EIO) }
 }

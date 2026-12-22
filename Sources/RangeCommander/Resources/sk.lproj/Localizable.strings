@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Presunúť odstránené položky do Koša";
 "folderMirror.quarantineChanged" = "Toto už nie je priečinok s odstránenými položkami zrkadlenia, preto sa nič nepresunulo do Koša: %@";
 "folderMirror.undoUnavailable" = "Zrkadlenie nie je možné odvolať, pretože jeho odstránené položky už nie sú vo svojom priečinku (napríklad boli presunuté do Koša). Nič sa nezmenilo: %@";
+"replacedOriginals.title" = "Pôvodné položky sa nedostali do Koša";
+"replacedOriginals.message" = "Kopírovanie alebo presun s voľbou Nahradiť sa nedokončili. Pôvodné položky sú na miestach uvedených nižšie, zvyčajne v skrytých priečinkoch v cieľovom priečinku. Nič sa automaticky neobnovuje ani nevymazáva.";
+"replacedOriginals.forget" = "Už nezobrazovať";
+"replacedOriginals.forgetExplanation" = "„Už nezobrazovať“ odstráni len toto hlásenie. Položky zostanú tam, kde sú.";
+"replacedOriginals.recordFailed" = "Položka %@ nebola nahradená, pretože sa nepodarilo uložiť záznam potrebný na jej obnovenie: %@";
 "folderCopy.actionHint" = "Skopíruje iba výslovne vybrané chýbajúce súbory. Nič sa neprepíše ani nevymaže.";
 "folderCopy.chooseDirection" = "Vyberte smer kopírovania";
 "folderCopy.leftToRight" = "Zľava doprava";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Sťahuje sa cez SFTP…";
 "sftp.error.notConnected" = "SFTP je odpojené. Ak sa chcete znova pripojiť, zvoľte Pripojiť v Pripojeniach SFTP.";
 "sftp.error.invalidName" = "Názov súboru nie je bezpečný na použitie na vzdialenom serveri SFTP.";
-"sftp.error.collision" = "Vzdialený súbor už existuje. Nebol prepísaný.";
+"sftp.error.permissionDenied" = "Server SFTP odmietol prístup. Na serveri nemáte potrebné oprávnenia.";
+"sftp.error.refused" = "Server SFTP odmietol operáciu bez uvedenia dôvodu.";
+"sftp.error.serverNoSpace" = "Na serveri SFTP nie je dostatok voľného miesta.";
+"sftp.error.quotaExceeded" = "Vaša kvóta úložiska na serveri SFTP je vyčerpaná.";
+"sftp.error.operationUnsupported" = "Server SFTP túto operáciu nepodporuje.";
+"sftp.error.collision" = "Na serveri už existuje položka s týmto názvom. Nebola prepísaná.";
 "sftp.error.regularFileOnly" = "Prenosy SFTP podporujú iba bežné súbory.";
 "sftp.error.incompleteUpload" = "Nahrávanie cez SFTP sa nedokončilo. Môže zostať čiastočný alebo presunutý vzdialený súbor; skontrolujte vzdialený priečinok.";
 "sftp.error.hostKeyUnavailable" = "Kľúč servera SFTP sa počas pripájania nepodarilo bezpečne overiť.";

@@ -1,0 +1,21 @@
+Upstream: 631e2f82a32ef016299ebb1af66efeae0161f68e
+Subject: Fix a NULL dereference of kex->exchange_keys during key exchange. (#1763)
+Prevent a NULL key exchange call.
+Use the fail-closed dispatch form from 22bba2ef instead of skipping exchange.
+
+--- a/src/kex.c
++++ b/src/kex.c
+@@ -4152,8 +4152,11 @@
+ 
+     if(rc == 0 && session->kex) {
+         if(key_state->state == libssh2_NB_state_sent2) {
+-            retcode = session->kex->exchange_keys(session,
+-                                                  &key_state->key_state_low);
++            if(session->kex->exchange_keys)
++                retcode = session->kex->exchange_keys(session,
++                                                      &key_state->key_state_low);
++            else
++                retcode = LIBSSH2_ERROR_PROTO;
+             if(retcode == LIBSSH2_ERROR_EAGAIN) {
+                 session->state &= ~LIBSSH2_STATE_KEX_ACTIVE;
+                 return retcode;

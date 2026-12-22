@@ -1,0 +1,67 @@
+Upstream: b5c37a910d774065155458abcd6d2d89cc21a661
+Subject: channel, packet: validate packet size received from server
+Reference: GHSA-4q73-hh48-fmr8
+Reject zero packet sizes on all four channel paths.
+Omit debug logging in the three incoming failure branches.
+
+--- a/src/packet.c
++++ b/src/packet.c
+@@ -154,6 +154,11 @@
+                         break;
+                     }
+ 
++                    if(!listen_state->packet_size) {
++                        failure_code = SSH_OPEN_CONNECT_FAILED;
++                        listen_state->state = libssh2_NB_state_sent;
++                        break;
++                    }
+                     channel = LIBSSH2_CALLOC(session, sizeof(LIBSSH2_CHANNEL));
+                     if(!channel) {
+                         _libssh2_error(session, LIBSSH2_ERROR_ALLOC,
+@@ -348,6 +353,10 @@
+ 
+     if(session->x11) {
+         if(x11open_state->state == libssh2_NB_state_allocated) {
++            if(!x11open_state->packet_size) {
++                failure_code = SSH_OPEN_CONNECT_FAILED;
++                goto x11_exit;
++            }
+             channel = LIBSSH2_CALLOC(session, sizeof(LIBSSH2_CHANNEL));
+             if(!channel) {
+                 _libssh2_error(session, LIBSSH2_ERROR_ALLOC,
+@@ -505,6 +514,10 @@
+ 
+     if(session->authagent) {
+         if(authagent_state->state == libssh2_NB_state_allocated) {
++            if(!authagent_state->packet_size) {
++                failure_code = SSH_OPEN_CONNECT_FAILED;
++                goto authagent_exit;
++            }
+             channel = LIBSSH2_ALLOC(session, sizeof(LIBSSH2_CHANNEL));
+             authagent_state->channel = channel;
+ 
+--- a/src/channel.c
++++ b/src/channel.c
+@@ -256,14 +256,20 @@
+                 goto channel_error;
+             }
+ 
++            packet_size = _libssh2_ntohu32(session->open_data + 13);
++            if(!packet_size) {
++                _libssh2_error(session, LIBSSH2_ERROR_CHANNEL_FAILURE,
++                               "Invalid packet size received from server");
++                goto channel_error;
++            }
++
+             session->open_channel->remote.id =
+                 _libssh2_ntohu32(session->open_data + 5);
+             session->open_channel->local.window_size =
+                 _libssh2_ntohu32(session->open_data + 9);
+             session->open_channel->local.window_size_initial =
+                 _libssh2_ntohu32(session->open_data + 9);
+-            session->open_channel->local.packet_size =
+-                _libssh2_ntohu32(session->open_data + 13);
++            session->open_channel->local.packet_size = packet_size;
+             _libssh2_debug((session, LIBSSH2_TRACE_CONN,
+                            "Connection Established - ID: %u/%u win: %u/%u"
+                            " pack: %u/%u",

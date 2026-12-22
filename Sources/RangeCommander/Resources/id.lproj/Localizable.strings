@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Pindahkan item yang disingkirkan ke Tong Sampah";
 "folderMirror.quarantineChanged" = "Folder ini tidak lagi menyimpan item yang disingkirkan saat pencerminan sehingga tidak ada yang dipindahkan ke Tong Sampah: %@";
 "folderMirror.undoUnavailable" = "Pencerminan tidak dapat diurungkan karena item yang disingkirkan tidak lagi berada di foldernya (misalnya, sudah dipindahkan ke Tong Sampah). Tidak ada yang diubah: %@";
+"replacedOriginals.title" = "Item asli tidak masuk ke Tong Sampah";
+"replacedOriginals.message" = "Penyalinan atau pemindahan dengan “Ganti” tidak selesai. Item asli berada di lokasi yang ditampilkan di bawah, biasanya di folder tersembunyi di dalam folder tujuan. Tidak ada yang dipulihkan atau dihapus secara otomatis.";
+"replacedOriginals.forget" = "Jangan Tampilkan Lagi";
+"replacedOriginals.forgetExplanation" = "“Jangan Tampilkan Lagi” hanya menghapus pemberitahuan ini. Item tetap berada di tempatnya.";
+"replacedOriginals.recordFailed" = "%@ tidak diganti karena catatan yang diperlukan untuk memulihkannya tidak dapat disimpan: %@";
 "folderCopy.actionHint" = "Hanya menyalin file yang belum ada dan Anda pilih secara khusus. Tidak ada yang ditimpa atau dihapus.";
 "folderCopy.chooseDirection" = "Pilih arah penyalinan";
 "folderCopy.leftToRight" = "Kiri ke kanan";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Mengunduh melalui SFTP…";
 "sftp.error.notConnected" = "Koneksi SFTP terputus. Pilih Hubungkan di Koneksi SFTP untuk menghubungkan kembali.";
 "sftp.error.invalidName" = "Nama file tidak aman untuk digunakan di server SFTP.";
-"sftp.error.collision" = "File jarak jauh sudah ada. File tidak ditimpa.";
+"sftp.error.permissionDenied" = "Server SFTP menolak akses. Anda tidak memiliki izin yang diperlukan di server.";
+"sftp.error.refused" = "Server SFTP menolak operasi tanpa memberikan alasan.";
+"sftp.error.serverNoSpace" = "Ruang kosong di server SFTP tidak cukup.";
+"sftp.error.quotaExceeded" = "Kuota penyimpanan Anda di server SFTP telah habis.";
+"sftp.error.operationUnsupported" = "Server SFTP tidak mendukung operasi ini.";
+"sftp.error.collision" = "Item dengan nama ini sudah ada di server. Item tersebut tidak ditimpa.";
 "sftp.error.regularFileOnly" = "Transfer SFTP hanya mendukung file biasa.";
 "sftp.error.incompleteUpload" = "Pengunggahan SFTP tidak selesai. File yang diunggah sebagian atau dipindahkan mungkin masih ada di server. Periksa folder jarak jauh.";
 "sftp.error.hostKeyUnavailable" = "Kunci server SFTP tidak dapat diverifikasi dengan aman saat menghubungkan.";

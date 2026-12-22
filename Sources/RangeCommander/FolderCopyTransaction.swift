@@ -60,29 +60,28 @@ struct FolderMirrorJournalStore {
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
 
-    init(directory: URL? = nil) throws {
-        if let directory {
-            self.directory = directory
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            guard chmod(directory.path, 0o700) == 0 else { throw FolderCopyError.destinationChanged(directory) }
-            return
-        }
+    init(directory: URL? = nil) throws { self.directory = try Self.prepareDirectory(directory) }
+
+    /// Returns the given folder or the app's own one, and creates it if it is missing. The records of
+    /// replaced originals (`ReplacedOriginals`) are in the same folder.
+    static func prepareDirectory(_ directory: URL?) throws -> URL {
+        let directory = try directory ?? defaultDirectory()
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        guard chmod(directory.path, 0o700) == 0 else { throw FolderCopyError.destinationChanged(directory) }
+        return directory
+    }
+
+    private static func defaultDirectory() throws -> URL {
 #if DEBUG
         if let override = ProcessInfo.processInfo.environment["RC_FOLDER_MIRROR_JOURNAL_DIRECTORY"], !override.isEmpty {
-            let directory = URL(fileURLWithPath: override, isDirectory: true)
-            self.directory = directory
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            guard chmod(directory.path, 0o700) == 0 else { throw FolderCopyError.destinationChanged(directory) }
-            return
+            return URL(fileURLWithPath: override, isDirectory: true)
         }
 #endif
         let support = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                    appropriateFor: nil, create: true)
         let bundle = Bundle.main.bundleIdentifier ?? "com.rangecommander.app"
-        self.directory = support.appendingPathComponent(bundle, isDirectory: true)
+        return support.appendingPathComponent(bundle, isDirectory: true)
             .appendingPathComponent("FolderMirrorTransactions", isDirectory: true)
-        try FileManager.default.createDirectory(at: self.directory, withIntermediateDirectories: true)
-        guard chmod(self.directory.path, 0o700) == 0 else { throw FolderCopyError.destinationChanged(self.directory) }
     }
 
     func create(_ journal: FolderMirrorJournal) throws { try write(journal) }

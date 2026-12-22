@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "将已移除的项目移到废纸篓";
 "folderMirror.quarantineChanged" = "这已不再是存放镜像所移除项目的文件夹，因此没有任何内容被移到废纸篓：%@";
 "folderMirror.undoUnavailable" = "无法撤销镜像，因为其移除的项目已不在原文件夹中（例如已被移到废纸篓）。未进行任何更改：%@";
+"replacedOriginals.title" = "原项目没有移到废纸篓";
+"replacedOriginals.message" = "一次选择了“替换”的拷贝或移动未完成。原项目位于下方显示的位置，通常在目标文件夹内的隐藏文件夹中。不会自动恢复或删除任何内容。";
+"replacedOriginals.forget" = "不再显示";
+"replacedOriginals.forgetExplanation" = "“不再显示”只会移除此通知。项目会保留在原处。";
+"replacedOriginals.recordFailed" = "未替换 %@，因为无法存储恢复它所需的记录：%@";
 "folderCopy.actionHint" = "仅拷贝明确选择的缺失文件。不会覆盖或删除任何内容。";
 "folderCopy.chooseDirection" = "选择拷贝方向";
 "folderCopy.leftToRight" = "从左到右";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "正在通过 SFTP 下载…";
 "sftp.error.notConnected" = "SFTP 已断开连接。请在“SFTP 连接”中选取“连接”以重新连接。";
 "sftp.error.invalidName" = "此文件名用于远程 SFTP 不安全。";
-"sftp.error.collision" = "远程文件已存在。未被覆盖。";
+"sftp.error.permissionDenied" = "SFTP 服务器拒绝访问。你在服务器上没有所需的权限。";
+"sftp.error.refused" = "SFTP 服务器拒绝了此操作，未说明原因。";
+"sftp.error.serverNoSpace" = "SFTP 服务器上的可用空间不足。";
+"sftp.error.quotaExceeded" = "你在 SFTP 服务器上的存储配额已用尽。";
+"sftp.error.operationUnsupported" = "SFTP 服务器不支持此操作。";
+"sftp.error.collision" = "服务器上已存在同名项目。该项目未被覆盖。";
 "sftp.error.regularFileOnly" = "SFTP 传输仅支持常规文件。";
 "sftp.error.incompleteUpload" = "SFTP 上传未完成。可能残留部分上传或已移动的远程文件；请检查远程文件夹。";
 "sftp.error.hostKeyUnavailable" = "连接期间无法安全地验证 SFTP 服务器密钥。";

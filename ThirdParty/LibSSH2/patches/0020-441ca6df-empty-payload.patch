@@ -1,0 +1,20 @@
+Upstream: 441ca6df7c8f1816c7ea477348c45645f1cc4102
+Subject: transport: reject packets with an empty payload (#2685)
+Reject packets without a message type.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/transport.c
++++ b/src/transport.c
+@@ -317,6 +317,12 @@
+ 
+             p->payload = data;
+             session->fullpacket_payload_len = data_len;
++        }
++
++        if(session->fullpacket_payload_len < 1) {
++            LIBSSH2_FREE(session, p->payload);
++            p->payload = NULL;
++            return LIBSSH2_ERROR_PROTO;
+         }
+ 
+         session->fullpacket_packet_type = p->payload[0];

@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Entfernte Objekte in den Papierkorb legen";
 "folderMirror.quarantineChanged" = "Dies ist nicht mehr der Ordner mit den entfernten Objekten des Spiegelns, daher wurde nichts in den Papierkorb gelegt: %@";
 "folderMirror.undoUnavailable" = "Das Spiegeln kann nicht widerrufen werden, weil sich seine entfernten Objekte nicht mehr in ihrem Ordner befinden (zum Beispiel, weil sie in den Papierkorb gelegt wurden). Es wurde nichts geändert: %@";
+"replacedOriginals.title" = "Originalobjekte sind nicht im Papierkorb gelandet";
+"replacedOriginals.message" = "Ein Kopier- oder Bewegungsvorgang mit „Ersetzen“ wurde nicht abgeschlossen. Die Originalobjekte liegen an den unten angezeigten Orten, meist in unsichtbaren Ordnern im Zielordner. Nichts wird automatisch wiederhergestellt oder gelöscht.";
+"replacedOriginals.forget" = "Nicht mehr anzeigen";
+"replacedOriginals.forgetExplanation" = "„Nicht mehr anzeigen“ entfernt nur diesen Hinweis. Die Objekte bleiben, wo sie sind.";
+"replacedOriginals.recordFailed" = "%@ wurde nicht ersetzt, weil der für die Wiederherstellung nötige Eintrag nicht gesichert werden konnte: %@";
 "folderCopy.actionHint" = "Kopiert nur ausdrücklich ausgewählte fehlende Dateien. Es wird nichts überschrieben oder gelöscht.";
 "folderCopy.chooseDirection" = "Wähle eine Kopierrichtung";
 "folderCopy.leftToRight" = "Von links nach rechts";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Wird per SFTP heruntergeladen …";
 "sftp.error.notConnected" = "SFTP ist getrennt. Wähle „Verbinden“ in den SFTP-Verbindungen, um die Verbindung wiederherzustellen.";
 "sftp.error.invalidName" = "Der Dateiname ist für die entfernte Verwendung per SFTP nicht sicher.";
-"sftp.error.collision" = "Die entfernte Datei existiert bereits. Sie wurde nicht überschrieben.";
+"sftp.error.permissionDenied" = "Der SFTP-Server hat den Zugriff verweigert. Du hast auf dem Server nicht die erforderlichen Berechtigungen.";
+"sftp.error.refused" = "Der SFTP-Server hat den Vorgang ohne Angabe eines Grundes abgelehnt.";
+"sftp.error.serverNoSpace" = "Auf dem SFTP-Server ist nicht genügend Speicherplatz frei.";
+"sftp.error.quotaExceeded" = "Dein Speicherkontingent auf dem SFTP-Server ist ausgeschöpft.";
+"sftp.error.operationUnsupported" = "Der SFTP-Server unterstützt diesen Vorgang nicht.";
+"sftp.error.collision" = "Auf dem Server gibt es bereits ein Objekt mit diesem Namen. Es wurde nicht überschrieben.";
 "sftp.error.regularFileOnly" = "SFTP-Übertragungen unterstützen nur reguläre Dateien.";
 "sftp.error.incompleteUpload" = "Das Hochladen per SFTP wurde nicht abgeschlossen. Eine unvollständige oder verschobene entfernte Datei ist möglicherweise noch vorhanden; prüfe den entfernten Ordner.";
 "sftp.error.hostKeyUnavailable" = "Der SFTP-Serverschlüssel konnte beim Verbinden nicht sicher überprüft werden.";

@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Premakni odstranjene elemente v Smetnjak";
 "folderMirror.quarantineChanged" = "To ni več mapa z odstranjenimi elementi zrcaljenja, zato ni bilo nič premaknjeno v Smetnjak: %@";
 "folderMirror.undoUnavailable" = "Zrcaljenja ni mogoče razveljaviti, ker njegovih odstranjenih elementov ni več v njihovi mapi (na primer, ker so bili premaknjeni v Smetnjak). Nič ni bilo spremenjeno: %@";
+"replacedOriginals.title" = "Izvirni elementi niso prišli v Smetnjak";
+"replacedOriginals.message" = "Kopiranje ali premikanje z možnostjo »Zamenjaj« se ni dokončalo. Izvirni elementi so na spodaj prikazanih mestih, običajno v skritih mapah v ciljni mapi. Nič se ne obnovi ali izbriše samodejno.";
+"replacedOriginals.forget" = "Ne prikaži več";
+"replacedOriginals.forgetExplanation" = "»Ne prikaži več« odstrani samo to obvestilo. Elementi ostanejo tam, kjer so.";
+"replacedOriginals.recordFailed" = "Element %@ ni bil zamenjan, ker zapisa, potrebnega za njegovo obnovitev, ni bilo mogoče shraniti: %@";
 "folderCopy.actionHint" = "Kopira samo izrecno izbrane manjkajoče datoteke. Nič se ne prepiše ali izbriše.";
 "folderCopy.chooseDirection" = "Izberite smer kopiranja";
 "folderCopy.leftToRight" = "Z leve na desno";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Prenašanje prek SFTP…";
 "sftp.error.notConnected" = "Povezava SFTP je prekinjena. Za ponovno povezavo izberite Poveži v Povezavah SFTP.";
 "sftp.error.invalidName" = "Ime datoteke ni varno za uporabo na oddaljenem strežniku SFTP.";
-"sftp.error.collision" = "Oddaljena datoteka že obstaja. Ni bila prepisana.";
+"sftp.error.permissionDenied" = "Strežnik SFTP je zavrnil dostop. V strežniku nimate potrebnih dovoljenj.";
+"sftp.error.refused" = "Strežnik SFTP je zavrnil dejanje brez navedbe razloga.";
+"sftp.error.serverNoSpace" = "V strežniku SFTP ni dovolj prostega prostora.";
+"sftp.error.quotaExceeded" = "Porabili ste vso dodeljeno kvoto prostora v strežniku SFTP.";
+"sftp.error.operationUnsupported" = "Strežnik SFTP ne podpira tega dejanja.";
+"sftp.error.collision" = "V strežniku že obstaja predmet s tem imenom. Ni bil prepisan.";
 "sftp.error.regularFileOnly" = "Prenosi SFTP podpirajo samo navadne datoteke.";
 "sftp.error.incompleteUpload" = "Nalaganje SFTP se ni dokončalo. Morda je ostala delna ali premaknjena oddaljena datoteka; preverite oddaljeno mapo.";
 "sftp.error.hostKeyUnavailable" = "Ključa strežnika SFTP med povezovanjem ni bilo mogoče varno preveriti.";

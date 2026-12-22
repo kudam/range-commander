@@ -16,18 +16,42 @@ struct PanelPathEditSignal: Equatable {
     }
 }
 
+/// A file list that can hold a focus request until it is in a window.
+@MainActor
+protocol WindowAwaitingList: NSView {
+    var onNextWindow: (() -> Void)? { get set }
+}
+
+extension WindowAwaitingList {
+    func runOnNextWindow() {
+        guard window != nil, let action = onNextWindow else { return }
+        onNextWindow = nil
+        action()
+    }
+}
+
 struct TableFocusRequest: Equatable {
     private let id = UUID()
     let yieldsToOtherInput: Bool
+    var isInitial = false
     var isPanelActive: @MainActor () -> Bool = { true }
 
     static func == (lhs: Self, rhs: Self) -> Bool { lhs.id == rhs.id }
 
     @MainActor
-    func scheduleFocus(on list: NSView) {
+    func scheduleFocus(on list: NSView, firstListUpdate: Bool = false) {
         DispatchQueue.main.async { [weak list] in
-            guard let list, let window = list.window else { return }
-            if yieldsToOtherInput {
+            guard let list else { return }
+            guard let window = list.window else {
+                // A tab or view chosen from the menu asks before SwiftUI puts its new list in the
+                // window. Keep the request until then; another input may take the focus meanwhile.
+                (list as? WindowAwaitingList)?.onNextWindow = { [weak list] in
+                    guard let list else { return }
+                    scheduleFocus(on: list, firstListUpdate: true)
+                }
+                return
+            }
+            if firstListUpdate || yieldsToOtherInput {
                 guard isPanelActive(), !AppShortcuts.otherInputHasFocus(in: window) else { return }
             }
             window.makeFirstResponder(list)
@@ -318,7 +342,7 @@ final class PanelModel {
     @ObservationIgnored private var announcedQuickSearchPreviewID: String?
     private(set) var locationFocusResetRequest = UUID()
     @ObservationIgnored var isPanelActive: @MainActor () -> Bool = { true }
-    private(set) var tableFocusRequest = TableFocusRequest(yieldsToOtherInput: false)
+    private(set) var tableFocusRequest = TableFocusRequest(yieldsToOtherInput: false, isInitial: true)
     func requestTableFocus(yieldingToOtherInput: Bool = false) {
         tableFocusRequest = TableFocusRequest(yieldsToOtherInput: yieldingToOtherInput, isPanelActive: isPanelActive)
     }
@@ -1174,14 +1198,23 @@ final class PanelModel {
         onSessionStateChange?()
     }
 
+    var singleSelectedArchiveItem: ArchiveItem? {
+        let selection = visibleArchiveSelection
+        guard selection.count == 1 else { return nil }
+        return archiveBrowser?.visibleItems.first { selection.contains($0.path) }
+    }
+
     func openArchiveSelection() {
-        if let archiveBrowser, visibleArchiveSelection.count == 1,
-                  let item = archiveBrowser.visibleItems.first(where: { visibleArchiveSelection.contains($0.path) }), item.isDirectory {
-            archiveBrowser.open(item)
-            closeQuickSearch()
-            archiveSelection.removeAll()
-            parentRowSelected = false
-        }
+        guard let item = singleSelectedArchiveItem else { return }
+        openArchiveDirectory(item)
+    }
+
+    func openArchiveDirectory(_ item: ArchiveItem) {
+        guard let archiveBrowser, item.isDirectory else { return }
+        archiveBrowser.open(item)
+        closeQuickSearch()
+        archiveSelection.removeAll()
+        parentRowSelected = false
     }
 
     func setArchiveSortOrder(for key: FileSortKey, ascending: Bool? = nil) {
@@ -1200,14 +1233,27 @@ final class PanelModel {
         return []
     }
 
+    @ObservationIgnored var visibleArchiveRowsBuilt: (() -> Void)?
     var visibleArchiveRows: [ArchivePanelTableRow] {
+        visibleArchiveRowsBuilt?()
         let rows = archiveRows.filter { QuickSearch.matches(query: quickSearchQuery, name: $0.entry.name) }
         let byID = Dictionary(uniqueKeysWithValues: rows.map { ($0.id, $0) })
         return FileEntrySorting.sorted(rows.map(\.entry), by: archiveSortOrder).compactMap { byID[$0.id] }
     }
 
     var visibleArchiveSelection: Set<String> {
-        Set(visibleArchiveRows.filter { archiveSelection.contains($0.archivePath) }.map(\.archivePath))
+        let selection = archiveSelection
+        guard !selection.isEmpty, let archiveBrowser else { return [] }
+        let query = quickSearchQuery
+        return Set(archiveBrowser.visibleItems.lazy.filter {
+            selection.contains($0.path) && QuickSearch.matches(query: query, name: $0.name)
+        }.map(\.path))
+    }
+
+    var visibleArchiveItemCount: Int {
+        guard let items = archiveBrowser?.visibleItems else { return 0 }
+        let query = quickSearchQuery
+        return query.isEmpty ? items.count : items.count { QuickSearch.matches(query: query, name: $0.name) }
     }
 
     var visibleSelectedItemCount: Int {
@@ -1220,10 +1266,14 @@ final class PanelModel {
     }
 
     var selectionSummary: PanelSelectionSummary {
-        if isBrowsingArchive {
-            let rows = archiveRows
-            let ids = ArchivePanelTableRow.selectedRowIDs(paths: archiveSelection, rows: rows)
-            return PanelSelectionSummary.summarize(entries: rows.map(\.entry), selectedIDs: ids, filter: quickSearchQuery)
+        if let archiveBrowser {
+            let selection = archiveSelection
+            let parent = archiveBrowser.currentPathComponents
+            let entries = selection.isEmpty ? [] : archiveBrowser.visibleItems.compactMap { item -> FileEntry? in
+                guard selection.contains(item.path) else { return nil }
+                return ArchivePanelTableRow.archive(item, parentComponents: parent).entry
+            }
+            return PanelSelectionSummary.summarize(entries: entries, selectedIDs: Set(entries.map(\.id)), filter: quickSearchQuery)
         }
         return PanelSelectionSummary.summarize(entries: entries, selectedIDs: selection, filter: quickSearchQuery)
     }
@@ -1349,6 +1399,11 @@ final class PanelModel {
     }
 
     private func updateQuickSearchPreview() {
+        // Closing the filter after opening a folder needs no preview of the new listing.
+        if isBrowsingArchive && !isLiveFilterActive {
+            setAnnouncedQuickSearchPreview(nil)
+            return
+        }
         setAnnouncedQuickSearchPreview(quickSearchMatches.first)
     }
 

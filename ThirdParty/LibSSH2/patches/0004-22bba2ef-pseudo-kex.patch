@@ -1,0 +1,28 @@
+Upstream: 22bba2ef5b0e189ad16db4c4e7da4a7c55683465
+Subject: kex: do not match sudo KEX methods from server (#2707)
+Reference: GHSA-92x4-f995-pjxq
+Reject pseudo-methods during negotiation.
+Guard both 1.11.1 selection paths. The dispatch check follows in 0005.
+
+--- a/src/kex.c
++++ b/src/kex.c
+@@ -3706,7 +3706,8 @@
+                 /* We've agreed on a key exchange method,
+                  * Can we agree on a hostkey that works with this kex?
+                  */
+-                if(kex_agree_hostkey(session, method->flags, hostkey,
++                if(method->exchange_keys &&
++                   kex_agree_hostkey(session, method->flags, hostkey,
+                                      hostkey_len) == 0) {
+                     session->kex = method;
+                     if(session->burn_optimistic_kexinit && (kex == q)) {
+@@ -3732,7 +3733,8 @@
+             /* We've agreed on a key exchange method,
+              * Can we agree on a hostkey that works with this kex?
+              */
+-            if(kex_agree_hostkey(session, (*kexp)->flags, hostkey,
++            if((*kexp)->exchange_keys &&
++               kex_agree_hostkey(session, (*kexp)->flags, hostkey,
+                                  hostkey_len) == 0) {
+                 session->kex = *kexp;
+                 if(session->burn_optimistic_kexinit && (kex == s)) {

@@ -219,6 +219,8 @@ extension FileOperationEngine {
         do {
             try fault?("exchangeStarting", source, destination)
             try LocalTransferControl.checkpoint()
+            try calls.replacedOriginals?.add(destination, originalSnapshot, as: name, in: hidden.url, hidden.identity(),
+                                             exchangedWith: (sourceFolder.descriptor, sourceName))
             try check()
         } catch { throw removingHidden(error) }
 

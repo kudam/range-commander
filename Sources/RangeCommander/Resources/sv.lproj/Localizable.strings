@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Flytta borttagna objekt till papperskorgen";
 "folderMirror.quarantineChanged" = "Det här är inte längre mappen med speglingens borttagna objekt, så inget flyttades till papperskorgen: %@";
 "folderMirror.undoUnavailable" = "Speglingen kan inte ångras eftersom dess borttagna objekt inte längre finns i sin mapp (de har till exempel flyttats till papperskorgen). Inget ändrades: %@";
+"replacedOriginals.title" = "De ursprungliga objekten hamnade inte i papperskorgen";
+"replacedOriginals.message" = "En kopiering eller flytt med ”Ersätt” slutfördes inte. De ursprungliga objekten ligger på platserna som visas nedan, oftast i dolda mappar i målmappen. Inget återställs eller raderas automatiskt.";
+"replacedOriginals.forget" = "Visa inte igen";
+"replacedOriginals.forgetExplanation" = "”Visa inte igen” tar bara bort det här meddelandet. Objekten ligger kvar där de är.";
+"replacedOriginals.recordFailed" = "%@ ersattes inte eftersom posten som behövs för att återställa objektet inte kunde sparas: %@";
 "folderCopy.actionHint" = "Kopierar bara uttryckligen markerade saknade filer. Inget skrivs över eller raderas.";
 "folderCopy.chooseDirection" = "Välj kopieringsriktning";
 "folderCopy.leftToRight" = "Vänster till höger";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Laddar ned via SFTP…";
 "sftp.error.notConnected" = "SFTP är frånkopplat. Välj Anslut i SFTP-anslutningar för att ansluta igen.";
 "sftp.error.invalidName" = "Filnamnet är inte säkert att använda via SFTP.";
-"sftp.error.collision" = "Fjärrfilen finns redan. Den skrevs inte över.";
+"sftp.error.permissionDenied" = "SFTP-servern nekade åtkomst. Du har inte de behörigheter som krävs på servern.";
+"sftp.error.refused" = "SFTP-servern nekade åtgärden utan att ange någon orsak.";
+"sftp.error.serverNoSpace" = "Det finns inte tillräckligt med ledigt utrymme på SFTP-servern.";
+"sftp.error.quotaExceeded" = "Du har använt hela din lagringskvot på SFTP-servern.";
+"sftp.error.operationUnsupported" = "SFTP-servern stöder inte den här åtgärden.";
+"sftp.error.collision" = "Det finns redan ett objekt med det här namnet på servern. Det skrevs inte över.";
 "sftp.error.regularFileOnly" = "SFTP-överföringar stöder bara vanliga filer.";
 "sftp.error.incompleteUpload" = "SFTP-uppladdningen slutfördes inte. En ofullständig eller flyttad fjärrfil kan finnas kvar; kontrollera fjärrmappen.";
 "sftp.error.hostKeyUnavailable" = "SFTP-serverns nyckel kunde inte verifieras på ett säkert sätt under anslutningen.";

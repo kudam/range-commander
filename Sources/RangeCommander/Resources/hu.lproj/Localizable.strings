@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Eltávolított elemek áthelyezése a Kukába";
 "folderMirror.quarantineChanged" = "Ez már nem a tükrözés eltávolított elemeit tartalmazó mappa, ezért semmi sem került a Kukába: %@";
 "folderMirror.undoUnavailable" = "A tükrözés nem vonható vissza, mert eltávolított elemei már nincsenek a mappájukban (például a Kukába kerültek). Semmi sem módosult: %@";
+"replacedOriginals.title" = "Az eredeti elemek nem kerültek a Kukába";
+"replacedOriginals.message" = "Egy „Csere” beállítással végzett másolás vagy áthelyezés nem fejeződött be. Az eredeti elemek az alább látható helyeken találhatók, általában a célmappán belüli rejtett mappákban. Semmi sem áll vissza és semmi sem törlődik automatikusan.";
+"replacedOriginals.forget" = "Ne jelenjen meg újra";
+"replacedOriginals.forgetExplanation" = "A „Ne jelenjen meg újra” csak ezt az értesítést távolítja el. Az elemek a helyükön maradnak.";
+"replacedOriginals.recordFailed" = "A következő elem nem lett lecserélve, mert a helyreállításához szükséges bejegyzést nem sikerült menteni: %@: %@";
 "folderCopy.actionHint" = "Csak a kifejezetten kijelölt hiányzó fájlokat másolja. Semmit sem ír felül és nem töröl.";
 "folderCopy.chooseDirection" = "Válassza ki a másolás irányát";
 "folderCopy.leftToRight" = "Balról jobbra";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Letöltés SFTP-n keresztül…";
 "sftp.error.notConnected" = "Az SFTP-kapcsolat megszakadt. Az újrakapcsolódáshoz válassza a Kapcsolódás lehetőséget az SFTP-kapcsolatok ablakban.";
 "sftp.error.invalidName" = "A fájlnév nem biztonságos távoli SFTP-használatra.";
-"sftp.error.collision" = "A távoli fájl már létezik. Nem lett felülírva.";
+"sftp.error.permissionDenied" = "Az SFTP-szerver megtagadta a hozzáférést. Nincs meg a szükséges jogosultsága a szerveren.";
+"sftp.error.refused" = "Az SFTP-szerver indoklás nélkül elutasította a műveletet.";
+"sftp.error.serverNoSpace" = "Nincs elég szabad hely az SFTP-szerveren.";
+"sftp.error.quotaExceeded" = "Elfogyott a tárhelykvótája az SFTP-szerveren.";
+"sftp.error.operationUnsupported" = "Az SFTP-szerver nem támogatja ezt a műveletet.";
+"sftp.error.collision" = "Már létezik ilyen nevű elem a szerveren. Nem lett felülírva.";
 "sftp.error.regularFileOnly" = "Az SFTP-átvitel csak normál fájlokat támogat.";
 "sftp.error.incompleteUpload" = "Az SFTP-feltöltés nem fejeződött be. Részleges vagy áthelyezett távoli fájl maradhatott vissza; ellenőrizze a távoli mappát.";
 "sftp.error.hostKeyUnavailable" = "Az SFTP-szerver kulcsát nem sikerült biztonságosan ellenőrizni a kapcsolódás során.";

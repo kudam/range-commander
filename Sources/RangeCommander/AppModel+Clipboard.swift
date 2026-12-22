@@ -69,7 +69,7 @@ extension AppModel {
                       && identity.matches(at: url)
                       && FileDropPlanner.hasNoSymlinkComponents(url.deletingLastPathComponent(), includingLeaf: true)
               }),
-              !hasOverlappingClipboardSources(request.sourceURLs),
+              !request.sourceURLs.map(\.standardizedFileURL.path).containsPathBelowAnother(),
               !request.sourceURLs.contains(where: { clipboardTarget(request.targetDirectory, overlaps: $0) }),
               canAcceptFileOperationInput,
               !isFileOperationQueuePaused else { return false }
@@ -142,17 +142,6 @@ extension AppModel {
             return false
         }
         return true
-    }
-
-    private func hasOverlappingClipboardSources(_ urls: [URL]) -> Bool {
-        for firstIndex in urls.indices {
-            let first = urls[firstIndex].standardizedFileURL.path
-            for secondIndex in urls.indices where secondIndex != firstIndex {
-                let second = urls[secondIndex].standardizedFileURL.path
-                if second.isPath(below: first) { return true }
-            }
-        }
-        return false
     }
 
     private func clipboardTarget(_ target: URL, overlaps source: URL) -> Bool {

@@ -1,0 +1,16 @@
+Upstream: 0fcb66251b6022f4b800d94c77242217a628aa92
+Subject: pem: null-terminate decrypted OpenSSH key buffer to fix OOB read
+Terminate decrypted OpenSSH key data.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/pem.c
++++ b/src/pem.c
+@@ -684,7 +684,7 @@
+             goto out;
+         }
+ 
+-        out_buf->data = LIBSSH2_CALLOC(session, decrypted.len);
++        out_buf->data = LIBSSH2_CALLOC(session, decrypted.len + 1);
+         if(!out_buf->data) {
+             ret = _libssh2_error(session, LIBSSH2_ERROR_ALLOC,
+                                  "Unable to allocate memory for "

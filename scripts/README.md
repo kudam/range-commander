@@ -4,12 +4,14 @@ Debug builds use the name `Range Commander Dev`, wrapper `RangeCommanderDev.app`
 
 The scripts resolve the repository root from their own file path, so they can be invoked from any current directory as long as that path is reachable. The examples below assume the repository root as the current directory; from elsewhere, use the absolute path to the script. Scripts do not launch Range Commander, and only two of them publish: `publish-update.sh` creates a public release and commits the appcast to `kudam/app-downloads` through the GitHub API, never in this checkout, and `publish-source.sh` pushes one commit with the source of a release to the public `kudam/range-commander`. Manual GUI verification **must** use Xcode's project scheme **RangeCommander (RangeCommander project) / My Mac** Run action plus Computer Use, never a direct binary launch.
 
+The Xcode builds in `build.sh` and `package-dmg.sh` use `-skipPackagePluginValidation` for unattended builds. This skips approval for all package plugins. Review plugins again whenever package pins change. The reviewed SwiftTerm 1.21.0 plugin generates build metadata from its own checkout.
+
 | Command | Purpose | Cost / caveat |
 | --- | --- | --- |
 | `bash scripts/clean-test-preferences.sh` | Preview counts and up to ten names in `~/Library/Preferences`. Only the owner decides whether to run `--apply` to delete current-user regular files containing empty plist dictionaries with a known test prefix and uppercase UUID. | Python 3. Set `RC_TEST_PREFERENCES_DIR` only for disposable test fixtures. |
 | `bash scripts/fetch-third-party-sources.sh OUTPUT_DIRECTORY` | Download the pinned libarchive, xz, curl, OpenSSL, libssh2 and Vectorscan source archives and check their SHA-256 | Network download; keep the output outside Git |
 | `bash scripts/build-libarchive.sh SOURCES OUTPUT.xcframework` | Rebuild pinned static libarchive + liblzma for arm64/x86_64; bzip2 links the macOS system libbz2 | Sources from `fetch-third-party-sources.sh`; new output path, no app launch |
-| `bash scripts/build-libssh2.sh SOURCES OUTPUT.xcframework` | Rebuild pinned static libssh2 + OpenSSL for arm64/x86_64 | Sources outside Git; macOS 26.0; FTP/FTPS unchanged |
+| `bash scripts/build-libssh2.sh SOURCES OUTPUT.xcframework` | Verify and apply security patches, then rebuild pinned static libssh2 + OpenSSL for arm64/x86_64 | Sources outside Git; macOS 26.0; FTP/FTPS unchanged |
 | `bash scripts/prepare-sftp-test-server.sh` | Build the test-only OpenSSH server under `.build/sftp-test-sshd`, or reuse it | `test.sh` runs it. Only a hash check when the recipe is unchanged; a cold build downloads pinned sources and takes minutes |
 | `bash scripts/build-sftp-test-server.sh SOURCES OUTPUT` | Check the hashes and build OpenSSH 10.3p1 with static OpenSSL 3.5.8 for the SFTP tests | Called by the preparation script; a test tool, never bundled |
 | `bash scripts/prepare-ftp-test-server.sh` | Prepare the cached ProFTPD fixture in `.build/ftp-test-proftpd` | Run by `test.sh`, needs network access on a cold build |

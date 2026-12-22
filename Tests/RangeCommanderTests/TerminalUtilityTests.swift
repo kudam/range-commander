@@ -5,6 +5,100 @@ import XCTest
 
 @MainActor
 final class TerminalUtilityTests: XCTestCase {
+    func testNonASCIIDECRQSSPreservesTerminalOutput() {
+        assertTerminalRecovers(after: [0x1b, 0x50, 0x24, 0x71, 0xc3, 0x1b, 0x5c])
+    }
+
+    private func assertTerminalRecovers(after bytes: [UInt8], line: UInt = #line) {
+        let state = TerminalUtilityState(shell: Self.isolatedShell)
+        let view = state.terminal
+        view.feed(byteArray: bytes[...])
+        view.feed(text: "\r\nStill running")
+        let buffer = view.getTerminal().getBufferAsData()
+        XCTAssertTrue(String(decoding: buffer, as: UTF8.self).contains("Still running"), line: line)
+        XCTAssertFalse(view.process.running, line: line)
+    }
+
+    func testMalformedTerminalSequencesPreserveOutput() {
+        let esc = "\u{1b}"
+        let end = esc + "\\"
+        let png = Data([
+            137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82,
+            0, 0, 0xc3, 0x50, 0, 0, 0xc3, 0x50, // IHDR width and height = 50,000
+            8, 6, 0, 0, 0, 0, 0, 0, 0
+        ])
+        let sequences = [
+            "\(esc)Pq#0~~\(end)",
+            "\(esc)Pq#99999999999999999999~\(end)",
+            "\(esc)Pq#1!99999999999999999999~\(end)",
+            "\(esc)Pq#0!99999999999999999999~\(end)",
+            "\(esc)[5;5H\(esc)_Ga=T,f=32,s=1,v=1,c=999999999999999999;AAD//w==\(end)",
+            "\(esc)[5;5H\(esc)_Ga=T,f=32,s=1,v=1,c=9223372036854775807,r=9223372036854775807;AAD//w==\(end)",
+            "\(esc)_Ga=d,d=r,x=1,y=4294967296\(end)",
+            "\(esc)_Ga=T,f=32,s=1,v=1,o=z;AAAA\(end)",
+            "\(esc)]104;-1\u{7}",
+            "\(esc)P$q" + String(repeating: "r", count: 5000) + end,
+            "\(esc)]1337;File=inline=1:\(png.base64EncodedString())\u{7}"
+        ]
+        for sequence in sequences {
+            assertTerminalRecovers(after: Array(sequence.utf8))
+        }
+    }
+
+    func testOptionArrowsKeepShellWordJumps() throws {
+        let view = TerminalUtilityState(shell: Self.isolatedShell).terminal
+        var sent = [UInt8]()
+        view.sendInput = { sent.append(contentsOf: $0) }
+        func arrow(_ code: UInt16, option: Bool, repeated: Bool = false) throws -> String {
+            sent.removeAll()
+            let character = String(UnicodeScalar(code == 123 ? NSLeftArrowFunctionKey : NSRightArrowFunctionKey)!)
+            let event = try XCTUnwrap(NSEvent.keyEvent(
+                with: .keyDown, location: .zero, modifierFlags: option ? [.option, .function, .numericPad] : [.function, .numericPad],
+                timestamp: 0, windowNumber: 0, context: nil, characters: character,
+                charactersIgnoringModifiers: character, isARepeat: repeated, keyCode: code
+            ))
+            view.keyDown(with: event)
+            return String(decoding: sent, as: UTF8.self)
+        }
+        for repeated in [false, true] {
+            XCTAssertEqual(try arrow(123, option: true, repeated: repeated), "\u{1b}b")
+            XCTAssertEqual(try arrow(124, option: true, repeated: repeated), "\u{1b}f")
+        }
+        XCTAssertEqual(try arrow(123, option: false), "\u{1b}[D")
+        XCTAssertEqual(try arrow(124, option: false), "\u{1b}[C")
+        view.feed(text: "\u{1b}[>1u")
+        XCTAssertFalse(view.getTerminal().keyboardEnhancementFlags.isEmpty)
+        XCTAssertEqual(try arrow(123, option: true), "\u{1b}[1;3D")
+        XCTAssertEqual(try arrow(124, option: true), "\u{1b}[1;3C")
+    }
+
+    func testTerminalLinksRequireScheme() throws {
+        let view = TerminalUtilityState(shell: Self.isolatedShell).terminal
+        var opened = [String]()
+        view.openURL = { opened.append($0) }
+        let file = try sandbox().appendingPathComponent("example.txt")
+        try Data().write(to: file)
+        view.requestOpenLink(source: view, link: file.path, params: [:])
+        view.requestOpenLink(source: view, link: "https://example.invalid", params: [:])
+        XCTAssertEqual(opened, ["https://example.invalid"])
+    }
+
+    func testSemanticPromptClicksStayDisabled() throws {
+        let state = TerminalUtilityState(shell: Self.isolatedShell)
+        let root = try sandbox()
+        state.select(.terminal, directory: root)
+        let original = state.terminal
+        XCTAssertEqual(original.getTerminal().semanticPromptClickBehavior, .disabled)
+        original.feed(text: "\u{1b}c")
+        XCTAssertEqual(original.getTerminal().semanticPromptClickBehavior, .disabled)
+        original.getTerminal().setup(isReset: false)
+        XCTAssertEqual(original.getTerminal().semanticPromptClickBehavior, .disabled)
+        state.requestClose()
+        state.select(.terminal, directory: root)
+        XCTAssertFalse(state.terminal === original)
+        XCTAssertEqual(state.terminal.getTerminal().semanticPromptClickBehavior, .disabled)
+    }
+
     func testTerminalTabSwitchRetainsInitialDirectoryAndViewWithoutLaunchingShell() throws {
         let root = try sandbox()
         let state = TerminalUtilityState(shell: Self.isolatedShell)

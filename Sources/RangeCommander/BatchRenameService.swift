@@ -379,14 +379,16 @@ private struct RenameMove {
 /// A volume can find an item by another letter case, Unicode form or short name, and hard links
 /// have one identity, so only a listing shows which entry a name leads to.
 private final class RenamePlanner {
-    enum Step {
-        /// `direct` only changes the spelling of the item's own name. Others get a temporary name first.
-        case unchanged, direct, staged, conflict
+    enum Step: Equatable {
+        /// Only `direct` changes the spelling of the item's own name.
+        case unchanged, direct, conflict
+        /// The index of the item that must move first, excluding unchanged entries.
+        case move(blockedBy: Int?)
 
         var status: RenamePlanItem.Status {
             switch self {
             case .unchanged: .unchanged
-            case .direct, .staged: .ready
+            case .direct, .move: .ready
             case .conflict: .conflict
             }
         }
@@ -410,21 +412,28 @@ private final class RenamePlanner {
         var steps = moves.enumerated().map { index, move -> Step in
             if move.name == move.newName { return .unchanged }
             switch PathOccupancy.check(move.url(move.newName)) {
-            case .free: return .staged
+            case .free: return .move(blockedBy: nil)
             case .unknown: return .conflict
             case .occupied: break
             }
             guard let own = entry(move.name, move), let target = entry(move.newName, move) else { return .conflict }
             guard own == target else {
                 taken[index] = target
-                return .staged
+                return .move(blockedBy: nil)
             }
             return String(decoding: own.name, as: UTF8.self) == move.newName ? .unchanged : .direct
         }
-        // A name of another entry gets free only if that entry is staged too.
         if !taken.isEmpty {
-            let freed = Set(zip(moves, steps).filter { $0.1 == .staged }.compactMap { entry($0.0.name, $0.0) })
-            for (index, target) in taken where !freed.contains(target) { steps[index] = .conflict }
+            var freed: [Entry: Int] = [:]
+            var itemIndex = 0
+            for (move, step) in zip(moves, steps) where step != .unchanged {
+                if case .move = step, let source = entry(move.name, move) { freed[source] = itemIndex }
+                itemIndex += 1
+            }
+            for (index, target) in taken {
+                if let blocker = freed[target] { steps[index] = .move(blockedBy: blocker) }
+                else { steps[index] = .conflict }
+            }
         }
         return steps
     }
@@ -435,16 +444,19 @@ private final class RenamePlanner {
         return try zip(moves, steps(for: moves)).compactMap { move, step in
             let source = move.url(move.name)
             guard PathOccupancy.check(source) == .occupied else { throw FileManagerError.sourceMissing(source) }
+            let blocker: Int?
             switch step {
             case .unchanged: return nil
             case .conflict: throw FileManagerError.destinationExists(move.url(move.newName))
-            case .direct, .staged: break
+            case .direct: blocker = nil
+            case .move(let index): blocker = index
             }
             guard let entry = entry(move.name, move), entries.insert(entry).inserted else {
                 throw FileManagerError.itemChangedSinceOperation(source)
             }
             let exact = RenameMove(folder: move.folder, name: String(decoding: entry.name, as: UTF8.self), newName: move.newName)
-            return RenameItem(move: exact, isDirect: step == .direct, identity: try FileObjectIdentity.capture(at: source))
+            return RenameItem(move: exact, isDirect: step == .direct, blocker: blocker,
+                              identity: try FileObjectIdentity.capture(at: source))
         }
     }
 
@@ -487,35 +499,75 @@ private struct RenameItem {
 
     let move: RenameMove
     let isDirect: Bool
-    private let temporaryName = ".mfm-rename-\(UUID().uuidString)"
+    let blocker: Int?
+    private var temporaryName = ""
     private(set) var identity: FileObjectIdentity
     private(set) var place = Place.old
     /// Where the item can be when that is not certain, or where an item of another app was moved
     /// by mistake. It is not moved again.
     private var lostPlaces: [Place] = []
 
-    init(move: RenameMove, isDirect: Bool, identity: FileObjectIdentity) {
+    init(move: RenameMove, isDirect: Bool, blocker: Int?, identity: FileObjectIdentity) {
         self.move = move
         self.isDirect = isDirect
+        self.blocker = blocker
         self.identity = identity
     }
 
-    /// Renames all items. After any error, including one from `finish`, they get their old names
-    /// back. If some cannot get them, the error has the paths of those items.
+    private struct Step {
+        let index: Int
+        let from: Place
+        let to: Place
+    }
+
+    /// Follow occupied names to the free end, then unwind. A loop needs one name set aside.
+    private static func schedule(_ items: [RenameItem]) -> [Step] {
+        enum Visit { case unseen, visiting, done }
+        var visits = Array(repeating: Visit.unseen, count: items.count)
+        var steps: [Step] = []
+        for start in items.indices where visits[start] == .unseen {
+            var path: [Int] = []
+            var next: Int? = start
+            while let index = next, visits[index] == .unseen {
+                visits[index] = .visiting
+                path.append(index)
+                next = items[index].blocker
+            }
+            if let index = next, visits[index] == .visiting {
+                steps.append(Step(index: index, from: .old, to: .temporary))
+            }
+            for index in path.reversed() {
+                steps.append(Step(index: index, from: index == next ? .temporary : .old, to: .new))
+                visits[index] = .done
+            }
+        }
+        return steps
+    }
+
+    /// Keep receipt order independent of execution order. Journal even a failed attempt because
+    /// the volume may have moved the item. Undo attempts in reverse order if any step or finish fails.
     static func rename<Output>(_ items: [RenameItem], _ renameExclusively: BatchRenameService.RenameExclusively,
                                finish: ([RenameItem]) throws -> Output) throws -> Output {
         var items = items
+        let steps = schedule(items)
+        var attempted = 0
         do {
-            for index in items.indices where !items[index].isDirect { try items[index].move(to: .temporary, renameExclusively) }
-            for index in items.indices { try items[index].move(to: .new, renameExclusively) }
+            for step in steps {
+                attempted += 1
+                try items[step.index].move(to: step.to, renameExclusively)
+            }
             return try finish(items)
         } catch {
-            // Swaps and cycles can get their old names back only when none of them is in use.
-            for index in items.indices where items[index].place == .new && !items[index].isDirect {
-                try? items[index].move(to: .temporary, renameExclusively)
-            }
-            for index in items.indices where items[index].place != .old && items[index].canTake(.old) {
-                try? items[index].move(to: .old, renameExclusively)
+            for step in steps.prefix(attempted).reversed() {
+                let index = step.index
+                if items[index].place != step.from && items[index].canTake(step.from) {
+                    try? items[index].move(to: step.from, renameExclusively)
+                }
+                // Its old name is in use. Set it aside if another item needs its new name to return.
+                if step.from == .old, items[index].place == .new,
+                   let blocker = items[index].blocker, items[blocker].place != .old {
+                    try? items[index].move(to: .temporary, renameExclusively)
+                }
             }
             // A new name is easier to find than a temporary one.
             for index in items.indices where items[index].place == .temporary && items[index].canTake(.new) {
@@ -552,7 +604,26 @@ private struct RenameItem {
         isOwnName(destination) ? identity.matches(at: url(destination)) : PathOccupancy.check(url(destination)) == .free
     }
 
+    /// Reserve two bytes for an AppleDouble companion, and allow for HFS+ decomposition.
+    private func makeTemporaryName() -> String {
+        let prefix = ".mfm-rename-\(UUID().uuidString)"
+        let limit = pathconf(move.folder, _PC_NAME_MAX)
+        func bytes(_ text: String) -> Int {
+            max(text.utf8.count, text.decomposedStringWithCanonicalMapping.utf8.count)
+        }
+        let available = min(limit > 0 ? limit : 255, 255, Int(PATH_MAX) - 1 - bytes(move.path(""))) - 2
+        var remaining = available - prefix.utf8.count - 1
+        var suffix = ""
+        for character in move.name {
+            remaining -= bytes(String(character))
+            if remaining < 0 { break }
+            suffix.append(character)
+        }
+        return suffix.isEmpty ? prefix : prefix + "-" + suffix
+    }
+
     private mutating func move(to destination: Place, _ renameExclusively: BatchRenameService.RenameExclusively) throws {
+        if destination == .temporary && temporaryName.isEmpty { temporaryName = makeTemporaryName() }
         let source = url(place), target = url(destination)
         guard lostPlaces.isEmpty, identity.matches(at: source) else {
             throw PathOccupancy.check(source) == .free ? FileManagerError.sourceMissing(source)

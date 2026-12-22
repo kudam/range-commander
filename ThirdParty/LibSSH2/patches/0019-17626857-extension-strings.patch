@@ -1,0 +1,20 @@
+Upstream: 17626857d20b3c9a1addfa45979dadcee1cd84a4
+Subject: packet: check `_libssh2_get_string()` return in `EXT_INFO` handler
+Stop parsing truncated extensions.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/packet.c
++++ b/src/packet.c
+@@ -882,8 +882,10 @@
+ 
+                     nr_extensions -= 1;
+ 
+-                    _libssh2_get_string(&buf, &name, &name_len);
+-                    _libssh2_get_string(&buf, &value, &value_len);
++                    if(_libssh2_get_string(&buf, &name, &name_len))
++                        break;
++                    if(_libssh2_get_string(&buf, &value, &value_len))
++                        break;
+ 
+                     if(name && value) {
+                         _libssh2_debug((session,

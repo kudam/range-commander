@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Perkelti pašalintus elementus į Šiukšlinę";
 "folderMirror.quarantineChanged" = "Tai nebėra aplankas su veidrodinės kopijos pašalintais elementais, todėl niekas nebuvo perkelta į Šiukšlinę: %@";
 "folderMirror.undoUnavailable" = "Veidrodinės kopijos anuliuoti negalima, nes jos pašalintų elementų nebėra jų aplanke (pavyzdžiui, jie perkelti į Šiukšlinę). Niekas nepakeista: %@";
+"replacedOriginals.title" = "Pradiniai elementai nepateko į Šiukšlinę";
+"replacedOriginals.message" = "Kopijavimas arba perkėlimas pasirinkus „Pakeisti“ nebuvo baigtas. Pradiniai elementai yra toliau nurodytose vietose, paprastai paslėptuose aplankuose paskirties aplanke. Niekas neatkuriama ir neištrinama automatiškai.";
+"replacedOriginals.forget" = "Daugiau neberodyti";
+"replacedOriginals.forgetExplanation" = "„Daugiau neberodyti“ pašalina tik šį pranešimą. Elementai lieka ten, kur yra.";
+"replacedOriginals.recordFailed" = "Elementas %@ nebuvo pakeistas, nes nepavyko įrašyti jam atkurti reikalingo įrašo: %@";
 "folderCopy.actionHint" = "Nukopijuoja tik aiškiai pažymėtus trūkstamus failus. Niekas neperrašoma ir netrinama.";
 "folderCopy.chooseDirection" = "Pasirinkite kopijavimo kryptį";
 "folderCopy.leftToRight" = "Iš kairės į dešinę";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Atsisiunčiama per SFTP…";
 "sftp.error.notConnected" = "SFTP ryšys nutrūko. Norėdami vėl prisijungti, SFTP ryšiuose pasirinkite „Prisijungti“.";
 "sftp.error.invalidName" = "Failo pavadinimas nėra saugus naudoti nuotoliniame SFTP serveryje.";
-"sftp.error.collision" = "Nuotolinis failas jau yra. Jis nebuvo perrašytas.";
+"sftp.error.permissionDenied" = "SFTP serveris neleido pasiekti ištekliaus. Serveryje neturite reikiamų teisių.";
+"sftp.error.refused" = "SFTP serveris atsisakė atlikti veiksmą nenurodydamas priežasties.";
+"sftp.error.serverNoSpace" = "SFTP serveryje nepakanka laisvos vietos.";
+"sftp.error.quotaExceeded" = "Išnaudojote savo saugyklos kvotą SFTP serveryje.";
+"sftp.error.operationUnsupported" = "SFTP serveris nepalaiko šio veiksmo.";
+"sftp.error.collision" = "Serveryje jau yra elementas tokiu pavadinimu. Jis nebuvo perrašytas.";
 "sftp.error.regularFileOnly" = "SFTP perdavimai palaiko tik įprastus failus.";
 "sftp.error.incompleteUpload" = "SFTP įkėlimas nebaigtas. Gali būti likęs dalinis ar perkeltas nuotolinis failas; patikrinkite nuotolinį aplanką.";
 "sftp.error.hostKeyUnavailable" = "Jungiantis nepavyko saugiai patikrinti SFTP serverio rakto.";

@@ -105,6 +105,12 @@ final class AppModel {
     var queuedFileOperations: [QueuedFileOperation] = []
     var mirrorRecoveryJournal: FolderMirrorJournal?
     var isRollingBackMirrorRecovery = false
+    var isCheckingMirrorRecovery = false
+    /// Replaced originals of an unfinished batch that the user sees now, and those that wait until no
+    /// other sheet is open.
+    var replacedOriginalsPresentation: ReplacedOriginalsPresentation?
+    var waitingReplacedOriginals: ReplacedOriginalsPresentation?
+    @ObservationIgnored let replacedOriginalsDirectory: URL?
     var isFileOperationQueuePaused = false
     var isFTPDownloadBusy = false
     var isFTPMutationBusy = false
@@ -320,6 +326,7 @@ final class AppModel {
         rightActiveTabID = restoredTabs.rightActiveID
         activePanel = Self.restoredActivePanel(defaults: userDefaults)
         operations = SafeFileOperations(history: history, calls: fileOperationCalls)
+        replacedOriginalsDirectory = fileOperationCalls.mirrorJournalDirectory
         self.fileOperationRunner = fileOperationRunner ?? operations
         self.fileClipboardPasteboard = fileClipboardPasteboard
         renameService = BatchRenameService(history: history, renameExclusively: fileOperationCalls.renameExclusively)
@@ -331,6 +338,7 @@ final class AppModel {
                 Task { @MainActor [weak self] in self?.handleVolumeUnmount(url) }
             }
         refreshMirrorRecovery()
+        findReplacedOriginals()
     }
     deinit {
         smbConnectTask?.cancel()

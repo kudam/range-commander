@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "העברת הפריטים שהוסרו לפח";
 "folderMirror.quarantineChanged" = "זו כבר אינה התיקייה שבה נמצאים הפריטים שהוסרו בעת יצירת עותק המראה ולכן דבר לא הועבר לפח: %@";
 "folderMirror.undoUnavailable" = "לא ניתן לבטל את יצירת עותק המראה כי הפריטים שהוסרו אינם עוד בתיקייה שלהם (למשל, אם הועברו לפח). דבר לא השתנה: %@";
+"replacedOriginals.title" = "הפריטים המקוריים לא הגיעו לפח";
+"replacedOriginals.message" = "העתקה או העברה עם ״החלפה״ לא הסתיימה. הפריטים המקוריים נמצאים במקומות המוצגים למטה, בדרך כלל בתיקיות מוסתרות בתוך תיקיית היעד. שום דבר לא משוחזר ולא נמחק באופן אוטומטי.";
+"replacedOriginals.forget" = "לא להציג שוב";
+"replacedOriginals.forgetExplanation" = "״לא להציג שוב״ מסיר רק את ההודעה הזו. הפריטים נשארים במקומם.";
+"replacedOriginals.recordFailed" = "%@ לא הוחלף, כי לא ניתן היה לשמור את הרשומה הדרושה לשחזור שלו: %@";
 "folderCopy.actionHint" = "יועתקו רק קבצים חסרים שנבחרו במפורש. דבר לא יידרס או יימחק.";
 "folderCopy.chooseDirection" = "בחירת כיוון ההעתקה";
 "folderCopy.leftToRight" = "משמאל לימין";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "מוריד דרך SFTP…";
 "sftp.error.notConnected" = "חיבור ה‑SFTP נותק. לחיבור מחדש יש לבחור ב״התחברות״ ב״חיבורי SFTP״.";
 "sftp.error.invalidName" = "שם הקובץ אינו בטוח לשימוש מרחוק ב‑SFTP.";
-"sftp.error.collision" = "הקובץ המרוחק כבר קיים. הוא לא נדרס.";
+"sftp.error.permissionDenied" = "שרת ה־SFTP דחה את הגישה. אין לך את ההרשאות הדרושות בשרת.";
+"sftp.error.refused" = "שרת ה־SFTP דחה את הפעולה בלי לציין סיבה.";
+"sftp.error.serverNoSpace" = "אין מספיק מקום פנוי בשרת ה־SFTP.";
+"sftp.error.quotaExceeded" = "מכסת האחסון שלך בשרת ה־SFTP נוצלה במלואה.";
+"sftp.error.operationUnsupported" = "שרת ה־SFTP אינו תומך בפעולה זו.";
+"sftp.error.collision" = "כבר קיים בשרת פריט בשם זה. הוא לא הוחלף.";
 "sftp.error.regularFileOnly" = "העברות ב‑SFTP תומכות בקבצים רגילים בלבד.";
 "sftp.error.incompleteUpload" = "ההעלאה ב‑SFTP לא הסתיימה. ייתכן שנותר בשרת קובץ חלקי או קובץ שהועבר. יש לבדוק את התיקייה המרוחקת.";
 "sftp.error.hostKeyUnavailable" = "לא ניתן היה לאמת בבטחה את מפתח שרת ה‑SFTP בעת ההתחברות.";

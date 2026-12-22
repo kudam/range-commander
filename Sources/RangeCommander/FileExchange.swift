@@ -144,7 +144,7 @@ enum FileExchange {
         let parent = try Directory(destination.deletingLastPathComponent(), expected: expectedParent)
         let original = try setAside(destination, originalSnapshot, as: name(ofPath: fileSystemPath(destination)),
                                     in: parent, replacedBy: stagedSnapshot, event: "originalSetAside",
-                                    calls: calls, fault: fault)
+                                    record: calls.replacedOriginals, calls: calls, fault: fault)
         do {
             let placed = try place(staged.path, in: AT_FDCWD, from: staged, stagedSnapshot, to: original.originalName,
                                    at: destination, in: parent, exclusively: original.isExclusive, quarantine: quarantine,
@@ -269,11 +269,12 @@ enum FileExchange {
         guard leftovers.isEmpty else { throw notRestored(leftovers, after: removalCause) }
     }
 
-    /// Moves an item into a new hidden folder and verifies what really moved there.
+    /// Moves an item into a new hidden folder and verifies what really moved there. Only an original
+    /// that is being replaced has a `record`, not a copy that makes room for a returning original.
     private static func setAside(
         _ item: URL, _ snapshot: FileTreeSnapshot, as newName: String, in parent: Directory,
         replacedBy replacement: FileTreeSnapshot, event: String, listsFolders: Bool = false,
-        calls: FileOperationCalls, fault: FileOperationFault?
+        record: ReplacedOriginalsRecord? = nil, calls: FileOperationCalls, fault: FileOperationFault?
     ) throws -> Aside {
         let emptyFile = EmptyFile(at: item, identity: snapshot.rootIdentity)
         let folder = try Directory(newIn: parent, for: item)
@@ -281,6 +282,10 @@ enum FileExchange {
         var originalName = listedName(of: itemName, identity: snapshot.rootIdentity, in: parent.descriptor)
         var isExclusive = true
         do {
+            if let record {
+                try record.add(item, snapshot, as: newName, in: folder.url, folder.identity())
+                try snapshot.requireCurrent(at: item)
+            }
             var code = calls.renameExclusively(parent.descriptor, itemName, folder.descriptor, newName)
             if code == ENOTSUP {
                 isExclusive = false

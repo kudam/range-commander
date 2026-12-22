@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Move removed items to Trash";
 "folderMirror.quarantineChanged" = "This is no longer the folder with the mirror's removed items, so nothing was moved to the Trash: %@";
 "folderMirror.undoUnavailable" = "The mirror cannot be undone because its removed items are no longer in their folder (for example, they were moved to the Trash). Nothing was changed: %@";
+"replacedOriginals.title" = "Original items did not get to the Trash";
+"replacedOriginals.message" = "A copy or move with Replace did not finish. The original items are in the places shown below, usually in hidden folders in the destination folder. Nothing is restored or deleted automatically.";
+"replacedOriginals.forget" = "Don’t Show Again";
+"replacedOriginals.forgetExplanation" = "“Don’t Show Again” removes only this notice. The items stay where they are.";
+"replacedOriginals.recordFailed" = "%@ was not replaced because the record needed for its recovery could not be saved: %@";
 "folderCopy.actionHint" = "Copies only explicitly selected missing files. Nothing is overwritten or deleted.";
 "folderCopy.chooseDirection" = "Choose a copy direction";
 "folderCopy.leftToRight" = "Left to right";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Downloading over SFTP…";
 "sftp.error.notConnected" = "SFTP is disconnected. Choose Connect in SFTP Connections to reconnect.";
 "sftp.error.invalidName" = "The filename is not safe for remote SFTP use.";
-"sftp.error.collision" = "The remote file already exists. It was not overwritten.";
+"sftp.error.permissionDenied" = "The SFTP server denied access. You do not have the required permissions on the server.";
+"sftp.error.refused" = "The SFTP server refused the operation and gave no reason.";
+"sftp.error.serverNoSpace" = "There is not enough free space on the SFTP server.";
+"sftp.error.quotaExceeded" = "Your storage quota on the SFTP server is used up.";
+"sftp.error.operationUnsupported" = "The SFTP server does not support this operation.";
+"sftp.error.collision" = "An item with this name already exists on the server. It was not overwritten.";
 "sftp.error.regularFileOnly" = "SFTP transfers support regular files only.";
 "sftp.error.incompleteUpload" = "The SFTP upload did not finish. A partial or moved remote file may remain; inspect the remote folder.";
 "sftp.error.hostKeyUnavailable" = "The SFTP server key could not be safely verified during connection.";

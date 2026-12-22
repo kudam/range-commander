@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Mover itens removidos para o Lixo";
 "folderMirror.quarantineChanged" = "Esta não é mais a pasta com os itens removidos do espelhamento, por isso nada foi movido para o Lixo: %@";
 "folderMirror.undoUnavailable" = "O espelhamento não pode ser desfeito porque os itens removidos não estão mais na sua pasta (por exemplo, foram movidos para o Lixo). Nada foi alterado: %@";
+"replacedOriginals.title" = "Os itens originais não foram para o Lixo";
+"replacedOriginals.message" = "Uma cópia ou movimentação com “Substituir” não foi concluída. Os itens originais estão nos locais mostrados abaixo, geralmente em pastas ocultas dentro da pasta de destino. Nada é restaurado ou apagado automaticamente.";
+"replacedOriginals.forget" = "Não Mostrar Novamente";
+"replacedOriginals.forgetExplanation" = "“Não Mostrar Novamente” remove apenas este aviso. Os itens permanecem onde estão.";
+"replacedOriginals.recordFailed" = "%@ não foi substituído porque não foi possível salvar o registro necessário para recuperá-lo: %@";
 "folderCopy.actionHint" = "Copia apenas os arquivos ausentes selecionados explicitamente. Nada é sobrescrito nem apagado.";
 "folderCopy.chooseDirection" = "Escolha a direção da cópia";
 "folderCopy.leftToRight" = "Da esquerda para a direita";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Baixando por SFTP…";
 "sftp.error.notConnected" = "O SFTP está desconectado. Escolha Conectar em Conexões SFTP para reconectar.";
 "sftp.error.invalidName" = "O nome do arquivo não é seguro para uso remoto via SFTP.";
-"sftp.error.collision" = "O arquivo remoto já existe. Ele não foi sobrescrito.";
+"sftp.error.permissionDenied" = "O servidor SFTP negou o acesso. Você não tem as permissões necessárias no servidor.";
+"sftp.error.refused" = "O servidor SFTP recusou a operação sem informar o motivo.";
+"sftp.error.serverNoSpace" = "Não há espaço livre suficiente no servidor SFTP.";
+"sftp.error.quotaExceeded" = "Você esgotou sua cota de armazenamento no servidor SFTP.";
+"sftp.error.operationUnsupported" = "O servidor SFTP não oferece suporte a esta operação.";
+"sftp.error.collision" = "Já existe um item com esse nome no servidor. Ele não foi sobrescrito.";
 "sftp.error.regularFileOnly" = "As transferências SFTP suportam apenas arquivos comuns.";
 "sftp.error.incompleteUpload" = "O envio por SFTP não foi concluído. Um arquivo remoto parcial ou movido pode ter ficado; inspecione a pasta remota.";
 "sftp.error.hostKeyUnavailable" = "Não foi possível verificar com segurança a chave do servidor SFTP durante a conexão.";

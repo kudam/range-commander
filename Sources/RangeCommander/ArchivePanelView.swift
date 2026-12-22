@@ -112,7 +112,8 @@ private struct ArchivePanelFileTable: View {
     }
 
     private var selectedRows: [ArchivePanelTableRow] {
-        visibleRows.filter { selection.contains($0.archivePath) }
+        let paths = selection
+        return visibleRows.filter { paths.contains($0.archivePath) }
     }
 
     var body: some View {
@@ -145,13 +146,14 @@ private struct ArchivePanelFileTable: View {
             panelAccessibilityLabel: panelAccessibilityLabel
         )
         .contextMenu {
+            let selectedRows = self.selectedRows
             Button(L10n.string("action.open")) {
-                if let row = selectedRows.first { onOpen(row.archivePath) }
+                if let row = self.selectedRows.first { onOpen(row.archivePath) }
             }
             .disabled(selectedRows.count != 1 || !(selectedRows[0].entry.isDirectory
                 || (selectedRows[0].canPreview && ArchiveIndex.isBrowsableExtension(URL(fileURLWithPath: selectedRows[0].entry.name)))))
             Button(L10n.string("action.viewer")) {
-                if let row = selectedRows.first { onPreview(row.archivePath) }
+                if let row = self.selectedRows.first { onPreview(row.archivePath) }
             }
             .disabled(selectedRows.count != 1 || !selectedRows[0].canPreview)
             .help(selectedRows.count == 1 && !selectedRows[0].canPreview
@@ -173,7 +175,7 @@ private struct ArchivePanelFileTable: View {
                 .help(extractionUnavailableReason ?? L10n.string("archive.selected.title"))
             Divider()
             Button(L10n.string("context.copyPath")) {
-                guard let row = selectedRows.first else { return }
+                guard let row = self.selectedRows.first else { return }
                 NSPasteboard.general.clearContents()
                 NSPasteboard.general.setString(row.displayPath, forType: .string)
             }

@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "ہٹائے گئے آئٹمز کوڑا دان میں بھیجیں";
 "folderMirror.quarantineChanged" = "یہ اب عکس سے ہٹائے گئے آئٹمز کا فولڈر نہیں، اس لیے کوڑا دان میں کچھ نہیں بھیجا گیا: %@";
 "folderMirror.undoUnavailable" = "عکس بنانے کا عمل واپس نہیں لیا جا سکتا کیونکہ ہٹائے گئے آئٹمز اب اپنے فولڈر میں نہیں ہیں (مثلاً انہیں کوڑا دان میں بھیج دیا گیا ہے)۔ کچھ نہیں بدلا: %@";
+"replacedOriginals.title" = "اصل آئٹم کوڑا دان میں نہیں پہنچے";
+"replacedOriginals.message" = "”بدلیں“ کے ساتھ کاپی یا منتقلی مکمل نہیں ہوئی۔ اصل آئٹم نیچے دکھائی گئی جگہوں پر ہیں، عام طور پر منزل کے فولڈر کے اندر پوشیدہ فولڈروں میں۔ کچھ بھی خود بخود بحال یا حذف نہیں ہوتا۔";
+"replacedOriginals.forget" = "دوبارہ نہ دکھائیں";
+"replacedOriginals.forgetExplanation" = "”دوبارہ نہ دکھائیں“ صرف یہ اطلاع ہٹاتا ہے۔ آئٹم جہاں ہیں وہیں رہتے ہیں۔";
+"replacedOriginals.recordFailed" = "%@ کو نہیں بدلا گیا، کیونکہ اس کی بحالی کے لیے ضروری ریکارڈ محفوظ نہیں ہو سکا: %@";
 "folderCopy.actionHint" = "صرف وہ غائب فائلیں کاپی ہوتی ہیں جو آپ خود منتخب کریں۔ کچھ اوور رائٹ یا حذف نہیں ہوتا۔";
 "folderCopy.chooseDirection" = "کاپی کی سمت چنیں";
 "folderCopy.leftToRight" = "بائیں سے دائیں";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "SFTP کے ذریعے ڈاؤن لوڈ ہو رہا ہے…";
 "sftp.error.notConnected" = "SFTP کنکشن منقطع ہے۔ دوبارہ جڑنے کے لیے SFTP کنکشنز میں جڑیں چنیں۔";
 "sftp.error.invalidName" = "یہ فائل نام ریموٹ SFTP استعمال کے لیے محفوظ نہیں۔";
-"sftp.error.collision" = "ریموٹ فائل پہلے سے موجود ہے۔ اسے اوور رائٹ نہیں کیا گیا۔";
+"sftp.error.permissionDenied" = "SFTP سرور نے رسائی سے انکار کر دیا۔ آپ کے پاس سرور پر ضروری اجازتیں نہیں ہیں۔";
+"sftp.error.refused" = "SFTP سرور نے وجہ بتائے بغیر کارروائی مسترد کر دی۔";
+"sftp.error.serverNoSpace" = "SFTP سرور پر کافی خالی جگہ نہیں ہے۔";
+"sftp.error.quotaExceeded" = "SFTP سرور پر آپ کے اسٹوریج کا کوٹہ ختم ہو گیا ہے۔";
+"sftp.error.operationUnsupported" = "SFTP سرور اس کارروائی کی سہولت فراہم نہیں کرتا۔";
+"sftp.error.collision" = "سرور پر اس نام کی ایک آئٹم پہلے سے موجود ہے۔ اسے اوور رائٹ نہیں کیا گیا۔";
 "sftp.error.regularFileOnly" = "SFTP سے صرف عام فائلیں منتقل ہو سکتی ہیں۔";
 "sftp.error.incompleteUpload" = "SFTP اپ لوڈ مکمل نہیں ہوا۔ ریموٹ فائل جزوی یا منتقل شدہ حالت میں باقی ہو سکتی ہے۔ ریموٹ فولڈر جانچیں۔";
 "sftp.error.hostKeyUnavailable" = "جڑتے وقت SFTP سرور کی کلید کی محفوظ طریقے سے تصدیق نہیں ہو سکی۔";

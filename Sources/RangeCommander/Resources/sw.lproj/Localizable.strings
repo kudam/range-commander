@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Hamishia vipengee vilivyoondolewa kwenye Tupio";
 "folderMirror.quarantineChanged" = "Hii si folda yenye vipengee vilivyoondolewa wakati wa usawazishaji tena, hivyo hakuna kilichohamishiwa kwenye Tupio: %@";
 "folderMirror.undoUnavailable" = "Huwezi kutendua usawazishaji kwa sababu vipengee vilivyoondolewa haviko tena kwenye folda yake (kwa mfano, vilihamishiwa kwenye Tupio). Hakuna kilichobadilishwa: %@";
+"replacedOriginals.title" = "Vipengee asili havikufika kwenye Tupio";
+"replacedOriginals.message" = "Kunakili au kuhamisha kwa kutumia “Badilisha” hakukukamilika. Vipengee asili viko katika mahali palipoonyeshwa hapa chini, kwa kawaida katika folda zilizofichwa ndani ya folda lengwa. Hakuna kinachorejeshwa au kufutwa kiotomatiki.";
+"replacedOriginals.forget" = "Usionyeshe Tena";
+"replacedOriginals.forgetExplanation" = "“Usionyeshe Tena” huondoa arifa hii pekee. Vipengee hubaki mahali vilipo.";
+"replacedOriginals.recordFailed" = "%@ haikubadilishwa kwa sababu rekodi inayohitajika ili kuirejesha haikuweza kuhifadhiwa: %@";
 "folderCopy.actionHint" = "Hunakili faili zinazokosekana ulizochagua mwenyewe pekee. Hakuna kinachoandikwa juu ya kingine wala kufutwa.";
 "folderCopy.chooseDirection" = "Chagua mwelekeo wa kunakili";
 "folderCopy.leftToRight" = "Kushoto kwenda kulia";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Inapakua kupitia SFTP…";
 "sftp.error.notConnected" = "Muunganisho wa SFTP umekatika. Chagua Unganisha katika Miunganisho ya SFTP ili kuunganisha tena.";
 "sftp.error.invalidName" = "Jina la faili si salama kwa matumizi ya mbali ya SFTP.";
-"sftp.error.collision" = "Faili ya mbali tayari ipo. Haikuandikwa juu yake.";
+"sftp.error.permissionDenied" = "Seva ya SFTP imekataa ufikiaji. Huna ruhusa zinazohitajika kwenye seva.";
+"sftp.error.refused" = "Seva ya SFTP imekataa kutekeleza kitendo bila kutoa sababu.";
+"sftp.error.serverNoSpace" = "Hakuna nafasi ya kutosha kwenye seva ya SFTP.";
+"sftp.error.quotaExceeded" = "Umetumia nafasi yote ya hifadhi uliyotengewa kwenye seva ya SFTP.";
+"sftp.error.operationUnsupported" = "Seva ya SFTP haitumii kitendo hiki.";
+"sftp.error.collision" = "Tayari kuna kipengee chenye jina hili kwenye seva. Hakijabadilishwa.";
 "sftp.error.regularFileOnly" = "Uhamishaji wa SFTP hukubali faili za kawaida pekee.";
 "sftp.error.incompleteUpload" = "Upakiaji wa SFTP haukukamilika. Huenda faili ya mbali isiyokamilika au iliyohamishwa imebaki. Kagua folda ya mbali.";
 "sftp.error.hostKeyUnavailable" = "Imeshindikana kuthibitisha ufunguo wa seva ya SFTP kwa usalama wakati wa kuunganisha.";

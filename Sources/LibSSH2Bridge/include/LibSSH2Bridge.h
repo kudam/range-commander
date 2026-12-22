@@ -20,7 +20,12 @@ enum {
     /* SSH agent (#220): no usable socket, no identity, or no identity the server accepted. */
     RC_SFTP_AGENT_UNAVAILABLE = -2017, RC_SFTP_AGENT_EMPTY = -2018, RC_SFTP_AGENT_REJECTED = -2019,
     /* An OpenSSH key container whose framing is broken: never given to the decoder (#220). */
-    RC_SFTP_KEY_DAMAGED = -2020
+    RC_SFTP_KEY_DAMAGED = -2020,
+    /* Like MISSING, COLLISION and NOT_REGULAR, these leave the session usable.
+     * With an open handle they require a clean channel and an acknowledged close. */
+    RC_SFTP_PERMISSION_DENIED = -2021, RC_SFTP_REFUSED = -2022, RC_SFTP_SERVER_NO_SPACE = -2023,
+    RC_SFTP_QUOTA_EXCEEDED = -2024, RC_SFTP_UNSUPPORTED = -2025,
+    RC_SFTP_LOCAL_READ = -2026, RC_SFTP_LOCAL_WRITE = -2027
 };
 typedef struct {
     char *name;
@@ -42,6 +47,8 @@ void rc_sftp_operation_progress(RCSftpOperation *, RCSftpProgress, void *);
  * stops using its local descriptor. Its libssh2 calls may still run for a short time. */
 typedef void (*RCSftpReleased)(void *);
 void rc_sftp_operation_released(RCSftpOperation *, RCSftpReleased, void *);
+/* errno for LOCAL_READ or LOCAL_WRITE since the last begin. */
+int rc_sftp_operation_local_error(const RCSftpOperation *);
 void rc_sftp_operation_begin(RCSftpOperation *);
 /* A download or upload finishes its running libssh2 call, closes its remote handle and
  * returns RC_SFTP_CANCELLED_USABLE, or RC_SFTP_CANCELLED when that fails or takes longer

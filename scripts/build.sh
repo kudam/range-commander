@@ -39,7 +39,9 @@ if [[ "$mode" == "swift" ]]; then
   fi
 else
   printf 'Xcode %s build for My Mac / arm64 (no app launch).\n' "$configuration"
+  # SwiftTerm and its build-info plugin are pinned to an exact reviewed version and revision.
   xcodebuild -project RangeCommander.xcodeproj \
+    -skipPackagePluginValidation \
     -scheme RangeCommander \
     -configuration "$configuration" \
     -destination 'platform=macOS,arch=arm64' \

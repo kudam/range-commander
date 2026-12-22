@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Trasladar los ítems eliminados a la Papelera";
 "folderMirror.quarantineChanged" = "Esta ya no es la carpeta con los ítems eliminados del reflejo, así que no se ha trasladado nada a la Papelera: %@";
 "folderMirror.undoUnavailable" = "El reflejo no se puede deshacer porque sus ítems eliminados ya no están en su carpeta (por ejemplo, se trasladaron a la Papelera). No se ha modificado nada: %@";
+"replacedOriginals.title" = "Los ítems originales no llegaron a la Papelera";
+"replacedOriginals.message" = "Una copia o un traslado con «Reemplazar» no terminó. Los ítems originales están en los lugares que se muestran a continuación, normalmente en carpetas ocultas dentro de la carpeta de destino. No se restaura ni se elimina nada automáticamente.";
+"replacedOriginals.forget" = "No volver a mostrar";
+"replacedOriginals.forgetExplanation" = "«No volver a mostrar» solo elimina este aviso. Los ítems se quedan donde están.";
+"replacedOriginals.recordFailed" = "No se ha reemplazado %@ porque no se ha podido guardar el registro necesario para recuperarlo: %@";
 "folderCopy.actionHint" = "Copia solo los archivos que faltan seleccionados explícitamente. No se sobrescribe ni se elimina nada.";
 "folderCopy.chooseDirection" = "Elige una dirección de copia";
 "folderCopy.leftToRight" = "De izquierda a derecha";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Descargando por SFTP…";
 "sftp.error.notConnected" = "SFTP está desconectado. Elige Conectar en Conexiones SFTP para volver a conectarte.";
 "sftp.error.invalidName" = "El nombre de archivo no es seguro para usarlo en SFTP remoto.";
-"sftp.error.collision" = "El archivo remoto ya existe. No se ha sobrescrito.";
+"sftp.error.permissionDenied" = "El servidor SFTP denegó el acceso. No tienes los permisos necesarios en el servidor.";
+"sftp.error.refused" = "El servidor SFTP rechazó la operación sin indicar el motivo.";
+"sftp.error.serverNoSpace" = "No hay suficiente espacio libre en el servidor SFTP.";
+"sftp.error.quotaExceeded" = "Has agotado tu cuota de almacenamiento en el servidor SFTP.";
+"sftp.error.operationUnsupported" = "El servidor SFTP no admite esta operación.";
+"sftp.error.collision" = "Ya existe un ítem con este nombre en el servidor. No se ha sobrescrito.";
 "sftp.error.regularFileOnly" = "Las transferencias SFTP solo admiten archivos normales.";
 "sftp.error.incompleteUpload" = "La subida por SFTP no ha terminado. Puede quedar un archivo remoto parcial o movido; revisa la carpeta remota.";
 "sftp.error.hostKeyUnavailable" = "No se ha podido verificar de forma segura la clave del servidor SFTP durante la conexión.";

@@ -97,6 +97,22 @@ final class SFTPConnectionServiceTests: XCTestCase {
         await service.disconnect()
     }
 
+    func testRoundTripAcrossServerRekey() async throws {
+        let server = try serverFixture(extraConfig: ["RekeyLimit 1M", "LogVerbose *:ssh_set_newkeys*:*"])
+        let service = try await connect(server)
+        let source = server.local.appendingPathComponent("rekey.bin")
+        let bytes = Data((0..<4_194_304).map { UInt8(truncatingIfNeeded: $0) })
+        try bytes.write(to: source)
+        try await service.upload(localFile: source, toDirectory: server.remote.path)
+        let remote = server.remote.appendingPathComponent(source.lastPathComponent)
+        XCTAssertEqual(try Data(contentsOf: remote), bytes)
+        let target = server.local.appendingPathComponent("received.bin")
+        _ = try await service.download(remotePath: remote.path, to: target)
+        await service.disconnect()
+        XCTAssertEqual(try Data(contentsOf: target), bytes)
+        XCTAssertTrue(server.diagnostics.contains("rekeying "), "Expected OpenSSH to report a rekey")
+    }
+
     func testTrustedConnectionListsDownloadsAndUploadsNewSpacedFile() async throws {
         let server = try serverFixture()
         let payload = Data("seed contents".utf8)
@@ -600,7 +616,14 @@ final class SFTPConnectionServiceTests: XCTestCase {
         var downloadedBytes: UInt64 = 0
         rc_sftp_operation_begin(op)
         let downloadStatus = rc_sftp_download(conn, remoteFile.path, -1, &downloadedBytes, op)
-        XCTAssertEqual(downloadStatus, Int32(RC_SFTP_IO))
+        XCTAssertEqual(downloadStatus, Int32(RC_SFTP_LOCAL_WRITE))
+        XCTAssertEqual(rc_sftp_operation_local_error(op), EBADF)
+
+        var afterWrite = RCSftpListing()
+        defer { rc_sftp_listing_destroy(&afterWrite) }
+        rc_sftp_operation_begin(op)
+        XCTAssertEqual(rc_sftp_list(conn, server.remote.path, &afterWrite, op), 0)
+        XCTAssertGreaterThanOrEqual(afterWrite.count, 1)
 
         // Upload with a write-only regular file fd fails on read() after opening the remote handle.
         let localFile = server.local.appendingPathComponent("write-only.txt")
@@ -611,7 +634,8 @@ final class SFTPConnectionServiceTests: XCTestCase {
         let uploadRemote = server.remote.appendingPathComponent("aborted-upload.txt")
         rc_sftp_operation_begin(op)
         let uploadStatus = rc_sftp_upload(conn, uploadRemote.path, writeOnlyFd, nil, op)
-        XCTAssertEqual(uploadStatus, Int32(RC_SFTP_INCOMPLETE))
+        XCTAssertEqual(uploadStatus, Int32(RC_SFTP_LOCAL_READ))
+        XCTAssertEqual(rc_sftp_operation_local_error(op), EBADF)
 
         // Session remains usable and can still list and download cleanly.
         var listing = RCSftpListing()
@@ -1065,13 +1089,15 @@ final class SFTPTestServer: @unchecked Sendable {
     private var paused: [Int32] = []
     /// SFTP requests the server refuses (`internal-sftp -P`), such as `fsetstat`.
     private let deniedRequests: [String]
+    private let subsystem: String?
     /// More `sshd_config` lines, such as a short `ClientAliveInterval`.
     private let extraConfig: [String]
     var diagnostics: String { (try? String(contentsOf: directory.appendingPathComponent("sshd.log"), encoding: .utf8)) ?? "" }
 
     /// `keyFormat` is ssh-keygen's `-m` (`PEM`, `PKCS8`) for the user key, `keyBits` its `-b`.
     init(passphrase: String?, keyType: String, cipher: String?, deniedRequests: [String] = [], extraConfig: [String] = [],
-         keyFormat: String? = nil, keyBits: Int? = nil) throws {
+         keyFormat: String? = nil, keyBits: Int? = nil, subsystem: String? = nil) throws {
+        self.subsystem = subsystem
         self.deniedRequests = deniedRequests
         self.extraConfig = extraConfig
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -1120,6 +1146,7 @@ final class SFTPTestServer: @unchecked Sendable {
     private func start() throws {
         let config = directory.appendingPathComponent("sshd_config")
         let denied = deniedRequests.isEmpty ? "" : " -P " + deniedRequests.joined(separator: ",")
+        let command = subsystem ?? "internal-sftp -u 0022\(denied)"
         let text = """
         ListenAddress 127.0.0.1
         Port \(port)
@@ -1135,8 +1162,8 @@ final class SFTPTestServer: @unchecked Sendable {
         AllowUsers \(username)
         DisableForwarding yes
         PermitTTY no
-        ForceCommand internal-sftp -u 0022\(denied)
-        Subsystem sftp internal-sftp -u 0022\(denied)
+        ForceCommand \(command)
+        Subsystem sftp \(command)
         SshdSessionPath \(executable.deletingLastPathComponent().path)/sshd-session
         SshdAuthPath \(executable.deletingLastPathComponent().path)/sshd-auth
         LogLevel INFO

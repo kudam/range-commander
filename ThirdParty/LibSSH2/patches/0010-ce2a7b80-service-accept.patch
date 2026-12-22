@@ -1,0 +1,15 @@
+Upstream: ce2a7b80c405362f9ea540dca21aba80eec5a910
+Subject: session.c: fix heap-buffer-overflow in session_startup() (#1799)
+Prevent truncated service name reads.
+Keep the existing five-byte minimum and check remaining bytes before strncmp.
+
+--- a/src/session.c
++++ b/src/session.c
+@@ -842,6 +842,7 @@
+ 
+ 
+         if((session->startup_service_length != (sizeof("ssh-userauth") - 1))
++            || session->startup_service_length > session->startup_data_len - 5
+             || strncmp("ssh-userauth",
+                        (const char *) session->startup_data + 5,
+                        session->startup_service_length)) {

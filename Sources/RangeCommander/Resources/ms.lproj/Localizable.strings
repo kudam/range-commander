@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Alihkan item yang dikeluarkan ke Sampah";
 "folderMirror.quarantineChanged" = "Folder ini bukan lagi folder yang menyimpan item yang dikeluarkan semasa pencerminan. Tiada apa-apa dialihkan ke Sampah: %@";
 "folderMirror.undoUnavailable" = "Pencerminan tidak boleh dibuat asal kerana item yang dikeluarkan tiada lagi dalam foldernya (contohnya, item telah dialihkan ke Sampah). Tiada perubahan dibuat: %@";
+"replacedOriginals.title" = "Item asal tidak masuk ke Sampah";
+"replacedOriginals.message" = "Penyalinan atau pengalihan dengan “Gantikan” tidak selesai. Item asal berada di tempat yang ditunjukkan di bawah, biasanya dalam folder tersembunyi di dalam folder destinasi. Tiada apa-apa dipulihkan atau dipadamkan secara automatik.";
+"replacedOriginals.forget" = "Jangan Tunjukkan Lagi";
+"replacedOriginals.forgetExplanation" = "“Jangan Tunjukkan Lagi” hanya membuang pemberitahuan ini. Item kekal di tempatnya.";
+"replacedOriginals.recordFailed" = "%@ tidak digantikan kerana rekod yang diperlukan untuk memulihkannya tidak dapat disimpan: %@";
 "folderCopy.actionHint" = "Hanya menyalin fail yang tiada di destinasi dan dipilih secara khusus. Tiada apa-apa ditulis ganti atau dipadam.";
 "folderCopy.chooseDirection" = "Pilih arah penyalinan";
 "folderCopy.leftToRight" = "Kiri ke kanan";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Memuat turun melalui SFTP…";
 "sftp.error.notConnected" = "Sambungan SFTP terputus. Pilih Sambung dalam Sambungan SFTP untuk menyambung semula.";
 "sftp.error.invalidName" = "Nama fail tidak selamat untuk digunakan di lokasi SFTP jauh.";
-"sftp.error.collision" = "Fail jauh sudah wujud. Fail tidak ditulis ganti.";
+"sftp.error.permissionDenied" = "Pelayan SFTP menolak akses. Anda tidak mempunyai keizinan yang diperlukan pada pelayan.";
+"sftp.error.refused" = "Pelayan SFTP menolak operasi tanpa memberikan sebab.";
+"sftp.error.serverNoSpace" = "Ruang kosong pada pelayan SFTP tidak mencukupi.";
+"sftp.error.quotaExceeded" = "Kuota storan anda pada pelayan SFTP telah habis digunakan.";
+"sftp.error.operationUnsupported" = "Pelayan SFTP tidak menyokong operasi ini.";
+"sftp.error.collision" = "Item dengan nama ini sudah wujud pada pelayan. Item itu tidak ditulis ganti.";
 "sftp.error.regularFileOnly" = "Pemindahan SFTP hanya menyokong fail biasa.";
 "sftp.error.incompleteUpload" = "Muat naik SFTP tidak selesai. Fail jauh yang tidak lengkap atau telah dialihkan mungkin masih ada. Semak folder jauh.";
 "sftp.error.hostKeyUnavailable" = "Kunci pelayan SFTP tidak dapat disahkan dengan selamat semasa menyambung.";

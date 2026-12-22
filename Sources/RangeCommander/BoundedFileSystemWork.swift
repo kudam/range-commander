@@ -20,6 +20,8 @@ final class BoundedFileSystemWork: @unchecked Sendable {
     static let observers = BoundedFileSystemWork(limit: 2)
     // One slot: a root probe stuck on a dead volume must not pile up further scans.
     static let mirrorRecovery = BoundedFileSystemWork(limit: 1)
+    // More slots: a target stuck on a dead volume must not hide the originals on other volumes.
+    static let replacedOriginals = BoundedFileSystemWork(limit: 4)
 
     private let lock = NSLock()
     private let limit: Int

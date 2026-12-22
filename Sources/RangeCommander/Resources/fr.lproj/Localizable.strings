@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Placer les éléments retirés dans la Corbeille";
 "folderMirror.quarantineChanged" = "Ce n’est plus le dossier contenant les éléments retirés du miroir ; rien n’a donc été placé dans la Corbeille : %@";
 "folderMirror.undoUnavailable" = "Le miroir ne peut pas être annulé, car ses éléments retirés ne sont plus dans leur dossier (par exemple, ils ont été placés dans la Corbeille). Rien n’a été modifié : %@";
+"replacedOriginals.title" = "Des éléments d’origine n’ont pas été placés dans la Corbeille";
+"replacedOriginals.message" = "Une copie ou un déplacement avec « Remplacer » ne s’est pas terminé. Les éléments d’origine se trouvent aux emplacements indiqués ci-dessous, généralement dans des dossiers masqués du dossier de destination. Rien n’est restauré ni supprimé automatiquement.";
+"replacedOriginals.forget" = "Ne plus afficher";
+"replacedOriginals.forgetExplanation" = "« Ne plus afficher » supprime uniquement cet avis. Les éléments restent où ils sont.";
+"replacedOriginals.recordFailed" = "%@ n’a pas été remplacé, car l’enregistrement nécessaire à sa récupération n’a pas pu être sauvegardé : %@";
 "folderCopy.actionHint" = "Copie uniquement les fichiers manquants explicitement sélectionnés. Rien n’est écrasé ni supprimé.";
 "folderCopy.chooseDirection" = "Choisissez le sens de la copie";
 "folderCopy.leftToRight" = "De gauche à droite";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Téléchargement via SFTP…";
 "sftp.error.notConnected" = "SFTP est déconnecté. Choisissez Se connecter dans les connexions SFTP pour vous reconnecter.";
 "sftp.error.invalidName" = "Le nom de fichier n’est pas sûr pour une utilisation distante en SFTP.";
-"sftp.error.collision" = "Le fichier distant existe déjà. Il n’a pas été écrasé.";
+"sftp.error.permissionDenied" = "Le serveur SFTP a refusé l’accès. Vous ne disposez pas des autorisations nécessaires sur le serveur.";
+"sftp.error.refused" = "Le serveur SFTP a refusé l’opération sans en indiquer la raison.";
+"sftp.error.serverNoSpace" = "L’espace libre sur le serveur SFTP est insuffisant.";
+"sftp.error.quotaExceeded" = "Votre quota de stockage sur le serveur SFTP est épuisé.";
+"sftp.error.operationUnsupported" = "Le serveur SFTP ne prend pas en charge cette opération.";
+"sftp.error.collision" = "Un élément portant ce nom existe déjà sur le serveur. Il n’a pas été écrasé.";
 "sftp.error.regularFileOnly" = "Les transferts SFTP ne prennent en charge que les fichiers standard.";
 "sftp.error.incompleteUpload" = "L’envoi SFTP ne s’est pas terminé. Un fichier distant partiel ou déplacé peut subsister ; examinez le dossier distant.";
 "sftp.error.hostKeyUnavailable" = "La clé du serveur SFTP n’a pas pu être vérifiée de façon sûre pendant la connexion.";

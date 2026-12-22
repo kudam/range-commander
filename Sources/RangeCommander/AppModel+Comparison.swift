@@ -13,7 +13,12 @@ extension AppModel {
 
     /// Offers the first recoverable mirror record without probing its roots on the main actor.
     func refreshMirrorRecovery() {
+        isCheckingMirrorRecovery = true
         Task { @MainActor [weak self] in
+            defer {
+                self?.isCheckingMirrorRecovery = false
+                self?.offerReplacedOriginals()
+            }
             do {
                 let journals = try await FolderMirrorJournalStore.scanRecoverable()
                 guard self?.isQuitting != true else { return }

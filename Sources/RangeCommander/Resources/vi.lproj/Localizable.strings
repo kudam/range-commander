@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Đưa các mục bị loại vào Thùng rác";
 "folderMirror.quarantineChanged" = "Đây không còn là thư mục chứa các mục bị loại khi đồng bộ đối chiếu nên không có mục nào được đưa vào Thùng rác: %@";
 "folderMirror.undoUnavailable" = "Không thể hoàn tác đồng bộ đối chiếu vì các mục bị loại không còn trong thư mục lưu giữ (ví dụ: đã được đưa vào Thùng rác). Không có gì thay đổi: %@";
+"replacedOriginals.title" = "Các mục gốc chưa được đưa vào Thùng rác";
+"replacedOriginals.message" = "Một thao tác sao chép hoặc di chuyển với tùy chọn “Thay thế” chưa hoàn tất. Các mục gốc nằm ở những vị trí hiển thị bên dưới, thường là trong các thư mục ẩn bên trong thư mục đích. Không có gì được tự động khôi phục hoặc xóa.";
+"replacedOriginals.forget" = "Không hiển thị lại";
+"replacedOriginals.forgetExplanation" = "“Không hiển thị lại” chỉ xóa thông báo này. Các mục vẫn ở nguyên vị trí.";
+"replacedOriginals.recordFailed" = "%@ không được thay thế vì không thể lưu bản ghi cần thiết để khôi phục mục này: %@";
 "folderCopy.actionHint" = "Chỉ sao chép các tệp còn thiếu mà bạn chọn cụ thể. Không ghi đè hay xóa mục nào.";
 "folderCopy.chooseDirection" = "Chọn chiều sao chép";
 "folderCopy.leftToRight" = "Từ trái sang phải";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Đang tải về qua SFTP…";
 "sftp.error.notConnected" = "Đã ngắt kết nối SFTP. Chọn Kết nối trong Kết nối SFTP để kết nối lại.";
 "sftp.error.invalidName" = "Tên tệp không an toàn để dùng trên máy chủ SFTP.";
-"sftp.error.collision" = "Tệp từ xa đã tồn tại và không bị ghi đè.";
+"sftp.error.permissionDenied" = "Máy chủ SFTP đã từ chối quyền truy cập. Bạn không có các quyền cần thiết trên máy chủ.";
+"sftp.error.refused" = "Máy chủ SFTP đã từ chối thao tác mà không nêu lý do.";
+"sftp.error.serverNoSpace" = "Không có đủ dung lượng trống trên máy chủ SFTP.";
+"sftp.error.quotaExceeded" = "Bạn đã dùng hết hạn mức lưu trữ trên máy chủ SFTP.";
+"sftp.error.operationUnsupported" = "Máy chủ SFTP không hỗ trợ thao tác này.";
+"sftp.error.collision" = "Trên máy chủ đã có một mục có tên này. Mục đó không bị ghi đè.";
 "sftp.error.regularFileOnly" = "SFTP chỉ hỗ trợ truyền tệp thông thường.";
 "sftp.error.incompleteUpload" = "Chưa tải lên xong qua SFTP. Có thể vẫn còn tệp tải dở hoặc đã di chuyển trên máy chủ. Hãy kiểm tra thư mục từ xa.";
 "sftp.error.hostKeyUnavailable" = "Không thể xác minh khóa máy chủ SFTP một cách an toàn khi kết nối.";

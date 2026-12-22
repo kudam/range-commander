@@ -1,0 +1,17 @@
+Upstream: 0a17ea04dcc2b10b6817ae19d690e15f66c83624
+Subject: packet: fix memleak on receiving multiple `exit-signal` packets
+Reference: GHSA-53q9-wmqr-fh7c
+Release previous exit signals.
+Free only after successful allocation or on clear, preserving the old value on error.
+
+--- a/src/packet.c
++++ b/src/packet.c
+@@ -1200,6 +1200,8 @@
+                                     memcpy(signal_name, data + offset, namelen);
+                                     signal_name[namelen] = '\0';
+                                 }
++                                if(channelp->exit_signal)
++                                    LIBSSH2_FREE(session, channelp->exit_signal);
+                                 channelp->exit_signal = signal_name;
+                             }
+                         }

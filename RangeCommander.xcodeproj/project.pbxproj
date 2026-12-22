@@ -97,11 +97,16 @@
 		B10000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar */; };
 		B10000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z */; };
 		B10000000000000000000004 /* Fixtures/FTP in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* Fixtures/FTP */; };
+		D12810000000000000000004 /* Fixtures/SFTP in Resources */ = {isa = PBXBuildFile; fileRef = D22810000000000000000004 /* Fixtures/SFTP */; };
 		B17000000000000000000001 /* FolderCopyTransaction.swift in Sources */ = {isa = PBXBuildFile; fileRef = B17000000000000000000002 /* FolderCopyTransaction.swift */; };
+		C2860000000000000100001A /* ReplacedOriginals.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2860000000000000200001A /* ReplacedOriginals.swift */; };
+		C2860000000000000100001B /* ReplacedOriginalsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2860000000000000200001B /* ReplacedOriginalsSheet.swift */; };
 		B39049DC7DE156B3B9340544 /* NewFileSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1D587B62F6563E910630C4 /* NewFileSheet.swift */; };
 		BE145E9DD5535008ACAF02CC /* AppModel+Transfers.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4EFB32C677F5BF89CA7D031 /* AppModel+Transfers.swift */; };
 		C10000000000000000000008 /* SFTPConnectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000001 /* SFTPConnectionService.swift */; };
 		C10000000000000000000009 /* SFTPConnectionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000002 /* SFTPConnectionServiceTests.swift */; };
+		C10000000000000000000283 /* SFTPMalformedPacketTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000283 /* SFTPMalformedPacketTests.swift */; };
+		D12810000000000000000283 /* SFTPRefusalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D22810000000000000000283 /* SFTPRefusalTests.swift */; };
 		C1000000000000000000000B /* SFTPConnectionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000004 /* SFTPConnectionManager.swift */; };
 		C51C09A1813B5154AE4C49E8 /* AppModel+Presentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F6604E601F65E9DB13E2951 /* AppModel+Presentation.swift */; };
 		C1630000000000000100001A /* QuitProtection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1630000000000000200001A /* QuitProtection.swift */; };
@@ -186,6 +191,9 @@
 		C1700000000000000100001E /* FileOperationEngine+Move.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1700000000000000200001E /* FileOperationEngine+Move.swift */; };
 		C1710000000000000100001E /* FileOperationEngine+VolumeMove.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1710000000000000200001E /* FileOperationEngine+VolumeMove.swift */; };
 		C1700000000000000100001F /* MoveConflictTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1700000000000000200001F /* MoveConflictTests.swift */; };
+		C2860000000000000100001C /* ReplacedOriginalsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2860000000000000200001C /* ReplacedOriginalsTests.swift */; };
+		C27800000000000001000001 /* LargeSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27800000000000002000001 /* LargeSelectionTests.swift */; };
+		C27900000000000001000001 /* LargeArchiveSelectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27900000000000002000001 /* LargeArchiveSelectionTests.swift */; };
 		C1710000000000000100001F /* VolumeMoveTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1710000000000000200001F /* VolumeMoveTests.swift */; };
 		C1690000000000000100001D /* CloneCopyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1690000000000000200001D /* CloneCopyTests.swift */; };
 		C1660000000000000100001C /* PermanentDeletionLinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1660000000000000200001C /* PermanentDeletionLinkTests.swift */; };
@@ -300,13 +308,18 @@
 		A200000000000000000000E2 /* FileChecksumSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileChecksumSheet.swift; sourceTree = "<group>"; };
 		A2E74CF83FBA5E3D9FF64733 /* PanelModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelModel.swift; sourceTree = "<group>"; };
 		B17000000000000000000002 /* FolderCopyTransaction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderCopyTransaction.swift; sourceTree = "<group>"; };
+		C2860000000000000200001A /* ReplacedOriginals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplacedOriginals.swift; sourceTree = "<group>"; };
+		C2860000000000000200001B /* ReplacedOriginalsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplacedOriginalsSheet.swift; sourceTree = "<group>"; };
 		B20000000000000000000001 /* Fixtures/libarchive-rar4.rar */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/libarchive-rar4.rar"; sourceTree = "<group>"; };
 		B20000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/libarchive-rar5-stored.rar"; sourceTree = "<group>"; };
 		B20000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Fixtures/libarchive-7zip-copy.7z"; sourceTree = "<group>"; };
 		B20000000000000000000004 /* Fixtures/FTP */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures/FTP; sourceTree = "<group>"; };
+		D22810000000000000000004 /* Fixtures/SFTP */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Fixtures/SFTP; sourceTree = "<group>"; };
 		B6498EFE4980587987135C54 /* PanelTabStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelTabStrip.swift; sourceTree = "<group>"; };
 		C20000000000000000000001 /* SFTPConnectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFTPConnectionService.swift; sourceTree = "<group>"; };
 		C20000000000000000000002 /* SFTPConnectionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFTPConnectionServiceTests.swift; sourceTree = "<group>"; };
+		C20000000000000000000283 /* SFTPMalformedPacketTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFTPMalformedPacketTests.swift; sourceTree = "<group>"; };
+		D22810000000000000000283 /* SFTPRefusalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFTPRefusalTests.swift; sourceTree = "<group>"; };
 		C20000000000000000000004 /* SFTPConnectionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SFTPConnectionManager.swift; sourceTree = "<group>"; };
 		C4EFB32C677F5BF89CA7D031 /* AppModel+Transfers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Transfers.swift"; sourceTree = "<group>"; };
 		C6E6217D9991502DB3D8F87D /* SMBConnectionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SMBConnectionSheet.swift; sourceTree = "<group>"; };
@@ -377,6 +390,9 @@
 		C1700000000000000200001E /* FileOperationEngine+Move.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FileOperationEngine+Move.swift"; sourceTree = "<group>"; };
 		C1710000000000000200001E /* FileOperationEngine+VolumeMove.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FileOperationEngine+VolumeMove.swift"; sourceTree = "<group>"; };
 		C1700000000000000200001F /* MoveConflictTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveConflictTests.swift; sourceTree = "<group>"; };
+		C2860000000000000200001C /* ReplacedOriginalsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplacedOriginalsTests.swift; sourceTree = "<group>"; };
+		C27800000000000002000001 /* LargeSelectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeSelectionTests.swift; sourceTree = "<group>"; };
+		C27900000000000002000001 /* LargeArchiveSelectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LargeArchiveSelectionTests.swift; sourceTree = "<group>"; };
 		C1710000000000000200001F /* VolumeMoveTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeMoveTests.swift; sourceTree = "<group>"; };
 		C1690000000000000200001D /* CloneCopyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloneCopyTests.swift; sourceTree = "<group>"; };
 		C1660000000000000200001C /* PermanentDeletionLinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermanentDeletionLinkTests.swift; sourceTree = "<group>"; };
@@ -671,6 +687,8 @@
 				A20000000000000000000023 /* FolderComparisonService.swift */,
 				A20000000000000000000024 /* FolderCopyService.swift */,
 				B17000000000000000000002 /* FolderCopyTransaction.swift */,
+				C2860000000000000200001A /* ReplacedOriginals.swift */,
+				C2860000000000000200001B /* ReplacedOriginalsSheet.swift */,
 				F70000000000000000000002 /* FolderSizeService.swift */,
 				A20000000000000000000025 /* FileContentComparisonService.swift */,
 				A20000000000000000000033 /* FileContentComparisonSheet.swift */,
@@ -727,6 +745,7 @@
 				B20000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar */,
 				B20000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z */,
 				B20000000000000000000004 /* Fixtures/FTP */,
+				D22810000000000000000004 /* Fixtures/SFTP */,
 				A20000000000000000000008 /* RangeCommanderTests.swift */,
 				C1160000000000000200001E /* CopyOwnershipTests.swift */,
 				C1160000000000000200001D /* CopyFailureTests.swift */,
@@ -738,6 +757,9 @@
 				C1680000000000000200001C /* OperationErrorTests.swift */,
 				C1690000000000000200001D /* CloneCopyTests.swift */,
 				C1700000000000000200001F /* MoveConflictTests.swift */,
+				C2860000000000000200001C /* ReplacedOriginalsTests.swift */,
+				C27800000000000002000001 /* LargeSelectionTests.swift */,
+				C27900000000000002000001 /* LargeArchiveSelectionTests.swift */,
 				C1710000000000000200001F /* VolumeMoveTests.swift */,
 				C1660000000000000200001C /* PermanentDeletionLinkTests.swift */,
 				C1650000000000000200001B /* FileQuarantineTests.swift */,
@@ -783,6 +805,8 @@
 				A20000000000000000000027 /* ZIPBrowserTests.swift */,
 				A2000000000000000000002E /* TARBrowserTests.swift */,
 				C20000000000000000000002 /* SFTPConnectionServiceTests.swift */,
+				C20000000000000000000283 /* SFTPMalformedPacketTests.swift */,
+				D22810000000000000000283 /* SFTPRefusalTests.swift */,
 				5A0000000000000000000008 /* AppUpdaterTests.swift */,
 			);
 			path = RangeCommanderTests;
@@ -960,6 +984,7 @@
 				B10000000000000000000002 /* Fixtures/libarchive-rar5-stored.rar in Resources */,
 				B10000000000000000000003 /* Fixtures/libarchive-7zip-copy.7z in Resources */,
 				B10000000000000000000004 /* Fixtures/FTP in Resources */,
+				D12810000000000000000004 /* Fixtures/SFTP in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1028,6 +1053,8 @@
 				A1000000000000000000001E /* FolderComparisonService.swift in Sources */,
 				A1000000000000000000001F /* FolderCopyService.swift in Sources */,
 				B17000000000000000000001 /* FolderCopyTransaction.swift in Sources */,
+				C2860000000000000100001A /* ReplacedOriginals.swift in Sources */,
+				C2860000000000000100001B /* ReplacedOriginalsSheet.swift in Sources */,
 				F70000000000000000000001 /* FolderSizeService.swift in Sources */,
 				A10000000000000000000020 /* FileContentComparisonService.swift in Sources */,
 				A10000000000000000000033 /* FileContentComparisonSheet.swift in Sources */,
@@ -1086,6 +1113,9 @@
 				C1680000000000000100001C /* OperationErrorTests.swift in Sources */,
 				C1690000000000000100001D /* CloneCopyTests.swift in Sources */,
 				C1700000000000000100001F /* MoveConflictTests.swift in Sources */,
+				C2860000000000000100001C /* ReplacedOriginalsTests.swift in Sources */,
+				C27800000000000001000001 /* LargeSelectionTests.swift in Sources */,
+				C27900000000000001000001 /* LargeArchiveSelectionTests.swift in Sources */,
 				C1710000000000000100001F /* VolumeMoveTests.swift in Sources */,
 				C1660000000000000100001C /* PermanentDeletionLinkTests.swift in Sources */,
 				C1650000000000000100001B /* FileQuarantineTests.swift in Sources */,
@@ -1133,6 +1163,8 @@
 				F1D94E7239AB4F3D00BD5239 /* FunctionKeyBarStyleTests.swift in Sources */,
 				A1000000000000000000002E /* TARBrowserTests.swift in Sources */,
 				C10000000000000000000009 /* SFTPConnectionServiceTests.swift in Sources */,
+				C10000000000000000000283 /* SFTPMalformedPacketTests.swift in Sources */,
+				D12810000000000000000283 /* SFTPRefusalTests.swift in Sources */,
 				5A0000000000000000000009 /* AppUpdaterTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1489,7 +1521,7 @@
 			repositoryURL = "https://github.com/migueldeicaza/SwiftTerm.git";
 			requirement = {
 				kind = exactVersion;
-				version = 1.15.0;
+				version = 1.21.0;
 			};
 		};
 		F50000000000000000000001 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {

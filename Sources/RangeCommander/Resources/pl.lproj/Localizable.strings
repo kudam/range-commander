@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Przenieś usunięte elementy do Kosza";
 "folderMirror.quarantineChanged" = "To nie jest już folder z usuniętymi elementami kopii lustrzanej, więc nic nie zostało przeniesione do Kosza: %@";
 "folderMirror.undoUnavailable" = "Nie można cofnąć kopii lustrzanej, ponieważ jej usunięte elementy nie znajdują się już w swoim folderze (na przykład zostały przeniesione do Kosza). Nic nie zostało zmienione: %@";
+"replacedOriginals.title" = "Oryginalne rzeczy nie trafiły do Kosza";
+"replacedOriginals.message" = "Kopiowanie lub przenoszenie z opcją „Zastąp” nie zostało ukończone. Oryginalne rzeczy znajdują się w miejscach pokazanych poniżej, zwykle w ukrytych folderach w folderze docelowym. Nic nie jest automatycznie przywracane ani usuwane.";
+"replacedOriginals.forget" = "Nie pokazuj ponownie";
+"replacedOriginals.forgetExplanation" = "„Nie pokazuj ponownie” usuwa tylko to powiadomienie. Rzeczy pozostają na swoim miejscu.";
+"replacedOriginals.recordFailed" = "Nie zastąpiono %@, ponieważ nie udało się zachować zapisu potrzebnego do odzyskania: %@";
 "folderCopy.actionHint" = "Kopiuje tylko wyraźnie zaznaczone brakujące pliki. Nic nie jest nadpisywane ani usuwane.";
 "folderCopy.chooseDirection" = "Wybierz kierunek kopiowania";
 "folderCopy.leftToRight" = "Z lewej na prawą";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Pobieranie przez SFTP…";
 "sftp.error.notConnected" = "SFTP jest rozłączony. Aby połączyć się ponownie, wybierz Połącz w oknie Połączenia SFTP.";
 "sftp.error.invalidName" = "Nazwa pliku nie jest bezpieczna do zdalnego użycia przez SFTP.";
-"sftp.error.collision" = "Plik zdalny już istnieje. Nie został nadpisany.";
+"sftp.error.permissionDenied" = "Serwer SFTP odmówił dostępu. Nie masz wymaganych uprawnień na serwerze.";
+"sftp.error.refused" = "Serwer SFTP odrzucił operację bez podania przyczyny.";
+"sftp.error.serverNoSpace" = "Na serwerze SFTP jest za mało wolnego miejsca.";
+"sftp.error.quotaExceeded" = "Limit miejsca przydzielonego Ci na serwerze SFTP został wyczerpany.";
+"sftp.error.operationUnsupported" = "Serwer SFTP nie obsługuje tej operacji.";
+"sftp.error.collision" = "Na serwerze istnieje już element o tej nazwie. Nie został nadpisany.";
 "sftp.error.regularFileOnly" = "Transfery SFTP obsługują tylko zwykłe pliki.";
 "sftp.error.incompleteUpload" = "Wysyłanie przez SFTP nie zostało dokończone. Może pozostać częściowy lub przeniesiony plik zdalny; sprawdź folder zdalny.";
 "sftp.error.hostKeyUnavailable" = "Podczas łączenia nie można było bezpiecznie zweryfikować klucza serwera SFTP.";

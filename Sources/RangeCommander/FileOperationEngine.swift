@@ -45,8 +45,11 @@ typealias FileOperationFault = @Sendable (String, URL, URL) throws -> Void
 
 /// System calls that tests replace. The defaults are the real ones.
 struct FileOperationCalls: Sendable {
-    /// Where mirror journals are kept; nil means the app's own store. Tests use their own folder.
+    /// Where mirror journals and records of replaced originals are kept; nil means the app's own
+    /// store. Tests use their own folder.
     var mirrorJournalDirectory: URL? = nil
+    /// The record of the running batch. Only `copy` and `move` set it, so Undo has none.
+    var replacedOriginals: ReplacedOriginalsRecord? = nil
     /// Returns zero or errno.
     var swap: @Sendable (URL, URL) -> Int32 = { FileOperationEngine.swap($0, $1) }
     /// Renames a path in one open folder to a name in another one, and never replaces anything.
@@ -76,6 +79,15 @@ struct FileOperationCalls: Sendable {
     /// Returns zero or errno.
     var flush: @Sendable (Int32, Bool) -> Int32 = {
         ($1 ? fcntl($0, F_FULLFSYNC) : fsync($0)) == -1 ? errno : 0
+    }
+    /// Called for every source that `validateIdentityBoundPaths` checks. Only tests set it, to count them.
+    var sourceChecked: (@Sendable (URL) -> Void)? = nil
+
+    /// The calls of one batch that can replace items in `target`.
+    func recordingOriginals(in target: URL) -> Self {
+        var calls = self
+        calls.replacedOriginals = ReplacedOriginalsRecord(target: target, directory: mirrorJournalDirectory)
+        return calls
     }
 }
 
@@ -997,7 +1009,8 @@ enum FileOperationEngine {
         _ sources: [URL],
         to targetDirectory: URL,
         expectedTargetIdentity: FileObjectIdentity?,
-        expectedSourceIdentities: [FileObjectIdentity]?
+        expectedSourceIdentities: [FileObjectIdentity]?,
+        sourceChecked: ((URL) -> Void)? = nil
     ) throws {
         let targetDirectory = FileDropPlanner.physicalSystemAliasURL(targetDirectory)
         let sources = sources.map(FileDropPlanner.physicalSystemAliasURL)
@@ -1011,6 +1024,7 @@ enum FileOperationEngine {
             throw FileManagerError.itemChangedSinceOperation(sources.first ?? targetDirectory)
         }
         for (index, source) in sources.enumerated() {
+            sourceChecked?(source)
             let changed = FileManagerError.itemChangedSinceOperation(source)
             try requireNoSymlinkPathComponents(source, orThrow: changed)
             let identity = try FileObjectIdentity.capture(at: source, orThrow: changed)
@@ -1359,6 +1373,8 @@ enum FileOperationEngine {
     ) async throws -> FileOperationReceipt {
         let sources = sourceURLs.map(FileDropPlanner.physicalSystemAliasURL)
         let targetDirectory = FileDropPlanner.physicalSystemAliasURL(targetURL)
+        let calls = calls.recordingOriginals(in: targetDirectory)
+        defer { calls.replacedOriginals?.finish() }
         let fileManager = FileManager.default
         let isIdentityBound = expectedTargetIdentity != nil || expectedSourceIdentities != nil
         if isIdentityBound {
@@ -1366,7 +1382,20 @@ enum FileOperationEngine {
                 sources,
                 to: targetDirectory,
                 expectedTargetIdentity: expectedTargetIdentity,
-                expectedSourceIdentities: expectedSourceIdentities
+                expectedSourceIdentities: expectedSourceIdentities,
+                sourceChecked: calls.sourceChecked
+            )
+        }
+        /// The target folder and one source. All sources were checked above; checking the remaining
+        /// ones again for every item would cost the square of their number (#278).
+        func requireUnchangedPaths(_ index: Int) throws {
+            guard isIdentityBound else { return }
+            try validateIdentityBoundPaths(
+                [sources[index]],
+                to: targetDirectory,
+                expectedTargetIdentity: expectedTargetIdentity,
+                expectedSourceIdentities: expectedSourceIdentities.map { [$0[index]] },
+                sourceChecked: calls.sourceChecked
             )
         }
         try requireDirectory(targetDirectory, fileManager: fileManager)
@@ -1447,16 +1476,7 @@ enum FileOperationEngine {
                 if batch.hasVolumeMove {
                     try requireTargetPathUnchanged()
                 }
-                let remainingSources = Array(sources[index...])
-                let remainingIdentities = expectedSourceIdentities.map { Array($0[index...]) }
-                if expectedTargetIdentity != nil || expectedSourceIdentities != nil {
-                    try validateIdentityBoundPaths(
-                        remainingSources,
-                        to: targetDirectory,
-                        expectedTargetIdentity: expectedTargetIdentity,
-                        expectedSourceIdentities: remainingIdentities
-                    )
-                }
+                try requireUnchangedPaths(index)
                 try targetIdentity?.require(at: targetDirectory, orThrow: targetChanged)
                 try sourceIdentities?[index].require(
                     at: sourceURL, orThrow: FileManagerError.itemChangedSinceOperation(sourceURL))
@@ -1467,7 +1487,6 @@ enum FileOperationEngine {
                     sourceIdentity moveSourceIdentity: FileObjectIdentity?,
                     sourceParentIdentity moveSourceParentIdentity: FileObjectIdentity?,
                     destination: URL,
-                    remainingSources: [URL],
                     mustBeAbsent: Bool,
                     batch: inout MoveBatch
                 ) throws -> (source: VerifiedTree, targetFolder: FileExchange.Directory, targetVolume: VerifiedTree.Volume) {
@@ -1477,17 +1496,14 @@ enum FileOperationEngine {
                     let sourceParentURL = source.deletingLastPathComponent()
                     try requireParentPath(sourceParentURL, matches: moveSourceParentIdentity)
                     if isIdentityBound {
-                        try validateIdentityBoundPaths(
-                            remainingSources, to: targetDirectory,
-                            expectedTargetIdentity: expectedTargetIdentity,
-                            expectedSourceIdentities: remainingIdentities)
+                        try requireUnchangedPaths(index)
                         try validateIdentityBoundDestination(
                             destination, in: targetDirectory,
                             expectedTargetIdentity: expectedTargetIdentity, mustBeAbsent: mustBeAbsent)
                     }
                     if !batch.hasCheckedSeparate {
                         let currentDevice = moveSourceIdentity.device
-                        let sameDeviceSources = remainingSources.filter { candidate in
+                        let sameDeviceSources = sources[index...].filter { candidate in
                             var info = stat()
                             return candidate.path.withCString { lstat($0, &info) == 0 } && info.st_dev == currentDevice
                         }
@@ -1555,12 +1571,7 @@ enum FileOperationEngine {
                     func checkPaths() throws {
                         try targetIdentity?.require(at: targetDirectory, orThrow: targetChanged)
                         guard expectedTargetIdentity != nil || expectedSourceIdentities != nil else { return }
-                        try validateIdentityBoundPaths(
-                            remainingSources,
-                            to: targetDirectory,
-                            expectedTargetIdentity: expectedTargetIdentity,
-                            expectedSourceIdentities: remainingIdentities
-                        )
+                        try requireUnchangedPaths(index)
                         try validateIdentityBoundDestination(
                             destination,
                             in: targetDirectory,
@@ -1589,7 +1600,6 @@ enum FileOperationEngine {
                                 sourceIdentity: sourceIdentity,
                                 sourceParentIdentity: item.folders?.source,
                                 destination: item.destination,
-                                remainingSources: remainingSources,
                                 mustBeAbsent: true,
                                 batch: &batch)
                             let destName = FileExchange.name(ofPath: item.destination.path)
@@ -1611,7 +1621,6 @@ enum FileOperationEngine {
                                 sourceIdentity: sourceIdentity,
                                 sourceParentIdentity: item.folders?.source,
                                 destination: item.destination,
-                                remainingSources: remainingSources,
                                 mustBeAbsent: false,
                                 batch: &batch)
                             let replaced = try replaceWithCopy(
@@ -1672,12 +1681,7 @@ enum FileOperationEngine {
                 }
 
                 if expectedTargetIdentity != nil || expectedSourceIdentities != nil {
-                    try validateIdentityBoundPaths(
-                        remainingSources,
-                        to: targetDirectory,
-                        expectedTargetIdentity: expectedTargetIdentity,
-                        expectedSourceIdentities: remainingIdentities
-                    )
+                    try requireUnchangedPaths(index)
                     try validateIdentityBoundDestination(
                         destination,
                         in: targetDirectory,
@@ -1704,7 +1708,6 @@ enum FileOperationEngine {
                         sourceIdentity: moveSourceIdentity,
                         sourceParentIdentity: moveSourceParentIdentity,
                         destination: destination,
-                        remainingSources: remainingSources,
                         mustBeAbsent: true,
                         batch: &batch)
                     let destName = FileExchange.name(ofPath: destination.path)

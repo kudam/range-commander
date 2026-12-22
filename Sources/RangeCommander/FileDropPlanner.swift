@@ -308,12 +308,14 @@ enum FileDropPlanner {
             guard paths.insert(url.path).inserted else { return .overlapping(name) }
         }
         let targetPath = targetDirectory.path
+        // Looking for the item inside each folder would cost the square of their number (#278).
+        let overlaps = urls.map(\.path).containsPathBelowAnother()
         for (url, identity) in zip(urls, identities) {
             if targetPath == url.path
                 || (!allowSameParent && targetPath == url.deletingLastPathComponent().path) { return .notApplicable }
             guard identity.kind == mode_t(S_IFDIR) else { continue }
             if targetPath.isPath(below: url.path) { return .intoItself(url.lastPathComponent) }
-            if let inside = urls.first(where: { $0.path.isPath(below: url.path) }) {
+            if overlaps, let inside = urls.first(where: { $0.path.isPath(below: url.path) }) {
                 return .overlapping(inside.lastPathComponent)
             }
         }
@@ -421,6 +423,7 @@ enum ExternalFileDropPlanner {
             identities.append(identity)
         }
 
+        let overlaps = urls.map(\.path).containsPathBelowAnother()
         for firstIndex in urls.indices {
             let first = urls[firstIndex].path
             if targetDirectory.path == first
@@ -429,7 +432,7 @@ enum ExternalFileDropPlanner {
             }
             if identities[firstIndex].kind == mode_t(S_IFDIR),
                targetDirectory.path.isPath(below: first) { return nil }
-            guard identities[firstIndex].kind == mode_t(S_IFDIR) else { continue }
+            guard overlaps, identities[firstIndex].kind == mode_t(S_IFDIR) else { continue }
             for secondIndex in urls.indices where secondIndex != firstIndex {
                 if urls[secondIndex].path.isPath(below: first) { return nil }
             }

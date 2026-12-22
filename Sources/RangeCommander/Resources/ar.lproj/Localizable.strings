@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "نقل العناصر المُزالة إلى سلة المهملات";
 "folderMirror.quarantineChanged" = "لم يعد هذا هو المجلد الذي يحتوي على العناصر المُزالة من النسخ المتطابق، لذا لم يُنقل أي شيء إلى سلة المهملات: %@";
 "folderMirror.undoUnavailable" = "لا يمكن التراجع عن النسخ المتطابق لأن عناصره المُزالة لم تعد في مجلدها (على سبيل المثال، نُقلت إلى سلة المهملات). لم يتغير أي شيء: %@";
+"replacedOriginals.title" = "لم تصل العناصر الأصلية إلى سلة المهملات";
+"replacedOriginals.message" = "لم يكتمل نسخ أو نقل مع خيار «استبدال». العناصر الأصلية موجودة في الأماكن الموضحة أدناه، وعادةً ما تكون في مجلدات مخفية داخل المجلد الوجهة. لا تتم استعادة أي شيء أو حذفه تلقائيًا.";
+"replacedOriginals.forget" = "عدم الإظهار مرة أخرى";
+"replacedOriginals.forgetExplanation" = "يزيل خيار «عدم الإظهار مرة أخرى» هذا التنبيه فقط. وتبقى العناصر في مكانها.";
+"replacedOriginals.recordFailed" = "لم يتم استبدال %@ لأنه تعذّر حفظ السجل اللازم لاسترداده: %@";
 "folderCopy.actionHint" = "ينسخ فقط الملفات المفقودة المحددة صراحةً. لا تتم الكتابة فوق أي شيء ولا يُحذف أي شيء.";
 "folderCopy.chooseDirection" = "اختر اتجاه النسخ";
 "folderCopy.leftToRight" = "من اليسار إلى اليمين";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "جارٍ التنزيل عبر SFTP…";
 "sftp.error.notConnected" = "SFTP غير متصل. اختر «اتصال» في اتصالات SFTP لإعادة الاتصال.";
 "sftp.error.invalidName" = "اسم الملف غير آمن للاستخدام البعيد عبر SFTP.";
-"sftp.error.collision" = "الملف البعيد موجود بالفعل. لم تتم الكتابة فوقه.";
+"sftp.error.permissionDenied" = "رفض خادم SFTP الوصول. ليست لديك الأذونات المطلوبة على الخادم.";
+"sftp.error.refused" = "رفض خادم SFTP العملية دون ذكر السبب.";
+"sftp.error.serverNoSpace" = "لا توجد مساحة خالية كافية على خادم SFTP.";
+"sftp.error.quotaExceeded" = "استنفدت حصة التخزين المخصصة لك على خادم SFTP.";
+"sftp.error.operationUnsupported" = "لا يدعم خادم SFTP هذه العملية.";
+"sftp.error.collision" = "يوجد عنصر بهذا الاسم على الخادم بالفعل. لم تتم الكتابة فوقه.";
 "sftp.error.regularFileOnly" = "تدعم عمليات النقل عبر SFTP الملفات العادية فقط.";
 "sftp.error.incompleteUpload" = "لم يكتمل الرفع عبر SFTP. قد يبقى ملف بعيد جزئي أو منقول؛ افحص المجلد البعيد.";
 "sftp.error.hostKeyUnavailable" = "تعذّر التحقق بأمان من مفتاح خادم SFTP أثناء الاتصال.";

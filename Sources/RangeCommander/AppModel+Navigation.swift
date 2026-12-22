@@ -54,6 +54,7 @@ extension AppModel {
         else { rightTabs.append(tab); rightActiveTabID = tab.id }
         observeTabSession(tab)
         activePanel = panelID
+        tab.requestTableFocus()
         persistPanelSession()
     }
 
@@ -130,6 +131,7 @@ extension AppModel {
         } else if tab.isRemoteReadOnly {
             tab.detachRemote()
         }
+        if !active.isQuickSearchPresented { active.requestTableFocus(yieldingToOtherInput: true) }
         persistPanelSession()
         return true
     }

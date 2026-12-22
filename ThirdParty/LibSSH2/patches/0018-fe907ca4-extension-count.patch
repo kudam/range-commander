@@ -1,0 +1,17 @@
+Upstream: fe907ca47a8a00ae4698a70f08eb0bda2e5a0aba
+Subject: kex.c, packet.c: Validate DH prime range, validate server extensions count (#1825)
+Bound extension processing.
+Only packet.c. DH changes excluded.
+
+--- a/src/packet.c
++++ b/src/packet.c
+@@ -867,7 +867,8 @@
+                 buf.len = datalen;
+                 buf.dataptr += 1; /* advance past type */
+ 
+-                if(_libssh2_get_u32(&buf, &nr_extensions) != 0) {
++                if(_libssh2_get_u32(&buf, &nr_extensions) != 0 ||
++                   nr_extensions >= 1024) {
+                     rc = _libssh2_error(session, LIBSSH2_ERROR_PROTO,
+                                         "Invalid extension info received");
+                 }

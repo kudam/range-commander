@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Ilipat sa Basurahan ang mga inalis na item";
 "folderMirror.quarantineChanged" = "Hindi na ito ang folder ng mga item na inalis sa pag-mirror kaya walang inilipat sa Basurahan: %@";
 "folderMirror.undoUnavailable" = "Hindi maa-undo ang pag-mirror dahil wala na sa folder ang mga inalis na item (halimbawa, inilipat sa Basurahan). Walang binago: %@";
+"replacedOriginals.title" = "Hindi napunta sa Basurahan ang mga orihinal na item";
+"replacedOriginals.message" = "Hindi natapos ang isang pagkopya o paglipat na may “Palitan.” Nasa mga lugar na ipinapakita sa ibaba ang mga orihinal na item, kadalasan sa mga nakatagong folder sa loob ng destinasyong folder. Walang awtomatikong ibinabalik o binubura.";
+"replacedOriginals.forget" = "Huwag Nang Ipakita";
+"replacedOriginals.forgetExplanation" = "Ang abisong ito lang ang inaalis ng “Huwag Nang Ipakita.” Mananatili ang mga item sa kinaroroonan ng mga ito.";
+"replacedOriginals.recordFailed" = "Hindi pinalitan ang %@ dahil hindi mai-save ang talang kailangan para mabawi ito: %@";
 "folderCopy.actionHint" = "Mga kulang na file na tahasan mong pinili lang ang kokopyahin. Walang io-overwrite o ide-delete.";
 "folderCopy.chooseDirection" = "Piliin ang direksyon ng pagkopya";
 "folderCopy.leftToRight" = "Kaliwa pakanan";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Nagda-download sa SFTP…";
 "sftp.error.notConnected" = "Nadiskonekta ang SFTP. Piliin ang Kumonekta sa Mga Koneksyon sa SFTP para kumonektang muli.";
 "sftp.error.invalidName" = "Hindi ligtas gamitin ang pangalan ng file sa remote na SFTP.";
-"sftp.error.collision" = "May remote na file na. Hindi ito na-overwrite.";
+"sftp.error.permissionDenied" = "Tinanggihan ng SFTP server ang pag-access. Wala kang mga kinakailangang pahintulot sa server.";
+"sftp.error.refused" = "Tinanggihan ng SFTP server ang operasyon nang walang ibinigay na dahilan.";
+"sftp.error.serverNoSpace" = "Kulang ang libreng espasyo sa SFTP server.";
+"sftp.error.quotaExceeded" = "Naubos mo na ang nakalaang espasyo mo sa SFTP server.";
+"sftp.error.operationUnsupported" = "Hindi sinusuportahan ng SFTP server ang operasyong ito.";
+"sftp.error.collision" = "May item na sa server na may ganitong pangalan. Hindi ito na-overwrite.";
 "sftp.error.regularFileOnly" = "Mga karaniwang file lang ang maililipat sa SFTP.";
 "sftp.error.incompleteUpload" = "Hindi natapos ang pag-upload sa SFTP. Maaaring may natirang di-kumpleto o nailipat na remote na file. Suriin ang remote na folder.";
 "sftp.error.hostKeyUnavailable" = "Hindi ligtas na ma-verify ang key ng SFTP server habang kumokonekta.";

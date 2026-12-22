@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Pārvietot noņemtos vienumus uz atkritni";
 "folderMirror.quarantineChanged" = "Šī vairs nav mape ar spoguļošanā noņemtajiem vienumiem, tāpēc uz atkritni nekas netika pārvietots: %@";
 "folderMirror.undoUnavailable" = "Spoguļošanu nevar atsaukt, jo tās noņemtie vienumi vairs nav savā mapē (piemēram, tie tika pārvietoti uz atkritni). Nekas netika mainīts: %@";
+"replacedOriginals.title" = "Sākotnējie vienumi nenonāca atkritnē";
+"replacedOriginals.message" = "Kopēšana vai pārvietošana ar izvēli “Aizstāt” netika pabeigta. Sākotnējie vienumi ir tālāk norādītajās vietās, parasti paslēptās mapēs mērķa mapē. Nekas netiek automātiski atjaunots vai dzēsts.";
+"replacedOriginals.forget" = "Vairs nerādīt";
+"replacedOriginals.forgetExplanation" = "“Vairs nerādīt” noņem tikai šo paziņojumu. Vienumi paliek savās vietās.";
+"replacedOriginals.recordFailed" = "Vienums %@ netika aizstāts, jo neizdevās saglabāt tā atjaunošanai nepieciešamo ierakstu: %@";
 "folderCopy.actionHint" = "Kopē tikai skaidri atlasītos trūkstošos failus. Nekas netiek pārrakstīts vai dzēsts.";
 "folderCopy.chooseDirection" = "Izvēlieties kopēšanas virzienu";
 "folderCopy.leftToRight" = "No kreisās uz labo";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Lejupielādē, izmantojot SFTP…";
 "sftp.error.notConnected" = "SFTP savienojums ir pārtraukts. Lai atjaunotu savienojumu, sadaļā SFTP savienojumi izvēlieties Savienot.";
 "sftp.error.invalidName" = "Faila nosaukums nav drošs attālai lietošanai SFTP.";
-"sftp.error.collision" = "Attālais fails jau pastāv. Tas netika pārrakstīts.";
+"sftp.error.permissionDenied" = "SFTP serveris liedza piekļuvi. Jums serverī nav nepieciešamo atļauju.";
+"sftp.error.refused" = "SFTP serveris noraidīja darbību, nenorādot iemeslu.";
+"sftp.error.serverNoSpace" = "SFTP serverī nepietiek brīvas vietas.";
+"sftp.error.quotaExceeded" = "Jūsu krātuves kvota SFTP serverī ir izsmelta.";
+"sftp.error.operationUnsupported" = "SFTP serveris neatbalsta šo darbību.";
+"sftp.error.collision" = "Serverī jau ir vienums ar šādu nosaukumu. Tas netika pārrakstīts.";
 "sftp.error.regularFileOnly" = "SFTP pārsūtīšana atbalsta tikai parastus failus.";
 "sftp.error.incompleteUpload" = "SFTP augšupielāde netika pabeigta. Var būt palicis daļējs vai pārvietots attālais fails; pārbaudiet attālo mapi.";
 "sftp.error.hostKeyUnavailable" = "Savienojuma laikā SFTP servera atslēgu neizdevās droši pārbaudīt.";

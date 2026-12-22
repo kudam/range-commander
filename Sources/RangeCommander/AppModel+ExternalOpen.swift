@@ -56,10 +56,11 @@ extension AppModel {
         return true
     }
 
-    /// Every sheet of the main window, including Compare Folders and the mirror recovery
-    /// question, which `hasBlockingModalPresentation` leaves out.
+    /// Every sheet of the main window, including Compare Folders, the mirror recovery question and
+    /// the list of replaced originals, which `hasBlockingModalPresentation` leaves out.
     var isExternalOpenHeldBySheet: Bool {
         hasBlockingModalPresentation || folderComparisonPresentation != nil || mirrorRecoveryJournal != nil
+            || replacedOriginalsPresentation != nil
     }
 
     private func performExternalOpen(_ request: ExternalOpenRequest) async {

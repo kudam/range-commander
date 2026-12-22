@@ -237,11 +237,23 @@ private enum Scenario {
             other = try? f.state()[name]
         }
         let service = f.service(history, answer, captureSnapshot: action == .rollback ? { _ in throw InjectedLinkError() } : nil) {
-            guard isWaiting, moment == .afterStaging ? $1.isTemporary : $1.lastPathComponent == name else { return $2() }
-            if moment == .beforeRename { put() }
+            guard isWaiting, $1.lastPathComponent == name else { return $2() }
+            if moment == .beforeRename || moment == .afterStaging { put() }
             let code = $2()
-            if moment != .beforeRename { put() }
+            if moment == .afterRefusal { put() }
             return code
+        }
+        if moment == .afterStaging {
+            f.make(.file, "bar")
+            let staged = try f.state()["bar"]
+            let error = caught { try service.apply(f.plan([("bar", "foto"), ("foto", "bar")])) }
+            let after = try f.state()
+            let temporary = try XCTUnwrap(after.keys.first { $0.hasPrefix(".mfm-rename-") && $0.hasSuffix("-bar") })
+            XCTAssertEqual(summary(error), "not returned " + temporary, message)
+            XCTAssertNotNil(other, message)
+            XCTAssertEqual(after, ["foto": own, "bar": other, temporary: staged].compactMapValues { $0 }, message)
+            XCTAssertFalse(history.canUndo)
+            return
         }
         let plan = service.previewSingle(source: f.url("foto"), newName: "bar")
         if moment == .afterPreview { put() }
@@ -315,6 +327,180 @@ private enum Scenario {
 
 @MainActor
 final class CaseRenameTests: XCTestCase {
+    func testChainRollbackAndLateCollision() throws {
+        let chain = [("a", "b"), ("b", "c"), ("c", "d")]
+        for answer in [Answer.real, .unsupported] {
+            try Scenario.rollback(in: try base(), chain, answer)
+            let f = Fixture(in: try base()), history = OperationHistory()
+            for (name, _) in chain { f.make(.file, name) }
+            var expected = try f.state().renaming([("c", "d")])
+            let service = f.service(history, answer, hook: { _, target, rename in
+                if target.lastPathComponent == "c" {
+                    f.make(.file, "c", "foreign")
+                    expected["c"] = try? f.state()["c"]
+                }
+                return rename()
+            })
+            XCTAssertEqual(summary(caught { try service.apply(f.plan(chain)) }), "not returned d")
+            XCTAssertEqual(try f.state(), expected)
+            XCTAssertFalse(history.canUndo)
+        }
+    }
+
+    /// Another app takes an old name in the middle. Only the item that had it stays behind.
+    func testBlockedRollbackReturnsEveryOtherItem() throws {
+        let chain = (0..<5).map { (String($0), String($0 + 1)) }
+        for plan in [chain, Array(chain.dropLast()) + [("4", "0")], [("0", "1"), ("1", "0")]] {
+            for answer in [Answer.real, .unsupported] {
+                let f = Fixture(in: try base()), history = OperationHistory()
+                for (name, _) in plan { f.make(.file, name) }
+                var expected = try f.state(), isWaiting = true
+                let own = expected["1"]
+                let service = f.service(history, answer, hook: { _, target, rename in
+                    if isWaiting, target.lastPathComponent == "1" {
+                        isWaiting = false
+                        f.make(.file, "1", "foreign")
+                        expected["1"] = try? f.state()["1"]
+                    }
+                    return rename()
+                })
+                let error = caught { try service.apply(f.plan(plan)) }
+                let state = try f.state()
+                let kept = try XCTUnwrap(state.keys.first { $0.hasPrefix(".mfm-rename-") && $0.hasSuffix("-1") }, summary(error))
+                expected[kept] = own
+                XCTAssertEqual(state, expected, "\(plan) \(answer)")
+                XCTAssertEqual(summary(error), "not returned " + kept)
+                XCTAssertFalse(history.canUndo)
+            }
+        }
+    }
+
+    func testLongChain() throws {
+        let f = Fixture(in: try base())
+        let chain = (0..<3000).map { (String($0), String($0 + 1)) }
+        for (name, _) in chain { f.make(.file, name) }
+        let before = try f.state()
+        var expected: [String: String] = [:]
+        for (name, target) in chain { expected[target] = before[name] }
+        XCTAssertEqual(try f.service().apply(f.plan(chain)), chain.count)
+        XCTAssertEqual(try f.state(), expected)
+    }
+
+    func testTemporaryNameFitsLongNamesAndDeepFolders() throws {
+        for deep in [false, true] {
+            var root = try base()
+            if deep {
+                let length = Int(PATH_MAX) - 125
+                while root.path.utf8.count + 1 < length {
+                    let count = min(200, length - root.path.utf8.count - 1)
+                    root.appendPathComponent(String(repeating: "d", count: count), isDirectory: true)
+                    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
+                }
+            }
+            let f = Fixture(in: root), history = OperationHistory()
+            let emoji = "👩🏽‍🚀"
+            let stem = String(repeating: "猫", count: deep ? 10 : 65)
+            let tail = stem + emoji + String(repeating: "z", count: deep ? 2 : 254 - (stem + emoji).utf8.count)
+            let a = "a" + tail, b = "b" + tail
+            if !deep { XCTAssertEqual(a.utf8.count, 255) }
+            f.make(.file, a)
+            f.make(.file, b)
+            let before = try f.state(), swap = [(a, b), (b, a)]
+            var staged = 0
+            let service = f.service(history, hook: { source, target, rename in
+                if target.isTemporary {
+                    staged += 1
+                    XCTAssertLessThanOrEqual(target.path.utf8.count + 3, Int(PATH_MAX))
+                    XCTAssertLessThanOrEqual(target.lastPathComponent.utf8.count, 253)
+                    let suffix = String(target.lastPathComponent.dropFirst(49))
+                    XCTAssertFalse(suffix.isEmpty)
+                    XCTAssertTrue(source.lastPathComponent.hasPrefix(suffix))
+                    XCTAssertEqual(suffix, "a" + stem)
+                }
+                return rename()
+            })
+            try service.apply(f.plan(swap))
+            XCTAssertEqual(try f.state(), before.renaming(swap))
+            try history.undo()
+            XCTAssertEqual(staged, 2)
+            XCTAssertEqual(try f.state(), before)
+        }
+    }
+
+    private typealias Pair = (String, String)
+    private var routes: [(plan: [Pair], forward: [Pair], undo: [Pair])] {
+        let chain = [("a", "b"), ("b", "c")]
+        let swap = [("a", "b"), ("b", "a")]
+        let exchange = [("a", "~a"), ("b", "a"), ("~a", "b")]
+        return [
+            ([("a", "x")], [("a", "x")], [("x", "a")]),
+            ([("a", "x"), ("b", "y")], [("a", "x"), ("b", "y")], [("y", "b"), ("x", "a")]),
+            (chain, Array(chain.reversed()), [("b", "a"), ("c", "b")]),
+            (Array(chain.reversed()), Array(chain.reversed()), [("b", "a"), ("c", "b")]),
+            (swap, exchange, exchange),
+            (chain + [("c", "a")], [("a", "~a"), ("c", "a"), ("b", "c"), ("~a", "b")],
+             [("a", "~a"), ("b", "a"), ("c", "b"), ("~a", "c")]),
+            ([("d", "e"), ("u", "u"), ("a", "b"), ("x", "y"), ("b", "a"), ("e", "f")],
+             [("e", "f"), ("d", "e")] + exchange + [("x", "y")],
+             [("e", "d"), ("f", "e")] + exchange + [("y", "x")])
+        ]
+    }
+
+    func testExactRenameSteps() throws {
+        for route in routes {
+            let f = Fixture(in: try base()), history = OperationHistory()
+            for (name, _) in route.plan { f.make(.file, name) }
+            var steps: [String] = [], temporary: [URL: String] = [:]
+            let service = f.service(history, hook: { source, target, rename in
+                if target.isTemporary {
+                    XCTAssertTrue(target.lastPathComponent.hasSuffix("-" + source.lastPathComponent), target.path)
+                    temporary[target] = "~" + source.lastPathComponent
+                }
+                steps.append((temporary[source] ?? source.lastPathComponent) + "→" + (temporary[target] ?? target.lastPathComponent))
+                return rename()
+            })
+            try service.apply(f.plan(route.plan))
+            XCTAssertEqual(steps, route.forward.map { $0 + "→" + $1 })
+            steps.removeAll()
+            try history.undo()
+            XCTAssertEqual(steps, route.undo.map { $0 + "→" + $1 })
+        }
+    }
+
+    func testInterruptionAfterEachRenameStep() throws {
+        for route in routes {
+            for undo in [false, true] {
+                let steps = undo ? route.undo : route.forward
+                for limit in 0...steps.count {
+                    let f = Fixture(in: try base()), history = OperationHistory()
+                    for (name, _) in route.plan { f.make(.file, name) }
+                    var remaining = undo ? Int.max : limit
+                    let service = f.service(history, hook: { _, _, rename in
+                        guard remaining > 0 else { return EIO }
+                        remaining -= 1
+                        return rename()
+                    })
+                    if undo { try service.apply(f.plan(route.plan)); remaining = limit }
+                    var expected = try f.state()
+                    let error = caught {
+                        if undo { try history.undo() } else { try service.apply(f.plan(route.plan)) }
+                    }
+                    XCTAssertEqual(error == nil, limit == steps.count)
+                    XCTAssertEqual(remaining, 0)
+                    for (from, to) in steps.prefix(limit) { expected[to] = expected.removeValue(forKey: from) }
+                    let actual = try f.state()
+                    for key in expected.keys.filter({ $0.hasPrefix("~") }) {
+                        let name = try XCTUnwrap(actual.keys.first {
+                            $0.hasPrefix(".mfm-rename-") && $0.hasSuffix("-" + key.dropFirst())
+                        })
+                        expected[name] = expected.removeValue(forKey: key)
+                    }
+                    XCTAssertEqual(actual, expected, "\(route.plan), undo \(undo), step \(limit)")
+                }
+            }
+        }
+    }
+
     func testCaseChangeAndUndo() throws {
         for answer in Answer.allCases { try Scenario.caseChange(in: try base(), answer) }
     }
@@ -462,32 +648,25 @@ final class CaseRenameTests: XCTestCase {
         XCTAssertEqual(try f.state().filter { !$0.value.contains(" link ") }, before.renaming(Array(names.prefix(2))))
         XCTAssertEqual(try f.state().count, 5)
 
-        // Every rename fails after the items got their temporary names.
+        // A cycle stops with one temporary name and two new names. No return move works.
         let failing = Fixture(in: try base())
         for name in names { failing.make(.file, name.0) }
         let values = try failing.state().values.sorted()
-        let failure = caught { try failing.service(hook: { $1.isTemporary ? $2() : EIO }).apply(failing.plan(names)) }
+        var moves = 0
+        let failure = caught {
+            try failing.service(hook: { _, _, rename in
+                moves += 1
+                return moves <= 3 ? rename() : EIO
+            }).apply(failing.plan([("a", "b"), ("b", "c"), ("c", "a")]))
+        }
         let paths = (failure as? LocalCopyExecutionFailure)?.affectedPaths ?? []
         XCTAssertEqual(paths.map(\.lastPathComponent).sorted(), try failing.state().keys.sorted(), summary(failure))
+        XCTAssertEqual(paths.filter(\.isTemporary).count, 1)
+        XCTAssertEqual(paths.dropFirst().map(\.lastPathComponent), ["c", "a"])
         XCTAssertEqual(try failing.state().values.sorted(), values)
 
         // Both names are occupied, so the item keeps its temporary name.
-        let occupied = Fixture(in: try base())
-        occupied.make(.file, "foto")
-        let own = try occupied.state()["foto"]
-        var isFirst = true
-        let occupiedError = caught {
-            try occupied.service(hook: { _, _, rename in
-                let code = rename()
-                if isFirst { for name in ["foto", "bar"] { occupied.make(.link, name) } }
-                isFirst = false
-                return code
-            }).apply(occupied.plan([("foto", "bar")]))
-        }
-        let kept = try occupied.state().filter { !$0.value.contains(" link ") }
-        XCTAssertEqual(kept.map { "not returned " + $0.key }, [summary(occupiedError)])
-        XCTAssertEqual(kept.map(\.value), [own])
-        XCTAssertEqual(try occupied.state().count, 3)
+        try Scenario.foreign(in: try base(), .link, during: .place, .afterStaging)
     }
 
     func testItemThatCannotBeFoundIsReported() throws {
@@ -497,45 +676,48 @@ final class CaseRenameTests: XCTestCase {
             for name in names { f.make(.file, name.0) }
             return (f, summary(caught { try f.service(hook: { hook(f, $0, $1, $2) }).apply(f.plan(names)) }))
         }
-        // Another app replaced the item just before it moved. The other item is not moved again.
-        var calls = 0
-        var (f, error) = try run([("foto", "bar")]) { f, _, _, rename in
-            calls += 1
-            f.move("foto", to: "elsewhere")
-            f.make(.file, "foto", "foreign")
-            return rename()
-        }
-        let moved = try XCTUnwrap(try f.state().first { $0.value.hasSuffix(" foreign") })
-        XCTAssertEqual(error, "not returned " + moved.key)
-        XCTAssertEqual(try f.state().keys.sorted(), [moved.key, "elsewhere"])
-        XCTAssertEqual(calls, 1)
+        let single = [("foto", "bar")], swap = [("foto", "bar"), ("bar", "foto")]
+        for plan in [single, swap] {
+            // Another app replaces the item just before it moves. Do not move the replacement again.
+            var calls = 0
+            let (f, error) = try run(plan) { f, _, _, rename in
+                calls += 1
+                f.move("foto", to: "elsewhere")
+                f.make(.file, "foto", "foreign")
+                return rename()
+            }
+            let moved = try XCTUnwrap(try f.state().first { $0.value.hasSuffix(" foreign") })
+            XCTAssertEqual(error, "not returned " + moved.key)
+            XCTAssertEqual(try f.state().keys.sorted(), ([moved.key, "elsewhere"] + plan.dropFirst().map { $0.0 }).sorted())
+            XCTAssertEqual(calls, 1)
 
-        // The call failed and the item is at neither path.
-        var temporary = ""
-        (f, error) = try run([("foto", "bar")]) { f, _, target, _ in
-            temporary = target.lastPathComponent
-            f.move("foto", to: "elsewhere")
-            return EIO
-        }
-        XCTAssertEqual(error, "not returned foto, " + temporary)
-
-        // The call moved the item and then returned an error.
-        for failsWhenStaged in [true, false] {
-            var hasFailed = false
-            (f, error) = try run([("foto", "bar")]) { _, _, target, rename in
-                let code = rename()
-                guard !hasFailed, target.isTemporary == failsWhenStaged else { return code }
-                hasFailed = true
+            // The call failed and the item is at neither path.
+            var destination = ""
+            let (_, missing) = try run(plan) { f, _, target, _ in
+                destination = target.lastPathComponent
+                f.move("foto", to: "elsewhere")
                 return EIO
             }
-            XCTAssertEqual(error, "not moved foto 5")
-            XCTAssertEqual(try f.state().keys.sorted(), ["foto"])
+            XCTAssertEqual(missing, "not returned foto, " + destination)
+
+            // Fail after moving to the temporary name, from it, or directly to the new name.
+            for failureStep in plan.count == 1 ? [1] : [1, 3] {
+                var step = 0
+                let (returned, failure) = try run(plan) { _, _, _, rename in
+                    step += 1
+                    let code = rename()
+                    return step == failureStep ? EIO : code
+                }
+                XCTAssertEqual(failure, "not moved foto 5")
+                XCTAssertEqual(try returned.state().keys.sorted(), plan.map { $0.0 }.sorted())
+                for (name, value) in try returned.state() { XCTAssertTrue(value.hasSuffix("contents of " + name)) }
+            }
         }
 
         // An item disappears before it moves, or while it has its temporary name.
         for isStaged in [false, true] {
-            var calls = 0
-            (f, error) = try run([("a", "x"), ("b", "y")]) { f, _, target, rename in
+            var calls = 0, temporary = ""
+            let (f, error) = try run(isStaged ? [("a", "b"), ("b", "a")] : [("a", "x"), ("b", "y")]) { f, _, target, rename in
                 calls += 1
                 let code = rename()
                 if calls == 1 { temporary = target.lastPathComponent }
@@ -640,22 +822,29 @@ final class CaseRenameTests: XCTestCase {
 
     func testReportedPathKeepsItsExactBytes() throws {
         let name = "\u{17E}lu\u{165}".precomposedStringWithCanonicalMapping
-        let f = Fixture(in: try base()), history = OperationHistory()
-        f.make(.file, name)
-        let before = try f.state()
-        var isFailing = false, hasMoved = false
-        let service = f.service(history, hook: { source, target, rename in
-            guard isFailing, !target.isTemporary || hasMoved else { return rename() }
-            // The first move to the old name happens, but it returns an error. Nothing moves after it.
-            if !hasMoved, source.isTemporary { XCTAssertEqual(rename(), 0) }
-            hasMoved = true
-            return EIO
-        })
-        try service.apply([service.previewSingle(source: f.url(name), newName: "bar")])
-        isFailing = true
-        guard case FileManagerError.rollbackFailed(let url)? = caught({ try history.undo() }) else { return XCTFail("No path") }
-        XCTAssertEqual(try f.state(), before)
-        XCTAssertEqual([exact(url.lastPathComponent)], try listedNames(atPath: f.folder.path).map(exact))
+        // A volume that refuses an own spelling forces the same Undo through a temporary name.
+        for staged in [false, true] {
+            let f = Fixture(in: try base()), history = OperationHistory()
+            f.make(.file, name)
+            let before = try f.state()
+            var isFailing = false, hasMoved = false
+            let service = f.service(history, hook: { source, target, rename in
+                guard isFailing else { return rename() }
+                if !hasMoved {
+                    if staged && target.isTemporary { return rename() }
+                    if staged && !source.isTemporary { return EEXIST }
+                    XCTAssertEqual(source.isTemporary, staged)
+                    XCTAssertEqual(rename(), 0)
+                    hasMoved = true
+                }
+                return EIO
+            })
+            try service.apply([service.previewSingle(source: f.url(name), newName: staged ? name.uppercased() : "bar")])
+            isFailing = true
+            guard case FileManagerError.rollbackFailed(let url)? = caught({ try history.undo() }) else { return XCTFail("No path") }
+            XCTAssertEqual(try f.state(), before)
+            XCTAssertEqual([exact(url.lastPathComponent)], try listedNames(atPath: f.folder.path).map(exact))
+        }
     }
 
     /// Only with the fallback, where the volume could overwrite the ordinary file.

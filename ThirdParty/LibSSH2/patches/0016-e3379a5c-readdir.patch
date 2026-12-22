@@ -1,0 +1,39 @@
+Upstream: e3379a5c973665f58c7752d8b9535e89514d7a1b
+Subject: sftp.c: cap readdir response size and fix window adjust overflow (#2133)
+Cap directory responses at 16 MiB and prevent window overflow.
+Retain the existing shared oversized-packet error path.
+
+--- a/src/sftp.c
++++ b/src/sftp.c
+@@ -97,6 +97,7 @@
+ /* This is the maximum packet length to accept, as larger than this indicate
+    some kind of server problem. */
+ #define LIBSSH2_SFTP_PACKET_MAXLEN  (256 * 1024)
++#define LIBSSH2_SFTP_READDIR_MAXLEN (16 * 1024 * 1024)
+ 
+ static int sftp_packet_ask(LIBSSH2_SFTP *sftp, unsigned char packet_type,
+                            uint32_t request_id, unsigned char **data,
+@@ -330,7 +331,8 @@
+                /* exception: response to SSH_FXP_READDIR request */
+                !(sftp->readdir_state != libssh2_NB_state_idle &&
+                  sftp->readdir_request_id == request_id &&
+-                 packet_type == SSH_FXP_NAME)) {
++                 packet_type == SSH_FXP_NAME &&
++                 sftp->partial_len <= LIBSSH2_SFTP_READDIR_MAXLEN)) {
+                 libssh2_channel_flush(channel);
+                 sftp->packet_header_len = 0;
+                 return _libssh2_error(session,
+@@ -360,10 +362,10 @@
+             recv_window = libssh2_channel_window_read_ex(channel, NULL, NULL);
+ 
+             if(sftp->partial_len > recv_window) {
+-                /* ask for twice the data amount we need at once */
++                uint32_t adjust = sftp->partial_len > UINT32_MAX / 2 ?
++                    UINT32_MAX : sftp->partial_len * 2;
+                 rc = _libssh2_channel_receive_window_adjust(channel,
+-                                                            sftp->partial_len
+-                                                            * 2,
++                                                            adjust,
+                                                             1, NULL);
+                 /* store the state so that we continue with the correct
+                    operation at next invoke */

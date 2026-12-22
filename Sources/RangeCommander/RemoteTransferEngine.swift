@@ -420,11 +420,15 @@ actor RemoteTransferEngine {
                 try FileManager.default.createDirectory(at: local, withIntermediateDirectories: false)
             } else {
                 let before = completedBytes
-                try await NetworkTransferProgress.$current.withValue({ bytes in
-                    progress(FileOperationProgress(kind: .copy, completed: index, total: plan.count, completedBytes: before + bytes, totalBytes: total))
-                }) {
-                    if item.followsLink { try await service.readLinkedFile(item.path, to: local, quarantine: .fixed(quarantine)) }
-                    else { try await service.read(item.path, to: local, quarantine: .fixed(quarantine)) }
+                do {
+                    try await NetworkTransferProgress.$current.withValue({ bytes in
+                        progress(FileOperationProgress(kind: .copy, completed: index, total: plan.count, completedBytes: before + bytes, totalBytes: total))
+                    }) {
+                        if item.followsLink { try await service.readLinkedFile(item.path, to: local, quarantine: .fixed(quarantine)) }
+                        else { try await service.read(item.path, to: local, quarantine: .fixed(quarantine)) }
+                    }
+                } catch FileManagerError.writeFailed(let path, let code) where path == local {
+                    throw FileManagerError.writeFailed(request.target.appendingPathComponent(item.relative), code)
                 }
                 let received = try Self.localInfo(local).size ?? 0
                 if let expected = item.info.size, received != expected { throw SFTPConnectionError.downloadSizeChanged }

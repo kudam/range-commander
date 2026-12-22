@@ -1,0 +1,22 @@
+Upstream: 7be4b001369103516f869de7a684129ddc1da9a8
+Subject: Eliminate redundant byte adjustments in channel.c (#2727)
+Reference: GHSA-qjch-p85v-2w2r
+Avoid double window adjustment after EAGAIN.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/channel.c
++++ b/src/channel.c
+@@ -1749,11 +1749,10 @@
+             packet = next;
+         }
+ 
++        channel->read_avail -= channel->flush_flush_bytes;
++        channel->remote.window_size -= (uint32_t)channel->flush_flush_bytes;
+         channel->flush_state = libssh2_NB_state_created;
+     }
+-
+-    channel->read_avail -= channel->flush_flush_bytes;
+-    channel->remote.window_size -= (uint32_t)channel->flush_flush_bytes;
+ 
+     if(channel->flush_refund_bytes) {
+         int rc =

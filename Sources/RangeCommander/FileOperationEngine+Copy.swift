@@ -49,13 +49,27 @@ extension FileOperationEngine {
     ) async throws -> FileOperationReceipt {
         let sources = sourceURLs.map(FileDropPlanner.physicalSystemAliasURL)
         let targetDirectory = FileDropPlanner.physicalSystemAliasURL(targetURL)
+        let calls = calls.recordingOriginals(in: targetDirectory)
+        defer { calls.replacedOriginals?.finish() }
         let manager = FileManager.default
         if expectedTargetIdentity != nil || expectedSourceIdentities != nil {
             try validateIdentityBoundPaths(
                 sources,
                 to: targetDirectory,
                 expectedTargetIdentity: expectedTargetIdentity,
-                expectedSourceIdentities: expectedSourceIdentities
+                expectedSourceIdentities: expectedSourceIdentities,
+                sourceChecked: calls.sourceChecked
+            )
+        }
+        /// The target folder and one source. All sources were checked above; checking them again for
+        /// every item would cost the square of their number (#278).
+        func requireUnchangedPaths(_ index: Int) throws {
+            try validateIdentityBoundPaths(
+                [sources[index]],
+                to: targetDirectory,
+                expectedTargetIdentity: expectedTargetIdentity,
+                expectedSourceIdentities: expectedSourceIdentities.map { [$0[index]] },
+                sourceChecked: calls.sourceChecked
             )
         }
         if destinationName != nil {
@@ -67,6 +81,8 @@ extension FileOperationEngine {
         // Bind publication to the directory confirmed before the worker started.
         if let expectedTargetIdentity, targetIdentity != expectedTargetIdentity { throw targetChanged }
         var copied: [CopiedFileOperationItem] = []
+        /// The index of the source of each item in `copied`. Skipped sources are not there.
+        var copiedSources: [Int] = []
         var results: [CopyItemResult] = []
         var batchChoice: CopyConflictChoice?
         var unverifiedOutputPath: URL?
@@ -109,12 +125,7 @@ extension FileOperationEngine {
             for (index, sourceURL) in sources.enumerated() {
                 try LocalTransferControl.checkpoint()
                 if expectedTargetIdentity != nil || expectedSourceIdentities != nil {
-                    try validateIdentityBoundPaths(
-                        sources,
-                        to: targetDirectory,
-                        expectedTargetIdentity: expectedTargetIdentity,
-                        expectedSourceIdentities: expectedSourceIdentities
-                    )
+                    try requireUnchangedPaths(index)
                 }
                 let source = try requireExisting(sourceURL, fileManager: manager)
                 var destination = targetDirectory.appendingPathComponent(destinationName ?? source.lastPathComponent)
@@ -138,12 +149,7 @@ extension FileOperationEngine {
                         of: source, at: occupied, in: targetDirectory, resolveConflict, batchChoice: &batchChoice
                     ) {
                         guard expectedTargetIdentity != nil || expectedSourceIdentities != nil else { return }
-                        try validateIdentityBoundPaths(
-                            sources,
-                            to: targetDirectory,
-                            expectedTargetIdentity: expectedTargetIdentity,
-                            expectedSourceIdentities: expectedSourceIdentities
-                        )
+                        try requireUnchangedPaths(index)
                         try validateIdentityBoundDestination(
                             occupied,
                             in: targetDirectory,
@@ -164,12 +170,7 @@ extension FileOperationEngine {
                     }
                 }
                 if expectedTargetIdentity != nil || expectedSourceIdentities != nil {
-                    try validateIdentityBoundPaths(
-                        sources,
-                        to: targetDirectory,
-                        expectedTargetIdentity: expectedTargetIdentity,
-                        expectedSourceIdentities: expectedSourceIdentities
-                    )
+                    try requireUnchangedPaths(index)
                     try validateIdentityBoundDestination(
                         destination,
                         in: targetDirectory,
@@ -203,12 +204,7 @@ extension FileOperationEngine {
                 if replaces || quarantine != nil {
                     let stagingDirectory = targetDirectory.appendingPathComponent(".range-commander-recovery-\(UUID().uuidString)")
                     if expectedTargetIdentity != nil {
-                        try validateIdentityBoundPaths(
-                            sources,
-                            to: targetDirectory,
-                            expectedTargetIdentity: expectedTargetIdentity,
-                            expectedSourceIdentities: expectedSourceIdentities
-                        )
+                        try requireUnchangedPaths(index)
                         try validateIdentityBoundDestination(
                             stagingDirectory,
                             in: targetDirectory,
@@ -225,12 +221,7 @@ extension FileOperationEngine {
                     let stagingDirectoryIdentity = try FileObjectIdentity.capture(at: stagingDirectory, orThrow: stagingChanged)
                     unverifiedStagingDirectory = (stagingDirectory, stagingDirectoryIdentity)
                     if expectedTargetIdentity != nil {
-                        try validateIdentityBoundPaths(
-                            sources,
-                            to: targetDirectory,
-                            expectedTargetIdentity: expectedTargetIdentity,
-                            expectedSourceIdentities: expectedSourceIdentities
-                        )
+                        try requireUnchangedPaths(index)
                         try stagingDirectoryIdentity.require(at: stagingDirectory, orThrow: stagingChanged)
                         try requireNoSymlinkPathComponents(stagingDirectory, orThrow: stagingChanged)
                         guard (try? FileObjectIdentity.capture(at: staging)) == nil else { throw stagingChanged }
@@ -256,13 +247,12 @@ extension FileOperationEngine {
                     do {
                         try fault?("stagingPrepared", staging, destination)
                         try LocalTransferControl.checkpoint()
+                        if replaces {
+                            try calls.replacedOriginals?.add(destination, originalSnapshot, as: staging.lastPathComponent,
+                                                             in: stagingDirectory, stagingDirectoryIdentity)
+                        }
                         if expectedTargetIdentity != nil {
-                            try validateIdentityBoundPaths(
-                                sources,
-                                to: targetDirectory,
-                                expectedTargetIdentity: expectedTargetIdentity,
-                                expectedSourceIdentities: expectedSourceIdentities
-                            )
+                            try requireUnchangedPaths(index)
                             try validateIdentityBoundDestination(
                                 destination,
                                 in: targetDirectory,
@@ -379,12 +369,7 @@ extension FileOperationEngine {
                 } else {
                     // FileManager's copy refuses an existing destination, including a late collision.
                     if expectedTargetIdentity != nil || expectedSourceIdentities != nil {
-                        try validateIdentityBoundPaths(
-                            sources,
-                            to: targetDirectory,
-                            expectedTargetIdentity: expectedTargetIdentity,
-                            expectedSourceIdentities: expectedSourceIdentities
-                        )
+                        try requireUnchangedPaths(index)
                         try validateIdentityBoundDestination(
                             destination,
                             in: targetDirectory,
@@ -403,16 +388,12 @@ extension FileOperationEngine {
                     unverifiedOutputPath = nil
                     unverifiedPublicationPath = nil
                     if expectedTargetIdentity != nil {
-                        try validateIdentityBoundPaths(
-                            sources,
-                            to: targetDirectory,
-                            expectedTargetIdentity: expectedTargetIdentity,
-                            expectedSourceIdentities: expectedSourceIdentities
-                        )
+                        try requireUnchangedPaths(index)
                         try requireNoSymlinkPathComponents(
                             destination, orThrow: FileManagerError.itemChangedSinceOperation(destination))
                     }
                 }
+                copiedSources.append(index)
                 results.append(CopyItemResult(source: source, destination: destination,
                     outcome: choice == .replace ? .replaced : (choice == .keepBoth ? .keptBoth : .copied)))
                 progress(FileOperationProgress(kind: .copy, completed: index + 1, total: sources.count,
@@ -425,12 +406,7 @@ extension FileOperationEngine {
             for index in copied.indices {
                 if let original = copied[index].original {
                     if expectedTargetIdentity != nil {
-                        try validateIdentityBoundPaths(
-                            sources,
-                            to: targetDirectory,
-                            expectedTargetIdentity: expectedTargetIdentity,
-                            expectedSourceIdentities: expectedSourceIdentities
-                        )
+                        try requireUnchangedPaths(copiedSources[index])
                         try requireNoSymlinkPathComponents(
                             original, orThrow: FileManagerError.itemChangedSinceOperation(original))
                     }

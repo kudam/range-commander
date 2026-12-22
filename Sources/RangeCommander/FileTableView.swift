@@ -237,7 +237,10 @@ struct FileTableView: NSViewRepresentable {
         if coordinator.lastTableFocusRequest != tableFocusRequest {
             let previous = coordinator.lastTableFocusRequest
             coordinator.lastTableFocusRequest = tableFocusRequest
-            if previous != nil && isActive { tableFocusRequest?.scheduleFocus(on: tableView) }
+            if isActive, let tableFocusRequest, !tableFocusRequest.isInitial {
+                // A newly mounted list may receive an old request after another input took focus.
+                tableFocusRequest.scheduleFocus(on: tableView, firstListUpdate: previous == nil)
+            }
         }
         coordinator.entries = entries
         coordinator.selection = selection
@@ -357,7 +360,12 @@ struct FileTableView: NSViewRepresentable {
         }
     }
 
-    final class ContextFileTableView: NSTableView {
+    final class ContextFileTableView: NSTableView, WindowAwaitingList {
+        var onNextWindow: (() -> Void)?
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            runOnNextWindow()
+        }
         var onContextActivate: (() -> Void)?
         var onContextBlank: (() -> Void)?
         var onSelectAll: (() -> Void)?

@@ -213,24 +213,33 @@ private final class ArchiveSavePanelValidator: NSObject, NSOpenSavePanelDelegate
     }
 }
 extension AppModel {
-    var archiveExtractionUnavailableReason: String? {
+    private var archiveExtractionTargetUnavailableReason: String? {
         if !guardMutationAvailable() || !queuedFileOperations.isEmpty { return L10n.string("archive.copy.unavailable.busy") }
         if inactive.isRemoteReadOnly || inactive.isBrowsingArchive || !inactive.directory.isFileURL {
             return L10n.string("archive.copy.unavailable.remote")
         }
-        guard !active.visibleArchiveSelection.isEmpty else { return L10n.string("archive.selected.unavailable") }
-        if let browser = active.archiveBrowser {
-            let selected = browser.visibleItems.filter { active.visibleArchiveSelection.contains($0.path) }
-            if selected.count == active.visibleArchiveSelection.count && selected.allSatisfy({ $0.kind == .file || $0.kind == .directory }) { return nil }
-        }
-        return L10n.string("archive.selected.unavailable")
+        return nil
+    }
+
+    private var extractableArchiveItems: [ArchiveItem]? {
+        let selection = active.visibleArchiveSelection
+        guard !selection.isEmpty, let browser = active.archiveBrowser else { return nil }
+        let selected = browser.visibleItems.filter { selection.contains($0.path) }
+        guard selected.count == selection.count,
+              selected.allSatisfy({ $0.kind == .file || $0.kind == .directory }) else { return nil }
+        return selected
+    }
+
+    var archiveExtractionUnavailableReason: String? {
+        if let reason = archiveExtractionTargetUnavailableReason { return reason }
+        return extractableArchiveItems == nil ? L10n.string("archive.selected.unavailable") : nil
     }
 
     func prepareArchiveSelectionExtraction(destination: URL? = nil) throws -> ArchiveSelectionExtractionPlan {
-        guard archiveExtractionUnavailableReason == nil, let browser = active.archiveBrowser else {
+        guard archiveExtractionTargetUnavailableReason == nil, let browser = active.archiveBrowser,
+              let items = extractableArchiveItems else {
             throw ArchiveBrowserError.copySelection
         }
-        let items = browser.visibleItems.filter { active.visibleArchiveSelection.contains($0.path) }
         let members = try browser.extractionMembers(for: items)
         // Bind confirmation to the archive that populated the visible rows.
         try browser.validateExtractionSource()
@@ -240,8 +249,8 @@ extension AppModel {
     }
 
     func extractSelectedArchiveEntries(destination: URL? = nil) {
-        guard archiveExtractionUnavailableReason == nil else {
-            presentError(archiveExtractionUnavailableReason); return
+        if let reason = archiveExtractionUnavailableReason {
+            presentError(reason); return
         }
         if destination == nil { endQuickViewForOtherPanelTarget() }
         do {
@@ -391,9 +400,8 @@ extension AppModel {
         activate(panelID)
         let panel = active
         guard !panel.isExtractingNestedArchive,
-              let browser = panel.archiveBrowser, panel.visibleArchiveSelection.count == 1,
-              let item = browser.visibleItems.first(where: { panel.visibleArchiveSelection.contains($0.path) }) else { return }
-        if item.isDirectory { panel.openArchiveSelection(); return }
+              let browser = panel.archiveBrowser, let item = panel.singleSelectedArchiveItem else { return }
+        if item.isDirectory { panel.openArchiveDirectory(item); return }
         if item.kind == .file && ArchiveIndex.isBrowsableExtension(URL(fileURLWithPath: item.name)) {
             openNestedArchive(item, in: panel)
             return
@@ -405,9 +413,8 @@ extension AppModel {
         activate(panelID)
         let panel = active
         guard !panel.isExtractingNestedArchive,
-              let browser = panel.archiveBrowser, panel.visibleArchiveSelection.count == 1,
-              let item = browser.visibleItems.first(where: { panel.visibleArchiveSelection.contains($0.path) }) else { return }
-        if item.isDirectory { panel.openArchiveSelection(); return }
+              let browser = panel.archiveBrowser, let item = panel.singleSelectedArchiveItem else { return }
+        if item.isDirectory { panel.openArchiveDirectory(item); return }
         openArchiveMemberInViewer(item, in: panel, browser: browser)
     }
 

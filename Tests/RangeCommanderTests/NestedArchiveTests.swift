@@ -1,6 +1,7 @@
 import AppKit
 import CryptoKit
 import Foundation
+import os
 import XCTest
 @testable import RangeCommander
 
@@ -555,6 +556,7 @@ final class NestedArchiveTests: XCTestCase {
             files: ["inner.zip": innerBytes]
         )
 
+        try setQuarantine(testQuarantineValue, at: outer)
         let model = try await makeModel(leftDir: left, rightDir: right, tempRoot: tempRoot)
         let panel = model.leftPanel
         try await enterOuterArchive(outer, in: model)
@@ -624,7 +626,81 @@ final class NestedArchiveTests: XCTestCase {
         XCTAssertEqual(try tempContents(in: tempRoot), [])
     }
 
+    func testFailedQuarantineKeepsOuterArchiveAndDiscardsCopy() async throws {
+        let (left, right, tempRoot) = try makeDirectories()
+        let inner = try await makeArchive(in: root, named: "inner.zip", format: .zip,
+                                          files: ["note.txt": Data("note".utf8)])
+        let outer = try await makeArchive(in: left, named: "outer.zip", format: .zip,
+                                          files: ["inner.zip": try Data(contentsOf: inner)])
+        try setQuarantine(testQuarantineValue, at: outer)
+        let model = try await makeModel(leftDir: left, rightDir: right, tempRoot: tempRoot)
+        let panel = model.leftPanel
+        try await enterOuterArchive(outer, in: model)
+        for code in [EIO, ENOTSUP] {
+            let calls = FileQuarantine.Calls(write: { _, _ in code }, storage: { _ in .unknown })
+            panel.nestedArchiveMemberExtractor = { archive, path, identity, index, directory, cancellation, progress in
+                do {
+                    return try ArchiveIndex.extractMemberForViewer(
+                        archiveURL: archive, memberPath: path, expectedIdentity: identity, cachedIndex: index,
+                        into: directory, cancellation: cancellation, progress: progress, quarantineCalls: calls)
+                } catch {
+                    let output = directory.appendingPathComponent("inner.zip")
+                    XCTAssertEqual(error as? FileQuarantineError, .failed(path: output.path, code: code))
+                    XCTAssertFalse(FileManager.default.fileExists(atPath: output.path))
+                    throw error
+                }
+            }
+            _ = try selectArchiveItem(named: "inner.zip", in: panel)
+            model.openSelection()
+            try await waitForPanelArchiveNavigation(panel)
+            XCTAssertNotNil(panel.loadError)
+            XCTAssertEqual(panel.archiveBrowser?.archiveURL, outer)
+            XCTAssertEqual(try tempContents(in: tempRoot), [])
+        }
+    }
+
+    func testChangedSourceQuarantineDiscardsViewerCopy() async throws {
+        let archive = try await makeArchive(in: root, named: "source.zip", format: .zip,
+                                            files: ["note.txt": Data("note".utf8)])
+        for index in [nil, try ArchiveIndex.open(archive)] {
+            let first = OSAllocatedUnfairLock(initialState: true)
+            let calls = FileQuarantine.Calls(read: { _ in
+                let initial = first.withLock { value in defer { value = false }; return value }
+                return initial ? (Data(), ENOATTR) : (testQuarantineValue, 0)
+            })
+            XCTAssertThrowsError(try ArchiveIndex.extractMemberForViewer(
+                archiveURL: archive, memberPath: "note.txt", cachedIndex: index, into: root,
+                quarantineCalls: calls)) { error in
+                XCTAssertEqual(error as? ArchiveBrowserError, .sourceChanged)
+            }
+            XCTAssertEqual(try tempContents(in: root), ["source.zip"])
+        }
+    }
+
+    func testViewerCopiesQuarantineWithAndWithoutIndex() async throws {
+        let payload = Data("viewer".utf8)
+        let archive = try await makeArchive(in: root, named: "source.tar.gz", format: .tarGz,
+                                            files: ["note.txt": payload])
+        try setQuarantine(testQuarantineValue, at: archive)
+        for index in [nil, try ArchiveIndex.open(archive)] {
+            let result = try ArchiveIndex.extractMemberForViewer(
+                archiveURL: archive, memberPath: "note.txt", cachedIndex: index, into: root)
+            guard case .extracted(let copy) = result else { return XCTFail("Missing viewer copy") }
+            XCTAssertEqual(try Data(contentsOf: copy), payload)
+            XCTAssertEqual(try quarantine(at: copy), testQuarantineValue)
+            try FileManager.default.removeItem(at: copy)
+        }
+    }
+
     func testExtractCommandInsideNestedArchive() async throws {
+        try await checkNestedExtraction(mark: nil)
+    }
+
+    func testQuarantineAcrossTwoNestedArchives() async throws {
+        try await checkNestedExtraction(mark: testQuarantineValue)
+    }
+
+    private func checkNestedExtraction(mark: Data?) async throws {
         let (left, right, tempRoot) = try makeDirectories()
         let alpha = Data("alpha-content".utf8)
         let beta = Data("beta-content".utf8)
@@ -632,10 +708,13 @@ final class NestedArchiveTests: XCTestCase {
             in: root, named: "inner.zip", format: .zip,
             files: ["alpha.txt": alpha, "sub/beta.txt": beta]
         ))
+        let middle = try await makeArchive(in: root, named: "middle.zip", format: .zip,
+                                           files: ["inner.zip": innerBytes])
         let outer = try await makeArchive(
             in: left, named: "outer.zip", format: .zip,
-            files: ["inner.zip": innerBytes]
+            files: ["middle.zip": try Data(contentsOf: middle)]
         )
+        if let mark { try setQuarantine(mark, at: outer) }
 
         let originalPrompt = AppModel.runPrompt
         AppModel.runPrompt = { _ in .alertFirstButtonReturn }
@@ -644,9 +723,21 @@ final class NestedArchiveTests: XCTestCase {
         let model = try await makeModel(leftDir: left, rightDir: right, tempRoot: tempRoot)
         let panel = model.leftPanel
         try await enterOuterArchive(outer, in: model)
-        _ = try selectArchiveItem(named: "inner.zip", in: panel)
-        model.openSelection()
-        try await waitForPanelArchiveNavigation(panel)
+        let extract = panel.nestedArchiveMemberExtractor
+        panel.nestedArchiveMemberExtractor = { archive, path, identity, index, directory, cancellation, progress in
+            let result = try extract(archive, path, identity, index, directory, cancellation, progress)
+            if case .extracted(let copy) = result {
+                XCTAssertEqual(try quarantine(at: copy), mark, "Before opening \(path)")
+            }
+            return result
+        }
+        for name in ["middle.zip", "inner.zip"] {
+            _ = try selectArchiveItem(named: name, in: panel)
+            model.openSelection()
+            try await waitForPanelArchiveNavigation(panel)
+            XCTAssertNil(panel.loadError)
+            XCTAssertEqual(try quarantine(at: XCTUnwrap(panel.archiveBrowser?.archiveURL)), mark)
+        }
 
         let innerArchiveURL = try XCTUnwrap(panel.archiveBrowser?.archiveURL)
         model.extractArchiveFromPanel(innerArchiveURL, source: .left, chooseDestination: false, otherPanel: true)
@@ -656,6 +747,19 @@ final class NestedArchiveTests: XCTestCase {
         let extractedRoot = right.appendingPathComponent("inner", isDirectory: true)
         XCTAssertEqual(try Data(contentsOf: extractedRoot.appendingPathComponent("alpha.txt")), alpha)
         XCTAssertEqual(try Data(contentsOf: extractedRoot.appendingPathComponent("sub/beta.txt")), beta)
+        XCTAssertNil(model.errorMessage)
+
+        for url in [extractedRoot, extractedRoot.appendingPathComponent("alpha.txt"),
+                    extractedRoot.appendingPathComponent("sub"), extractedRoot.appendingPathComponent("sub/beta.txt")] {
+            XCTAssertEqual(try quarantine(at: url), mark, url.lastPathComponent)
+        }
+
+        _ = try selectArchiveItem(named: "alpha.txt", in: panel)
+        model.copySelection()
+        try await waitUntil("F5 selection finished") { model.mutationState == nil }
+        let copied = right.appendingPathComponent("alpha.txt")
+        XCTAssertEqual(try Data(contentsOf: copied), alpha)
+        XCTAssertEqual(try quarantine(at: copied), mark)
         XCTAssertNil(model.errorMessage)
 
         panel.leaveArchive()

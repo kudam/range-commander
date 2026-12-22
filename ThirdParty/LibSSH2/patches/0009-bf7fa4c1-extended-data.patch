@@ -1,0 +1,33 @@
+Upstream: bf7fa4c19f90e3b00b1ce5386925c57013197f9d
+Subject: packet: fix use-after-free of ignored extended data on eagain
+Keep ignored data valid across window adjustment retries.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/packet.c
++++ b/src/packet.c
+@@ -995,8 +995,6 @@
+                  LIBSSH2_CHANNEL_EXTENDED_DATA_IGNORE) &&
+                 (msg == SSH_MSG_CHANNEL_EXTENDED_DATA)) {
+                 /* Pretend we didn't receive this */
+-                LIBSSH2_FREE(session, data);
+-
+                 _libssh2_debug((session, LIBSSH2_TRACE_CONN,
+                               "Ignoring extended data and refunding %ld bytes",
+                                (long) (datalen - 13)));
+@@ -1016,7 +1014,7 @@
+ 
+                 session->packAdd_channelp = channelp;
+ 
+-                /* Adjust the window based on the block we just freed */
++                /* Adjust the window before releasing the ignored block. */
+ libssh2_packet_add_jump_point1:
+                 session->packAdd_state = libssh2_NB_state_jump1;
+                 rc = _libssh2_channel_receive_window_adjust(session->
+@@ -1026,6 +1024,7 @@
+                 if(rc == LIBSSH2_ERROR_EAGAIN)
+                     return rc;
+ 
++                LIBSSH2_FREE(session, data);
+                 session->packAdd_state = libssh2_NB_state_idle;
+                 return 0;
+             }

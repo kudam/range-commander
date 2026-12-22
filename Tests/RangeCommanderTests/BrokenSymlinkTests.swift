@@ -90,7 +90,7 @@ final class BrokenSymlinkTests: XCTestCase {
             let before = f.tree
             var attempts: [String] = [], hasFailed = false
             let service = BatchRenameService(history: OperationHistory(), renameExclusively: renameHook { _, target, rename in
-                if target.lastPathComponent == "new-second", !hasFailed {
+                if target.lastPathComponent == (isStaged ? "second" : "new-second"), !hasFailed {
                     hasFailed = true
                     XCTAssertEqual(Darwin.symlink("missing", occupied.path), 0)
                     return EIO
@@ -98,7 +98,10 @@ final class BrokenSymlinkTests: XCTestCase {
                 attempts.append(target.lastPathComponent)
                 return rename()
             })
-            let plan = try service.previewAffixes(sources: [first, second], prefix: "new-", suffix: "")
+            let plan = isStaged ? [
+                RenamePlanItem(original: second, candidate: first, status: .ready),
+                RenamePlanItem(original: first, candidate: second, status: .ready)
+            ] : try service.previewAffixes(sources: [first, second], prefix: "new-", suffix: "")
             XCTAssertThrowsError(try service.apply(plan)) { assertRollbackFailed($0) }
             XCTAssertEqual(f.text(occupied), "missing")
             XCTAssertEqual(attempts.filter { $0 == occupied.lastPathComponent }, [], "The rollback tried to use the occupied name")

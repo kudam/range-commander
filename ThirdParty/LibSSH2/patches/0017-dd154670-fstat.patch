@@ -1,0 +1,16 @@
+Upstream: dd1546700d0ed8ff7138bc1ccc288286fb3ab2b4
+Subject: sftp: clear attributes on STATUS OK reply in `sftp_fstat()` (#2729)
+Clear missing attributes on STATUS OK.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/sftp.c
++++ b/src/sftp.c
+@@ -2511,6 +2511,8 @@
+         retcode = _libssh2_ntohu32(data + 5);
+         LIBSSH2_FREE(session, data);
+         if(retcode == LIBSSH2_FX_OK) {
++            if(!setstat)
++                memset(attrs, 0, sizeof(LIBSSH2_SFTP_ATTRIBUTES));
+             return 0;
+         }
+         else {

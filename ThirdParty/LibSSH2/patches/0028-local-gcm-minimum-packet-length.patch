@@ -1,0 +1,17 @@
+Local patch, no upstream commit.
+Prevent negative decrypt lengths on a partial first GCM block.
+RFC 5647 requires a nonzero multiple of the AES block size.
+
+--- a/src/transport.c
++++ b/src/transport.c
+@@ -608,6 +608,10 @@
+ 
+             if(!encrypted || !CRYPT_FLAG_R(session, REQUIRES_FULL_PACKET)) {
+                 if(p->packet_length < 1) {
++                    return LIBSSH2_ERROR_DECRYPT;
++                }
++                else if(encrypted && CRYPT_FLAG_R(session, INTEGRATED_MAC) &&
++                        p->packet_length < (uint32_t)blocksize) {
+                     return LIBSSH2_ERROR_DECRYPT;
+                 }
+                 else if(p->packet_length > LIBSSH2_PACKET_MAXPAYLOAD) {

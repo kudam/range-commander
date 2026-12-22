@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Siirrä poistetut kohteet roskakoriin";
 "folderMirror.quarantineChanged" = "Tämä ei ole enää peilauksen poistettujen kohteiden kansio, joten mitään ei siirretty roskakoriin: %@";
 "folderMirror.undoUnavailable" = "Peilausta ei voi perua, koska sen poistetut kohteet eivät ole enää kansiossaan (ne on esimerkiksi siirretty roskakoriin). Mitään ei muutettu: %@";
+"replacedOriginals.title" = "Alkuperäiset kohteet eivät päätyneet roskakoriin";
+"replacedOriginals.message" = "Kopiointi tai siirto valinnalla ”Korvaa” jäi kesken. Alkuperäiset kohteet ovat alla näkyvissä paikoissa, yleensä kätketyissä kansioissa kohdekansiossa. Mitään ei palauteta eikä poisteta automaattisesti.";
+"replacedOriginals.forget" = "Älä näytä uudelleen";
+"replacedOriginals.forgetExplanation" = "”Älä näytä uudelleen” poistaa vain tämän ilmoituksen. Kohteet pysyvät paikoillaan.";
+"replacedOriginals.recordFailed" = "Kohdetta %@ ei korvattu, koska sen palauttamiseen tarvittavaa tietuetta ei voitu tallentaa: %@";
 "folderCopy.actionHint" = "Kopioi vain erikseen valitut puuttuvat tiedostot. Mitään ei kirjoiteta yli eikä poisteta.";
 "folderCopy.chooseDirection" = "Valitse kopiointisuunta";
 "folderCopy.leftToRight" = "Vasemmalta oikealle";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Ladataan SFTP:n kautta…";
 "sftp.error.notConnected" = "SFTP-yhteys on katkaistu. Yhdistä uudelleen valitsemalla SFTP-yhteyksissä Yhdistä.";
 "sftp.error.invalidName" = "Tiedostonimi ei ole turvallinen SFTP-etäkäyttöön.";
-"sftp.error.collision" = "Etätiedosto on jo olemassa. Sitä ei kirjoitettu yli.";
+"sftp.error.permissionDenied" = "SFTP-palvelin esti pääsyn. Sinulla ei ole tarvittavia oikeuksia palvelimella.";
+"sftp.error.refused" = "SFTP-palvelin hylkäsi toiminnon ilmoittamatta syytä.";
+"sftp.error.serverNoSpace" = "SFTP-palvelimella ei ole tarpeeksi vapaata tilaa.";
+"sftp.error.quotaExceeded" = "Tallennuskiintiösi SFTP-palvelimella on täynnä.";
+"sftp.error.operationUnsupported" = "SFTP-palvelin ei tue tätä toimintoa.";
+"sftp.error.collision" = "Palvelimella on jo tämänniminen kohde. Sitä ei korvattu.";
 "sftp.error.regularFileOnly" = "SFTP-siirrot tukevat vain tavallisia tiedostoja.";
 "sftp.error.incompleteUpload" = "SFTP-lähetys ei päättynyt. Osittainen tai siirretty etätiedosto voi olla jäljellä; tarkista etäkansio.";
 "sftp.error.hostKeyUnavailable" = "SFTP-palvelimen avainta ei voitu tarkistaa turvallisesti yhdistettäessä.";

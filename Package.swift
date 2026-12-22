@@ -14,7 +14,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/sindresorhus/KeyboardShortcuts.git", exact: "3.1.0"),
-        .package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.15.0"),
+        .package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.21.0"),
         .package(url: "https://github.com/sparkle-project/Sparkle.git", exact: "2.10.1"),
         .package(url: "https://github.com/weichsel/ZIPFoundation.git", .upToNextMinor(from: "0.9.20"))
     ],
@@ -114,7 +114,8 @@ let package = Package(
                 .copy("Fixtures/libarchive-zip-strong-encryption-partially.zip"),
                 .copy("Fixtures/libarchive-zip-strong-encryption-header.zip"),
                 .copy("Fixtures/README.md"),
-                .copy("Fixtures/FTP")
+                .copy("Fixtures/FTP"),
+                .copy("Fixtures/SFTP")
             ]
         )
     ]

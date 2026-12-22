@@ -46,8 +46,13 @@ struct FileIconGridView: NSViewRepresentable {
         coordinator.collection?.visibleItems().forEach { ($0 as? IconItem)?.cancelThumbnail() }
     }
 
-    final class CollectionView: NSCollectionView {
+    final class CollectionView: NSCollectionView, WindowAwaitingList {
         weak var owner: Coordinator?
+        var onNextWindow: (() -> Void)?
+        override func viewDidMoveToWindow() {
+            super.viewDidMoveToWindow()
+            runOnNextWindow()
+        }
         override var acceptsFirstResponder: Bool { true }
         @objc func copy(_ sender: Any?) { owner?.configuration.onCopy?() }
         @objc func paste(_ sender: Any?) { owner?.configuration.onPaste?() }

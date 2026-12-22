@@ -4,7 +4,7 @@ import Darwin
 import LibArchiveBridge
 import Observation
 
-struct ArchiveItem: Identifiable, Equatable, Sendable {
+struct ArchiveItem: Identifiable, Hashable, Sendable {
     enum Kind: String, Hashable, Sendable { case file, directory, link, special }
     /// Stable opaque navigation key. The archive's UTF-8 spelling is preserved in `name`.
     let path: String
@@ -419,6 +419,7 @@ struct ArchiveIndex: Sendable {
         into directory: URL,
         cancellation: ArchiveScanCancellation? = nil,
         progress: (@Sendable (UInt64) -> Void)? = nil,
+        quarantineCalls: FileQuarantine.Calls = FileQuarantine.Calls(),
         onArchiveOpen: (@Sendable () -> Void)? = nil
     ) throws -> ViewerMemberExtractionResult {
         try Task.checkCancellation()
@@ -459,6 +460,7 @@ struct ArchiveIndex: Sendable {
                 into: directory,
                 cancellation: cancellation,
                 progress: progress,
+                quarantineCalls: quarantineCalls,
                 onArchiveOpen: onArchiveOpen
             )
             return .extracted(stagedURL)
@@ -495,6 +497,8 @@ struct ArchiveIndex: Sendable {
             throw ArchiveBrowserError.sourceChanged
         }
 
+        let quarantine = try FileQuarantine(of: descriptor, at: standardizedArchive, calls: quarantineCalls)
+
         let strictTAR = isSupportedExtension(standardizedArchive)
         guard let cancellation = cancellation ?? ArchiveScanCancellation() else {
             throw ArchiveBrowserError.readerUnavailable
@@ -528,6 +532,10 @@ struct ArchiveIndex: Sendable {
         var declaredTotal: UInt64 = 0
         var buffer = [UInt8](repeating: 0, count: 64 * 1024)
         var extractedURL: URL?
+        var discardOutput = false
+        defer {
+            if discardOutput { _ = outputName.withCString { unlinkat(dirFD, $0, 0) } }
+        }
         var foundNonRegular = false
         var checkedFirstHeader = false
 
@@ -628,15 +636,11 @@ struct ArchiveIndex: Sendable {
                 }
             }
             if outputFD >= 0 {
-                Darwin.close(outputFD)
-                if let readFailure {
-                    _ = outputName.withCString { unlinkat(dirFD, $0, 0) }
-                    throw readFailure
-                }
-                guard written == declaredSize else {
-                    _ = outputName.withCString { unlinkat(dirFD, $0, 0) }
-                    throw ArchiveBrowserError.invalidArchive
-                }
+                discardOutput = true
+                defer { Darwin.close(outputFD) }
+                if let readFailure { throw readFailure }
+                guard written == declaredSize else { throw ArchiveBrowserError.invalidArchive }
+                try markMember(quarantine, descriptor: outputFD, at: outputURL)
                 extractedURL = directory.appendingPathComponent(outputName)
             } else if let readFailure {
                 throw readFailure
@@ -651,6 +655,8 @@ struct ArchiveIndex: Sendable {
         // before exposing any staged bytes to the viewer.
         _ = try buildTree(rawEntries, isZIP: rc_archive_reader_is_zip(reader) != 0)
         if let extractedURL {
+            try FileQuarantine.requireUnchanged(quarantine, of: descriptor, at: standardizedArchive, calls: quarantineCalls)
+            discardOutput = false
             return .extracted(extractedURL)
         }
         _ = foundNonRegular
@@ -668,6 +674,7 @@ struct ArchiveIndex: Sendable {
         into directory: URL,
         cancellation providedCancellation: ArchiveScanCancellation?,
         progress: (@Sendable (UInt64) -> Void)?,
+        quarantineCalls: FileQuarantine.Calls,
         onArchiveOpen: (@Sendable () -> Void)?
     ) throws -> URL {
         try Task.checkCancellation()
@@ -688,6 +695,8 @@ struct ArchiveIndex: Sendable {
               try identity(of: archiveURL) == expectedIdentity else {
             throw ArchiveBrowserError.sourceChanged
         }
+
+        let quarantine = try FileQuarantine(of: sourceFD, at: archiveURL, calls: quarantineCalls)
 
         let dirFD = directory.path.withCString { Darwin.open($0, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC) }
         guard dirFD >= 0 else {
@@ -710,6 +719,10 @@ struct ArchiveIndex: Sendable {
 
         var buffer = [UInt8](repeating: 0, count: 64 * 1024)
         var extractedURL: URL?
+        var discardOutput = false
+        defer {
+            if discardOutput { _ = outputName.withCString { unlinkat(dirFD, $0, 0) } }
+        }
         while true {
             if Task.isCancelled { cancellation.cancel() }
             try Task.checkCancellation()
@@ -764,15 +777,11 @@ struct ArchiveIndex: Sendable {
                 }
             }
             if outputFD >= 0 {
-                Darwin.close(outputFD)
-                if let readFailure {
-                    _ = outputName.withCString { unlinkat(dirFD, $0, 0) }
-                    throw readFailure
-                }
-                guard written == expectedSize else {
-                    _ = outputName.withCString { unlinkat(dirFD, $0, 0) }
-                    throw ArchiveBrowserError.invalidArchive
-                }
+                discardOutput = true
+                defer { Darwin.close(outputFD) }
+                if let readFailure { throw readFailure }
+                guard written == expectedSize else { throw ArchiveBrowserError.invalidArchive }
+                try markMember(quarantine, descriptor: outputFD, at: outputURL)
                 extractedURL = directory.appendingPathComponent(outputName)
                 break
             } else if let readFailure {
@@ -787,7 +796,16 @@ struct ArchiveIndex: Sendable {
               try identity(of: archiveURL) == expectedIdentity else {
             throw ArchiveBrowserError.sourceChanged
         }
+        try FileQuarantine.requireUnchanged(quarantine, of: sourceFD, at: archiveURL, calls: quarantineCalls)
+        discardOutput = false
         return extractedURL
+    }
+
+    // A private copy can become the source of another extraction, so it must retain the mark.
+    private static func markMember(_ quarantine: FileQuarantine?, descriptor: Int32, at url: URL) throws {
+        if let quarantine, try !quarantine.mark(descriptor, url.path) {
+            throw FileQuarantineError.failed(path: url.path, code: ENOTSUP)
+        }
     }
 
     private static func normalizedEntryBytes(_ path: [UInt8], isDirectory: Bool, isZIP: Bool) -> [UInt8] {
@@ -1069,7 +1087,9 @@ final class ArchiveBrowserModel: Identifiable {
     /// The password the visible rows were read with, for extracting them.
     var archivePassword: ArchivePassword? { index?.password }
 
+    @ObservationIgnored var visibleItemsRead: (() -> Void)?
     var visibleItems: [ArchiveItem] {
+        visibleItemsRead?()
         guard !filterQuery.isEmpty else { return items }
         return items.filter { QuickSearch.matches(query: filterQuery, name: $0.name) }
     }
@@ -1180,7 +1200,9 @@ final class ArchiveBrowserModel: Identifiable {
 
     func extractionMembers(for selected: [ArchiveItem]) throws -> [(path: String, size: UInt64)] {
         try validateExtractionSource()
-        guard let index, !selected.isEmpty, selected.allSatisfy({ visibleItems.contains($0) }) else {
+        guard let index, !selected.isEmpty else { throw ArchiveBrowserError.copySelection }
+        let visible = Set(visibleItems)
+        guard selected.allSatisfy(visible.contains) else {
             throw ArchiveBrowserError.copySelection
         }
         var pending = selected

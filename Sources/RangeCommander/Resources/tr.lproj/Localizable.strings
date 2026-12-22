@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Kaldırılan öğeleri Çöp Sepeti’ne taşı";
 "folderMirror.quarantineChanged" = "Bu artık yansılamanın kaldırılan öğelerini içeren klasör değil; bu nedenle Çöp Sepeti’ne hiçbir şey taşınmadı: %@";
 "folderMirror.undoUnavailable" = "Kaldırılan öğeleri artık kendi klasörlerinde olmadığı için yansılama geri alınamaz (örneğin Çöp Sepeti’ne taşınmışlar). Hiçbir şey değiştirilmedi: %@";
+"replacedOriginals.title" = "Özgün öğeler Çöp Sepeti’ne gitmedi";
+"replacedOriginals.message" = "“Değiştir” seçeneğiyle yapılan bir kopyalama veya taşıma tamamlanmadı. Özgün öğeler aşağıda gösterilen yerlerde, genellikle hedef klasördeki gizli klasörlerde duruyor. Hiçbir şey otomatik olarak geri yüklenmez veya silinmez.";
+"replacedOriginals.forget" = "Bir Daha Gösterme";
+"replacedOriginals.forgetExplanation" = "“Bir Daha Gösterme” yalnızca bu bildirimi kaldırır. Öğeler oldukları yerde kalır.";
+"replacedOriginals.recordFailed" = "%@ değiştirilmedi, çünkü kurtarılması için gereken kayıt kaydedilemedi: %@";
 "folderCopy.actionHint" = "Yalnızca açıkça seçilen eksik dosyaları kopyalar. Hiçbir şeyin üzerine yazılmaz ve hiçbir şey silinmez.";
 "folderCopy.chooseDirection" = "Kopyalama yönünü seçin";
 "folderCopy.leftToRight" = "Soldan sağa";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "SFTP üzerinden indiriliyor…";
 "sftp.error.notConnected" = "SFTP bağlantısı kesildi. Yeniden bağlanmak için SFTP Bağlantıları’nda Bağlan’ı seçin.";
 "sftp.error.invalidName" = "Dosya adı uzak SFTP kullanımı için güvenli değil.";
-"sftp.error.collision" = "Uzak dosya zaten var. Üzerine yazılmadı.";
+"sftp.error.permissionDenied" = "SFTP sunucusu erişimi reddetti. Sunucuda gerekli izinlere sahip değilsiniz.";
+"sftp.error.refused" = "SFTP sunucusu gerekçe belirtmeden işlemi reddetti.";
+"sftp.error.serverNoSpace" = "SFTP sunucusunda yeterli boş alan yok.";
+"sftp.error.quotaExceeded" = "SFTP sunucusundaki saklama alanı kotanızı doldurdunuz.";
+"sftp.error.operationUnsupported" = "SFTP sunucusu bu işlemi desteklemiyor.";
+"sftp.error.collision" = "Sunucuda bu adda bir öğe zaten var. Üzerine yazılmadı.";
 "sftp.error.regularFileOnly" = "SFTP aktarımları yalnızca normal dosyaları destekler.";
 "sftp.error.incompleteUpload" = "SFTP’ye karşıya yükleme tamamlanmadı. Kısmi veya taşınmış bir uzak dosya kalmış olabilir; uzak klasörü inceleyin.";
 "sftp.error.hostKeyUnavailable" = "SFTP sunucu anahtarı bağlantı sırasında güvenli biçimde doğrulanamadı.";

@@ -1,0 +1,27 @@
+Upstream: a2ed82d40964bbc0d64cd717aa0a5a892117d2e6
+Subject: openssl: fix potential OOB read/write with AES-GCM in `ssh2_cipher_crypt()`
+Reference: GHSA-c4f7-cvfc-33j7
+Prevent out-of-bounds AES-GCM access.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/openssl.c
++++ b/src/openssl.c
+@@ -1043,12 +1043,15 @@
+     /* size of AT, if present */
+     const int authenticationtag = IS_LAST(firstlast) ? authlen : 0;
+     /* length to encrypt */
+-    const int cryptlen = (unsigned int)blocksize - aadlen - authenticationtag;
++    unsigned int cryptlen;
+ 
+     (void)algo;
+ 
+-    assert(blocksize <= sizeof(buf));
+-    assert(cryptlen >= 0);
++    if(blocksize > sizeof(buf) ||
++       blocksize < (size_t)(aadlen + authenticationtag))
++        return 1;
++
++    cryptlen = (unsigned int)blocksize - aadlen - authenticationtag;
+ 
+ #if LIBSSH2_AES_GCM
+     /* First block */

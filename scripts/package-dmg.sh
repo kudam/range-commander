@@ -30,7 +30,9 @@ trap 'cleanup_disk_image_and_exit "$?" "$MOUNTED" "$MOUNT_POINT" "$WORK_DIR"' EX
 
 ARCHIVE_PATH="$WORK_DIR/RangeCommander.xcarchive"
 
+# SwiftTerm and its build-info plugin are pinned to an exact reviewed version and revision.
 xcodebuild \
+	-skipPackagePluginValidation \
 	-quiet \
 	-project "$ROOT_DIR/RangeCommander.xcodeproj" \
 	-scheme RangeCommander \

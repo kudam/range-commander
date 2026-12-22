@@ -232,6 +232,7 @@ struct MainView: View {
                 }.padding().frame(minWidth: 500)
             }
         }
+        .modifier(ReplacedOriginalsSheetModifier(model: model))
         .sheet(item: $model.folderComparisonPresentation, onDismiss: model.folderComparisonSheetDidDismiss) { presentation in
             FolderComparisonSheet(
                 presentation: presentation,

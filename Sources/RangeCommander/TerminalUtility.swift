@@ -3,6 +3,44 @@ import Darwin
 import SwiftUI
 import SwiftTerm
 
+final class EmbeddedTerminalView: LocalProcessTerminalView {
+    var sendInput: ((ArraySlice<UInt8>) -> Void)?
+    var openURL: ((String) -> Void)?
+    private var isPasting = false
+
+    static func make() -> EmbeddedTerminalView {
+        let view = EmbeddedTerminalView(frame: CGRect(x: 0, y: 0, width: 800, height: 190))
+        // OSC 133 prompt clicks must not send cursor movement to the shell.
+        view.getTerminal().semanticPromptClickBehavior = .disabled
+        return view
+    }
+
+    override func requestOpenLink(source: TerminalView, link: String, params: [String: String]) {
+        // SwiftTerm now also opens existing paths on Command-click. Keep URL links only.
+        guard URL(string: link)?.scheme != nil else { return }
+        if let openURL { openURL(link) }
+        else { super.requestOpenLink(source: source, link: link, params: params) }
+    }
+
+    override func paste(_ sender: Any) {
+        // SwiftTerm sends pasted text synchronously through the same delegate as keystrokes.
+        isPasting = true
+        defer { isPasting = false }
+        super.paste(sender)
+    }
+
+    override func send(source: TerminalView, data: ArraySlice<UInt8>) {
+        // Preserve Option-arrow word jumps in zsh and bash unless the client negotiated Kitty keys.
+        var input = data
+        if !isPasting, data.count == 6, source.getTerminal().keyboardEnhancementFlags.isEmpty {
+            if data.elementsEqual("\u{1b}[1;3D".utf8) { input = [0x1b, 0x62] }
+            if data.elementsEqual("\u{1b}[1;3C".utf8) { input = [0x1b, 0x66] }
+        }
+        if let sendInput { sendInput(input) }
+        else { super.send(source: source, data: input) }
+    }
+}
+
 /// Window-owned utility state; switching tabs never starts or replaces a running shell.
 @MainActor
 final class TerminalUtilityState: NSObject, ObservableObject, @preconcurrency LocalProcessTerminalViewDelegate {
@@ -12,7 +50,7 @@ final class TerminalUtilityState: NSObject, ObservableObject, @preconcurrency Lo
     @Published private(set) var selection: Selection = .transfers
     @Published private(set) var initialDirectory: URL?
     @Published private(set) var errorMessage: String?
-    @Published private(set) var terminal = LocalProcessTerminalView(frame: CGRect(x: 0, y: 0, width: 800, height: 190))
+    @Published private(set) var terminal = EmbeddedTerminalView.make()
     @Published private(set) var isClosing = false
     @Published private(set) var hasEnded = false
     @Published private(set) var exitCode: Int32?
@@ -120,7 +158,7 @@ final class TerminalUtilityState: NSObject, ObservableObject, @preconcurrency Lo
             guard let self else { return }
             // A new emulator clears scrollback and prevents late old-session output
             // or callbacks from being delivered to the next shell.
-            self.terminal = LocalProcessTerminalView(frame: CGRect(x: 0, y: 0, width: 800, height: 190))
+            self.terminal = EmbeddedTerminalView.make()
             self.isClosing = false
         }
     }

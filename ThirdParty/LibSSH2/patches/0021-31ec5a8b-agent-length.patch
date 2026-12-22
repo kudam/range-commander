@@ -1,0 +1,16 @@
+Upstream: 31ec5a8b55cc90efb0bd1bb2be621e416f1444ef
+Subject: packet: authagent_open: fix failure packet length (#1701)
+Use the actual agent failure message length.
+Only context and 1.11.1 naming adapted.
+
+--- a/src/packet.c
++++ b/src/packet.c
+@@ -473,7 +473,7 @@
+ {
+     int failure_code = SSH_OPEN_CONNECT_FAILED;
+     /* 17 = packet_type(1) + channel(4) + reason(4) + descr(4) + lang(4) */
+-    size_t packet_len = 17 + strlen(X11FwdUnAvil);
++    size_t packet_len = 17 + strlen(AuthAgentUnavail);
+     unsigned char *p;
+     LIBSSH2_CHANNEL *channel = authagent_state->channel;
+     int rc;

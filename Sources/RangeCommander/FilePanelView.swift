@@ -84,7 +84,7 @@ struct FilePanelView: View {
     private var selectionSummaryText: String {
         let summary = panel.selectionSummary
         if summary.visibleCount == 0 && summary.hiddenCount == 0 { return "" }
-        let total = panel.isBrowsingArchive ? panel.visibleArchiveRows.count : panel.visibleEntries.count
+        let total = panel.isBrowsingArchive ? panel.visibleArchiveItemCount : panel.visibleEntries.count
         return summary.text(totalCount: total, showsHidden: panel.isLiveFilterActive)
     }
 
@@ -124,9 +124,9 @@ struct FilePanelView: View {
         if !panel.quickSearchQuery.isEmpty {
             return L10n.string("status.filteredPanelItems",
                 L10n.string(panelID == .left ? "panel.left" : "panel.right"),
-                panel.visibleArchiveRows.count, panel.archiveRows.count)
+                panel.visibleArchiveItemCount, panel.archiveBrowser?.visibleItems.count ?? 0)
         }
-        return L10n.string("status.items", panel.visibleArchiveRows.count)
+        return L10n.string("status.items", panel.visibleArchiveItemCount)
     }
 
     private var statusColor: Color {
@@ -276,7 +276,7 @@ struct FilePanelView: View {
                     .accessibilityLabel(L10n.string("quickSearch.action"))
                     .help(L10n.string("quickSearch.help"))
 
-                    if !panel.quickSearchQuery.isEmpty && panel.quickSearchMatches.isEmpty {
+                    if !panel.quickSearchQuery.isEmpty && (panel.isBrowsingArchive ? panel.visibleArchiveItemCount == 0 : panel.visibleEntries.isEmpty) {
                         Text(L10n.string("quickSearch.noMatches"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -372,11 +372,12 @@ struct FilePanelView: View {
                             .help(L10n.string("status.smbReadOnly"))
                     }
                 }
-                Text(footerText)
+                let footer = footerText
+                Text(footer)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
-                    .help(footerText + "\n" + L10n.string("selectionSummary.help"))
+                    .help(footer + "\n" + L10n.string("selectionSummary.help"))
                     .task(id: CapacityTaskID(directory: panel.directory, isRemote: panel.isFTPRemote || panel.isSFTPRemote)) { await refreshCapacity() }
             }
             .font(.system(size: 12))

@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "انتقال موارد حذف‌شده به سطل زباله";
 "folderMirror.quarantineChanged" = "این پوشه دیگر همان پوشهٔ موارد حذف‌شده در همسان‌سازی نیست، بنابراین چیزی به سطل زباله منتقل نشد: %@";
 "folderMirror.undoUnavailable" = "واگرد همسان‌سازی ممکن نیست چون موارد حذف‌شده دیگر در پوشهٔ خود نیستند (مثلاً به سطل زباله منتقل شده‌اند). چیزی تغییر نکرد: %@";
+"replacedOriginals.title" = "موارد اصلی به سطل زباله نرفتند";
+"replacedOriginals.message" = "یک کپی یا انتقال با گزینهٔ «جایگزینی» کامل نشد. موارد اصلی در محل‌هایی هستند که در زیر نشان داده شده‌اند، معمولاً در پوشه‌های پنهان درون پوشهٔ مقصد. هیچ چیز به‌طور خودکار بازیابی یا حذف نمی‌شود.";
+"replacedOriginals.forget" = "دیگر نشان نده";
+"replacedOriginals.forgetExplanation" = "«دیگر نشان نده» فقط این اعلان را برمی‌دارد. موارد همان‌جا که هستند می‌مانند.";
+"replacedOriginals.recordFailed" = "%@ جایگزین نشد، چون سابقهٔ لازم برای بازیابی آن ذخیره نشد: %@";
 "folderCopy.actionHint" = "فقط فایل‌های جاافتاده‌ای که خودتان انتخاب کرده‌اید کپی می‌شوند. هیچ‌چیز بازنویسی یا حذف نمی‌شود.";
 "folderCopy.chooseDirection" = "جهت کپی را انتخاب کنید";
 "folderCopy.leftToRight" = "از چپ به راست";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "در حال دانلود از طریق SFTP…";
 "sftp.error.notConnected" = "اتصال SFTP قطع است. برای اتصال مجدد، «اتصال» را در «اتصال‌های SFTP» انتخاب کنید.";
 "sftp.error.invalidName" = "نام فایل برای استفادهٔ راه دور در SFTP ایمن نیست.";
-"sftp.error.collision" = "فایل راه دور از قبل وجود دارد و بازنویسی نشد.";
+"sftp.error.permissionDenied" = "سرور SFTP دسترسی را رد کرد. مجوزهای لازم را در سرور ندارید.";
+"sftp.error.refused" = "سرور SFTP عملیات را بدون ذکر دلیل رد کرد.";
+"sftp.error.serverNoSpace" = "فضای خالی کافی در سرور SFTP وجود ندارد.";
+"sftp.error.quotaExceeded" = "سهمیهٔ فضای ذخیره‌سازی شما در سرور SFTP تمام شده است.";
+"sftp.error.operationUnsupported" = "سرور SFTP از این عملیات پشتیبانی نمی‌کند.";
+"sftp.error.collision" = "موردی با این نام از قبل در سرور وجود دارد. بازنویسی نشد.";
 "sftp.error.regularFileOnly" = "انتقال‌های SFTP فقط از فایل‌های عادی پشتیبانی می‌کنند.";
 "sftp.error.incompleteUpload" = "آپلود SFTP به پایان نرسید. ممکن است فایل ناقص یا جابه‌جاشده‌ای در مکان راه دور باقی مانده باشد. پوشهٔ راه دور را بررسی کنید.";
 "sftp.error.hostKeyUnavailable" = "هنگام اتصال، تأیید ایمن کلید سرور SFTP ممکن نشد.";

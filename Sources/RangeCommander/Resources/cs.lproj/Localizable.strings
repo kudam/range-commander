@@ -471,6 +471,11 @@
 "folderMirror.quarantineTrash" = "Přesunout odstraněné položky do Koše";
 "folderMirror.quarantineChanged" = "Toto už není složka s odstraněnými položkami zrcadlení, proto se nic nepřesunulo do Koše: %@";
 "folderMirror.undoUnavailable" = "Zrcadlení nelze vrátit, protože jeho odstraněné položky už nejsou ve své složce (například byly přesunuty do Koše). Nic se nezměnilo: %@";
+"replacedOriginals.title" = "Původní položky se nedostaly do Koše";
+"replacedOriginals.message" = "Kopírování nebo přesun s volbou Nahradit se nedokončily. Původní položky jsou na místech uvedených níže, obvykle ve skrytých složkách v cílové složce. Nic se samo neobnovuje ani nemaže.";
+"replacedOriginals.forget" = "Už nezobrazovat";
+"replacedOriginals.forgetExplanation" = "„Už nezobrazovat“ odstraní jen toto hlášení. Položky zůstanou tam, kde jsou.";
+"replacedOriginals.recordFailed" = "Položka %@ nebyla nahrazena, protože se nepodařilo uložit záznam potřebný pro její obnovu: %@";
 "folderCopy.actionHint" = "Zkopíruje pouze výslovně zvolené chybějící soubory. Nic nepřepíše ani nesmaže.";
 "folderCopy.chooseDirection" = "Zvolte směr kopírování";
 "folderCopy.leftToRight" = "Zleva doprava";
@@ -566,7 +571,12 @@
 "sftp.downloading" = "Stahuji soubor přes SFTP…";
 "sftp.error.notConnected" = "SFTP je odpojené. Ve správci SFTP zvolte Připojit a obnovte připojení.";
 "sftp.error.invalidName" = "Název souboru není pro vzdálené SFTP bezpečný.";
-"sftp.error.collision" = "Vzdálený soubor už existuje. Nebyl přepsán.";
+"sftp.error.permissionDenied" = "SFTP server odepřel přístup. Na serveru nemáte potřebná oprávnění.";
+"sftp.error.refused" = "SFTP server operaci odmítl a neuvedl důvod.";
+"sftp.error.serverNoSpace" = "Na SFTP serveru není dost volného místa.";
+"sftp.error.quotaExceeded" = "Vaše kvóta na SFTP serveru je vyčerpaná.";
+"sftp.error.operationUnsupported" = "SFTP server tuto operaci nepodporuje.";
+"sftp.error.collision" = "Položka s tímto názvem už na serveru existuje. Nebyla přepsána.";
 "sftp.error.regularFileOnly" = "SFTP přenos podporuje pouze běžné soubory.";
 "sftp.error.incompleteUpload" = "Nahrávání přes SFTP se nedokončilo. Částečný nebo přesunutý vzdálený soubor může zůstat; zkontrolujte vzdálenou složku.";
 "sftp.error.hostKeyUnavailable" = "Při připojení se nepodařilo bezpečně ověřit klíč SFTP serveru.";

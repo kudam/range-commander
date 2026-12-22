@@ -150,7 +150,7 @@ extension RangeCommanderTests {
         FileManager.default.createFile(atPath: second.path, contents: Data("two".utf8))
 
         let service = BatchRenameService(history: OperationHistory(), renameExclusively: renameHook { source, target, rename in
-            target.lastPathComponent == "renamed_two.txt" && source.path.contains(".mfm-rename-") ? EIO : rename()
+            target.lastPathComponent == "renamed_two.txt" && source.lastPathComponent == "two.txt" ? EIO : rename()
         })
         let plan = try service.preview(
             sources: [first, second],
@@ -177,7 +177,7 @@ extension RangeCommanderTests {
         FileManager.default.createFile(atPath: second.path, contents: Data("two".utf8))
 
         let service = BatchRenameService(history: OperationHistory(), renameExclusively: renameHook { source, target, rename in
-            if target.lastPathComponent == "renamed_two.txt", source.path.contains(".mfm-rename-") { return EIO }
+            if target.lastPathComponent == "renamed_two.txt", source.lastPathComponent == "two.txt" { return EIO }
             return target.lastPathComponent == "one.txt" ? EEXIST : rename()
         })
         let plan = try service.preview(

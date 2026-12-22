@@ -1,0 +1,39 @@
+Upstream: 823a2286404611b4cc58729e6fed04626af932ed
+Subject: transport, session: fix payload memory leak and potential double-free
+Prevent leaks and double frees during teardown.
+Transfer queued KEXINIT before recursive rekey. On EAGAIN leave the pointer alone:
+a nested read may already own a partial packet. Clear it on non-EAGAIN returns.
+
+--- a/src/session.c
++++ b/src/session.c
+@@ -1121,8 +1121,9 @@
+     }
+ 
+     /* Free payload buffer */
+-    if(session->packet.total_num) {
++    if(session->packet.payload) {
+         LIBSSH2_FREE(session, session->packet.payload);
++        session->packet.payload = NULL;
+     }
+ 
+     /* Cleanup all remaining packets */
+--- a/src/transport.c
++++ b/src/transport.c
+@@ -333,6 +333,7 @@
+                                  session->fullpacket_macstate, seq);
+         if(rc == LIBSSH2_ERROR_EAGAIN)
+             return rc;
++        p->payload = NULL;
+         if(rc) {
+             session->fullpacket_state = libssh2_NB_state_idle;
+             return rc;
+--- a/src/packet.c
++++ b/src/packet.c
+@@ -1375,6 +1375,7 @@
+          */
+         session->readPack_state = libssh2_NB_state_idle;
+         session->packet.total_num = 0;
++        session->packet.payload = NULL; /* KEXINIT belongs to the queue. */
+         session->packAdd_state = libssh2_NB_state_idle;
+         session->fullpacket_state = libssh2_NB_state_idle;
+ 

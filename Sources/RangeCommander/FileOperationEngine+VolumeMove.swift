@@ -1032,6 +1032,7 @@ extension FileOperationEngine {
         do {
             try fault?("volumeReplaceStarting", item.source, item.destination)
             try LocalTransferControl.checkpoint()
+            try calls.replacedOriginals?.add(real, originalSnapshot, as: destName, in: hidden.url, hidden.identity())
             try checkTarget()
             try targetFolder.requireCurrent()
             try staged.requireUnchanged()
